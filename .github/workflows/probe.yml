@@ -9,20 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Fetch robots.txt and the judgment search page
+      - name: Fetch two result pages of the judgment list
         run: |
           mkdir -p out
           UA="nomu-search-collector/0.1 (+https://github.com/${GITHUB_REPOSITORY})"
-          get() {
-            curl -sS -L --max-time 60 -A "$UA" -o "out/$1" \
-              -w "$1 http=%{http_code} size=%{size_download} url=%{url_effective}\n" "$2" \
-              >> out/status.txt 2>> out/status.txt || echo "$1 failed" >> out/status.txt
+          B=https://nlrc.go.kr/nlrc/mainCase/judgment/search
+          curl -sS --max-time 60 -A "$UA" -c jar -o /dev/null "$B/index.do"
+          list() {
+            out=$1; shift
+            sleep 3
+            curl -sS --max-time 90 -A "$UA" -b jar -c jar -e "$B/index.do" \
+              -H 'X-Requested-With: XMLHttpRequest' \
+              --data-urlencode 'searchGubn[]=BH' --data-urlencode 'searchGubn[]=DR' \
+              --data-urlencode 'searchGubn[]=RP' --data-urlencode 'searchGubn[]=SP' \
+              --data-urlencode 'searchGubn[]=GJ' --data-urlencode 'searchGubn[]=ET' \
+              "$@" -o "out/$out" -w "$out http=%{http_code} size=%{size_download}\n" "$B/list.do" | tee -a out/status.txt
           }
-          get robots.txt https://nlrc.go.kr/robots.txt
-          sleep 3
-          get search.html https://nlrc.go.kr/nlrc/mainCase/judgment/search/index.do
-          cat out/status.txt
+          list page1.html --data 'currentPage=1' --data 'pQuery=' --data 'key_comm_code='
+          list recent.html --data 'currentPage=1' --data 'pQuery=' --data 'key_comm_code=' \
+            --data 'key_end_fdate=2026-11-01' --data 'key_end_tdate=2026-12-22'
       - name: Save the result to a temporary branch
         run: |
           cd out
