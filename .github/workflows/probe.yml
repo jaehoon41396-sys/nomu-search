@@ -7,13 +7,20 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Compare search words
-        run: python3 tools/probe.py
-      - name: Save the result to a temporary branch
+      - name: Collect a small sample
+        env:
+          MAX_DETAILS: "25"
+          BUDGET_MIN: "8"
+          RECENT_MONTHS: "2"
         run: |
+          python3 tools/collect.py 2>&1 | tee run.log
+      - name: Save the result to a temporary branch
+        if: always()
+        run: |
+          mkdir -p out && cp -r data/cases out/ 2>/dev/null; cp run.log out/ 
           cd out
           git init -q
           git config user.name "github-actions"
