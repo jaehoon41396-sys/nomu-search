@@ -2,9 +2,15 @@ import re, time, urllib.request, urllib.parse, http.cookiejar, os
 B='https://nlrc.go.kr/nlrc/mainCase/judgment/search'
 op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 op.addheaders=[('User-Agent','nomu-search-collector/0.1 (+https://github.com/'+os.environ.get('GITHUB_REPOSITORY','')+')')]
-op.open(B+'/index.do',timeout=60).read()
+for n in range(4):
+    try:
+        op.open(B+'/index.do',timeout=60).read(); print('index ok, attempt',n+1,flush=True); break
+    except Exception as e:
+        print('index failed',n+1,type(e).__name__,flush=True); time.sleep(60)
+else:
+    raise SystemExit('site not responding')
 def count(cat,q):
-    time.sleep(2)
+    time.sleep(4)
     d=urllib.parse.urlencode({'searchGubn[]':cat,'currentPage':1,'pQuery':q,'key_comm_code':'',
         'key_end_fdate':'2026-09-01','key_end_tdate':'2026-09-30'}).encode()
     req=urllib.request.Request(B+'/list.do',data=d,headers={'X-Requested-With':'XMLHttpRequest','Referer':B+'/index.do'})
