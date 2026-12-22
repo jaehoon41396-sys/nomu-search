@@ -25,9 +25,11 @@ jobs:
               --data-urlencode 'searchGubn[]=GJ' --data-urlencode 'searchGubn[]=ET' \
               "$@" -o "out/$out" -w "$out http=%{http_code} size=%{size_download}\n" "$B/list.do" | tee -a out/status.txt
           }
-          list page1.html --data 'currentPage=1' --data 'pQuery=' --data 'key_comm_code='
-          list recent.html --data 'currentPage=1' --data 'pQuery=' --data 'key_comm_code=' \
+          list q.html --data 'currentPage=1' --data-urlencode 'pQuery=해고' --data 'key_comm_code='
+          list qdate.html --data 'currentPage=1' --data-urlencode 'pQuery=해고' --data 'key_comm_code=' \
             --data 'key_end_fdate=2026-11-01' --data 'key_end_tdate=2026-12-22'
+          sleep 3
+          curl -sS --max-time 60 -A "$UA" -o out/util.js "https://nlrc.go.kr/nlrc/resources/cmmn/js/nlrc.cmmn.util.js?v=3"
       - name: Save the result to a temporary branch
         run: |
           cd out
