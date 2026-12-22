@@ -13,12 +13,12 @@ def count(cat,q):
     return m[0] if m else '-'
 os.makedirs('out',exist_ok=True)
 with open('out/status.txt','w') as f:
-    for cat,qs in [('BH',['구제신청','판정','여부','해고','근로자','사용자','다','부해','2026']),
-                   ('DR',['신청','시정','차별','판정','근로자','다']),
-                   ('RP',['신청','결정','교섭','노동조합','다']),
-                   ('SP',['신청','결정','교섭','노동조합','다']),
-                   ('GJ',['신청','판정','공정','노동조합','다']),
-                   ('ET',['신청','결정','판정','노동조합','다'])]:
+    for cat,qs in [('BH',['신청','구제','재심','부해','부노']),
+                   ('DR',['신청','시정','차별']),('RP',['신청','결정','교섭']),('SP',['신청','결정','교섭']),
+                   ('GJ',['신청','공정']),('ET',['신청','결정','판정'])]:
         for q in qs:
-            line=f'{cat} {q} {count(cat,q)}'
-            print(line); f.write(line+'\n')
+            t=time.time()
+            try: r=count(cat,q)
+            except Exception as e: r='ERR '+type(e).__name__
+            line=f'{cat} {q} {r} ({time.time()-t:.0f}s)'
+            print(line,flush=True); f.write(line+chr(10)); f.flush()
