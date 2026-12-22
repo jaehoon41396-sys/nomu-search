@@ -220,7 +220,11 @@ def collect_month(ym, index):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     index = read_index()
-    opener.open(BASE + '/index.do', timeout=90).read()
+    try:
+        request('/index.do')
+    except Exception:
+        print('사이트에 연결하지 못했습니다. 다음 예약 실행에서 다시 시도합니다.', flush=True)
+        sys.exit(1)
     recent = [today().strftime('%Y-%m')]
     while len(recent) < RECENT_MONTHS:
         recent.append(previous(recent[-1]))
