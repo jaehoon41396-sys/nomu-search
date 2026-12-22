@@ -2,29 +2,17 @@ name: probe-nlrc
 on:
   push:
     branches: [probe]
-permissions:
-  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Collect a small sample
-        env:
-          MAX_DETAILS: "25"
-          BUDGET_MIN: "8"
-          RECENT_MONTHS: "2"
+      - name: Check that the original-text link opens with GET
         run: |
-          python3 tools/collect.py 2>&1 | tee run.log
-      - name: Save the result to a temporary branch
-        if: always()
-        run: |
-          mkdir -p out && cp -r data/cases out/ 2>/dev/null; cp run.log out/ 
-          cd out
-          git init -q
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add .
-          git commit -qm "probe result"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:probe-output
+          U='https://nlrc.go.kr/nlrc/mainCase/judgment/search/detail.do?type=brjuPoin&subType=06&even_gubn=JR01&comm_code=06&even_numb=2609080947520099220&resu_yeno=Y&midd_rscd=11&r_merge_yesno=N&r_rep_merge_yesno=N&r_link_even_numb=&detail_gubn='
+          for n in 1 2 3; do
+            if curl -sS --max-time 60 -o page.html -w "http=%{http_code} size=%{size_download}\n" "$U"; then break; fi
+            sleep 30
+          done
+          grep -c "판정요지" page.html || true
+          grep -o "2026부해[0-9]*" page.html | head -1
