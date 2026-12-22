@@ -1,0 +1,34 @@
+name: probe-nlrc
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch robots.txt and the judgment search page
+        run: |
+          mkdir -p out
+          UA="nomu-search-collector/0.1 (+https://github.com/${GITHUB_REPOSITORY})"
+          get() {
+            curl -sS -L --max-time 60 -A "$UA" -o "out/$1" \
+              -w "$1 http=%{http_code} size=%{size_download} url=%{url_effective}\n" "$2" \
+              >> out/status.txt 2>> out/status.txt || echo "$1 failed" >> out/status.txt
+          }
+          get robots.txt https://nlrc.go.kr/robots.txt
+          sleep 3
+          get search.html https://nlrc.go.kr/nlrc/mainCase/judgment/search/index.do
+          cat out/status.txt
+      - name: Save the result to a temporary branch
+        run: |
+          cd out
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .
+          git commit -qm "probe result"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:probe-output
