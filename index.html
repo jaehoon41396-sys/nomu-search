@@ -402,16 +402,29 @@ $('reset').onclick=()=>{['q','fComm','fRes','fFrom','fTo'].forEach(id=>$(id).val
 $('prev').onclick=()=>{page--;table();scrollTo(0,0)};
 $('next').onclick=()=>{page++;table();scrollTo(0,0)};
 /* ---------- 공통: 자료 읽기, 메뉴 ---------- */
+async function loadJson(path){
+  const r=await fetch(path,{cache:'no-cache'});
+  if(!r.ok)return null;
+  const b=new Uint8Array(await r.arrayBuffer());
+  const gz=b[0]===0x1f&&b[1]===0x8b;
+  const s=gz?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);
+  return JSON.parse(s);
+}
 async function loadData(name){
-  for(const path of ['data/'+name+'.json.gz','data/'+name+'.json']){
-    const r=await fetch(path,{cache:'no-cache'});
-    if(!r.ok)continue;
-    const b=new Uint8Array(await r.arrayBuffer());
-    const gz=b[0]===0x1f&&b[1]===0x8b;
-    const s=gz?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);
-    return JSON.parse(s);
+  return await loadJson('data/'+name+'.json.gz')||await loadJson('data/'+name+'.json');
+}
+/* 판정 자료는 판정월별 파일로 나뉘어 있다 (tools/collect.py) */
+async function loadCases(){
+  const ix=await loadJson('data/cases/index.json');
+  if(!ix)return loadData('cases');
+  const cases=[],box=$('v-cases').querySelector('.state');
+  for(let i=0;i<ix.files.length;i+=8){
+    const part=await Promise.all(ix.files.slice(i,i+8).map(f=>loadJson('data/cases/'+f)));
+    if(part.some(d=>!d))throw new Error('month file missing');
+    for(const d of part)for(const c of d.cases)cases.push(c);
+    box.innerHTML='<div class="card">자료를 읽는 중: '+cases.length.toLocaleString()+' / '+(+ix.total).toLocaleString()+'건</div>';
   }
-  return null;
+  return {cases,info:ix};
 }
 const EMPTY='<div class="card">아직 모은 자료가 없습니다.</div>';
 const words=q=>q.trim().split(/\s+/).filter(Boolean).map(norm);
@@ -428,7 +441,7 @@ async function once(name,init){
   const box=$('v-'+name);
   box.querySelector('.state').innerHTML='<div class="card">자료를 읽는 중입니다.</div>';
   try{
-    const d=await loadData(name);
+    const d=await(name==='cases'?loadCases():loadData(name));
     box.querySelector('.state').innerHTML=d?'':EMPTY;
     box.querySelector('.body').hidden=!d;
     if(d)await init(d,box.querySelector('.state'));
@@ -447,7 +460,9 @@ async function initCases(d,state){
   await train(ROWS);
   link();
   for(const r of ROWS){r.h1=norm(r.sahang);r.h2=norm([r.caseNo,r.comm,r.type,r.reasons.join(' '),r.issues.join(' ')].join(' '));r.h3=norm(r.yoji)}
-  state.innerHTML='';$('v-cases').querySelector('.body').hidden=false;
+  const x=d.info;
+  state.innerHTML=x?'<p class="hint">마지막 수집 '+esc(x.updated)+' · 출처: 중앙노동위원회(nlrc.go.kr)'+(x.next===null?'':' · 과거 자료는 매일 거슬러 모으는 중입니다')+'</p>':'';
+  $('v-cases').querySelector('.body').hidden=false;
   start();
 }
 
