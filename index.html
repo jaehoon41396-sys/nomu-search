@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
+<meta name="robots" content="noindex,nofollow">
+<title>노무 검색실</title>
+<style>
+:root{--ink:#1c2430;--sub:#647084;--line:#dde2ea;--bg:#f5f6f8;--card:#fff;--acc:#23457a;--accbg:#e9eef8}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:17px;margin:0}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:#fff;opacity:.7;text-decoration:none;padding:4px 12px;border-radius:7px}nav a.on{opacity:1;background:rgba(255,255,255,.16)}
+.pre{white-space:pre-wrap;margin-top:6px}summary{cursor:pointer}h3{font-size:14px;margin:16px 0 6px}
+.wrap{max-width:1500px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+input,select,button,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:#fff}
+button{cursor:pointer}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 420px;padding:9px 12px}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+#load{max-width:560px;margin:8vh auto}
+#load label{display:block;margin:10px 0 4px;font-weight:600}
+#msg{margin-top:8px;color:#a4312b;min-height:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1px solid var(--line);border-radius:20px;padding:3px 11px;background:#fff;cursor:pointer;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip small{opacity:.65;margin-left:4px}
+.lbl{font-size:12px;color:var(--sub);width:64px;flex:none}
+.line{display:flex;gap:8px;align-items:flex-start;margin-top:6px}.line .tabs{margin:0}
+.stat b{font-size:18px;margin-right:2px}.stat span{margin-right:18px}
+table{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--sub);background:#fafbfc;position:sticky;top:0;cursor:pointer}
+tbody tr:hover{background:#f7f9fd}
+td .m{font-size:12px;color:var(--sub)}
+.sah{font-weight:600;cursor:pointer}.ex{font-size:13px;margin-top:3px}
+.tag{display:inline-block;font-size:11px;background:var(--accbg);color:var(--acc);border-radius:4px;padding:0 6px;margin:2px 3px 0 0}
+.res{font-weight:700}.r-in{color:#b3261e}.r-part{color:#b36b00}.r-no{color:#1d6b45}.r-x{color:#647084}
+.why{background:#fff2a8}mark{background:#ffc27a;color:inherit}
+.pager{display:flex;gap:10px;justify-content:center;padding:12px;align-items:center}
+#op{width:100%;min-height:150px;margin-top:8px;line-height:1.8}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(680px,100%);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.18);padding:20px;overflow:auto;display:none;z-index:5}
+#drawer h2{font-size:16px;margin:8px 0}
+#drawer .body{white-space:pre-wrap;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:800px){table,thead,tbody,tr,td{display:block;width:auto!important}thead{display:none}tr{border-bottom:2px solid var(--line)}td{border:0;padding:4px 10px}}
+</style>
+</head>
+<body>
+<header><h1>노무 검색실</h1><nav><a href="#cases">판정 검색</a><a href="#laws">법령</a><a href="#issues">노동이슈</a><a href="#guides">매뉴얼·질의회시</a></nav></header>
+
+<section id="v-cases"><div class="wrap"><div class="state"></div></div>
+<div class="wrap body" id="app" hidden>
+  <p class="hint" id="info"></p>
+  <div class="card">
+    <div class="row">
+      <input type="search" id="q" placeholder='예: 횡령 징계 기각 서울 2025   |   "갱신기대권" -수습'>
+      <select id="fComm"></select><select id="fRes"></select>
+      <input type="date" id="fFrom" title="판정일 시작"><input type="date" id="fTo" title="판정일 끝">
+      <select id="fSort"><option value="date">최신순</option><option value="rel">관련도순</option><option value="old">오래된순</option></select>
+      <button id="reset">초기화</button>
+    </div>
+    <div class="hint" id="qhint">띄어 쓴 낱말은 모두 포함한 사건만 보여 줍니다. 인정·기각·각하, 지역명, 연도, "최근"은 조건으로 바꿉니다. 따옴표는 그대로 일치, -낱말은 제외입니다.</div>
+  </div>
+  <div class="card">
+    <div class="line"><div class="lbl">분야</div><div class="tabs" id="cArea"></div></div>
+    <div class="line"><div class="lbl">유형</div><div class="tabs" id="cType"></div></div>
+    <div class="line"><div class="lbl">사유</div><div class="tabs" id="cReason"></div></div>
+    <div class="line"><div class="lbl">쟁점</div><div class="tabs" id="cIssue"></div></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <button class="pri" id="mkOp">의견서 문장 만들기</button><button id="mkCite">인용 목록 만들기</button>
+      <span>체크 <b id="nSel">0</b>건</span><button id="clr">체크 해제</button>
+      <button id="copy">복사</button><button id="csv">CSV 저장(체크한 사건, 없으면 검색 결과)</button>
+    </div>
+    <textarea id="op" placeholder="표에서 사건을 체크한 뒤 버튼을 누르면 문장이 만들어집니다. 판정요지 원문을 옮긴 것이므로 인용 전에 원문과 대조해 주세요."></textarea>
+  </div>
+  <div class="card stat" id="stats"></div>
+  <table>
+    <thead><tr><th style="width:36px"><input type="checkbox" id="all" title="이 쪽 모두 체크"></th><th style="width:100px">판정일</th><th style="width:170px">사건</th><th style="width:90px">결과</th><th>판정사항과 판단 근거</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="pager"><button id="prev">이전</button><span id="pg"></span><button id="next">다음</button></div>
+  <p class="hint">결과, 유형, 사유, 쟁점은 낱말 규칙으로 자동 분류한 것이라 틀릴 수 있습니다. 결과 옆의 * 표시는 판정사항 문구나 초심 결과로 추정한 값입니다. 인정률은 (인정+일부인정) ÷ (인정+일부인정+기각)이며 각하는 뺍니다. 초심과 재심은 각각 1건으로 셉니다.</p>
+</div>
+</section>
+<section id="v-laws" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="lawQ" placeholder="조문 검색" style="flex:1 1 320px"><select id="lawSel"></select></div></div><div id="lawOut"></div></div></div></section>
+<section id="v-issues" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="isQ" placeholder="이슈 검색" style="flex:1 1 320px"><select id="isCat"></select></div></div><div id="isOut"></div></div></div></section>
+<section id="v-guides" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="gdQ" placeholder="매뉴얼·질의회시 검색" style="flex:1 1 320px"><select id="gdDoc"></select></div></div><div id="gdOut"></div></div></div></section>
+<aside id="drawer"></aside>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().replace(/\s+/g,'');
+const PER=30;
+let ROWS=[],LIST=[],page=1,sel=new Set(),terms=[];
+const state={area:'',type:'',reason:new Set(),issue:new Set()};
+
+/* ---------- 분류 규칙 ---------- */
+const KIND={'부해':['개별','BUHA'],'부노':['집단','BUNO'],'교섭':['집단','GYSE'],'단위':['집단','DAWI'],'공정':['집단','GOJE'],'차별':['차별','CHBY']};
+const KIND_TYPE={'부노':'부당노동행위','교섭':'교섭창구 단일화','단위':'교섭단위','공정':'공정대표의무','차별':'차별시정'};
+const TYPES=[
+ ['본채용·채용취소',/본\s*채용|시용|수습|채용\s*(내정|취소)/],
+ ['갱신거절·기간만료',/갱신|기간\s*만료|계약\s*만료|계약\s*종료|기간제\s*근로자.{0,20}종료/],
+ ['정년·재고용·고용승계',/정년|재고용|촉탁|고용\s*승계/],
+ ['징계',/징계|정직|감봉|견책|해임|파면|강등/],
+ ['인사발령',/대기\s*발령|전보|전직|배치\s*전환|전환\s*배치|직위\s*해제|보직\s*해임|직무\s*배제|인사\s*(발령|명령)|휴직\s*명령/],
+ ['사직·합의해지',/사직|합의\s*해지|희망\s*퇴직|명예\s*퇴직/],
+ ['요건 판단',/구제\s*이익|제척\s*기간|당사자\s*적격|사용자\s*적격|근로자(에\s*해당하지|성|가\s*아니)|상시\s*(사용\s*)?근로자|(4|5)\s*(인|명)\s*(미만|이하)/],
+ ['해고·면직',/해고|면직|당연\s*퇴직|근로\s*관계.{0,6}종료/]
+];
+const REASONS=[
+ ['근태',/무단\s*결근|결근|지각|조퇴|근태|근무지\s*이탈/],
+ ['지시불이행·근무태도',/지시\s*(불이행|불응|위반|거부)|업무\s*지시를?\s*(거부|따르지)|근무\s*태도|태만|불성실/],
+ ['업무능력·성과',/저성과|업무\s*능력|근무\s*성적|실적\s*(부진|미달)|역량\s*부족|업무\s*미숙/],
+ ['횡령·부정수급',/횡령|배임|유용|착복|부정\s*(수급|수령|사용|청구)|허위\s*청구|법인\s*카드/],
+ ['금품·향응',/금품|향응|뇌물|리베이트/],
+ ['폭행',/폭행|폭력|멱살|상해/],
+ ['폭언·욕설',/폭언|욕설|막말|모욕|고성/],
+ ['직장 내 괴롭힘',/괴롭힘/],
+ ['성희롱',/성희롱|성추행|성폭력|성적\s*(언동|굴욕|수치)/],
+ ['음주',/음주/],
+ ['정보유출·보안',/정보\s*유출|영업\s*비밀|개인\s*정보|자료\s*(유출|반출)|보안\s*(규정\s*)?위반/],
+ ['겸업·경업',/겸직|겸업|경업|이중\s*취업/],
+ ['교통사고·안전',/교통\s*사고|안전\s*(수칙|규정)\s*위반/],
+ ['허위보고·경력',/허위\s*(보고|기재|진술)|경력\s*(사칭|허위)|학력\s*허위/],
+ ['비방·명예훼손',/명예\s*훼손|비방|허위\s*사실\s*(유포|적시)/]
+];
+const ISSUES=[
+ ['징계·해고 양정',/양정|재량권|과중|과도/],
+ ['절차 적법성',/절차[^.\n]{0,30}(하자|위법|위반|적법)|소명\s*(기회|의\s*기회)|징계\s*위원회/],
+ ['서면통지',/서면\s*(으로\s*)?통지|제27조/],
+ ['갱신·전환 기대권',/(갱신|전환|재고용)\s*(에\s*대한\s*)?기대권/],
+ ['근로자성',/근로자성|근로기준법상\s*근로자|종속적인?\s*관계/],
+ ['5인 미만',/상시\s*(사용\s*)?(하는\s*)?근로자\s*(수)?[^.\n]{0,30}(5|4)\s*(인|명)/],
+ ['해고 존부',/해고(의|가)?\s*(존재|존부)|해고\s*사실이?\s*(없|인정되지)/],
+ ['구제이익',/구제\s*(신청의\s*)?이익/],
+ ['제척기간',/제척\s*기간/],
+ ['업무상 필요성·생활상 불이익',/업무상\s*(의\s*)?필요성|생활상의?\s*불이익/],
+ ['원하청 사용자성',/(원청|원사업주|도급인|하청|수급인)[\s\S]{0,300}(사용자성|사용자\s*지위|교섭)|(사용자성|교섭)[\s\S]{0,300}(원청|원사업주|도급인)/]
+];
+const VICTIM=/(괴롭힘|성희롱)\s*(을\s*)?(신고|진정|피해|호소|제보)/;
+const WHY=/(점|사정|사실|경위)(\s*등)?(을|에|들을|들에)?\s*(모두\s*|종합적으로\s*|아울러\s*)?(고려|종합|비추어|감안|참작|살펴)|(하므로|이므로|되므로|때문에|따라서|그러므로)/;
+
+function sentences(t){return t.split(/(?<=[다음함임됨]\.)\s+|\n+/).map(s=>s.trim()).filter(Boolean)}
+function stripHead(s){return s.replace(/^\s*(?:[가-하]\.|[①-⑳]|\d+[.)]|\(\d+\)|[-○□▶•·])\s*/,'').trim()}
+function isHeading(s){const t=stripHead(s);return t.length<50&&!/[다음함임됨]\.$/.test(t)}
+
+function parseResult(raw,sahang){
+  if(/일부\s*(인정|시정)/.test(raw))return ['일부인정',false];
+  if(/^(전부)?(인정|시정)$|전부\s*(인정|시정)/.test(raw))return ['인정',false];
+  if(/기각/.test(raw))return ['기각',false];
+  if(/각하/.test(raw))return ['각하',false];
+  if(/일부\s*취소/.test(raw))return ['일부인정',true];
+  return [null,true];
+}
+function guessFromText(s){
+  if(/각하/.test(s))return '각하';
+  if(/기각|부당(해고|노동행위)?[이가]?\s*(아니|않)|부당하다고\s*(볼|보기)|해당하지\s*(않|아니)|정당/.test(s))return '기각';
+  if(/부당|인정|위반|해당한다/.test(s))return '인정';
+  return '확인필요';
+}
+
+/* 결과 추정: 불러온 자료 중 결과가 확정된 사건의 판정사항으로 학습(다항 로지스틱 회귀). 자료가 적으면 낱말 규칙 사용 */
+const CLS=['W','L','D'],CLS_NAME={W:'인정',L:'기각',D:'각하'};
+let model=null;
+function feats(s){
+  const t=s.replace(/\s+/g,'').replace(/(라고|고|으로)?(판정|판단|결정)(한|함)?(사례)?\.?$/,'').slice(-60),f=new Set(['bias']);
+  for(let n=2;n<=4;n++)for(let i=0;i+n<=t.length;i++)f.add(t.slice(i,i+n));
+  for(const n of[3,5,8,14])f.add('$'+t.slice(-n));
+  return [...f];
+}
+function scores(W,f){const v=[0,0,0];for(const x of f){const w=W.get(x);if(w){v[0]+=w[0];v[1]+=w[1];v[2]+=w[2]}}return v}
+async function train(rows){
+  model=null;
+  const data=rows.filter(r=>r.res&&!r.est&&r.sahang.length>8).map(r=>[feats(r.sahang),r.res==='기각'?1:r.res==='각하'?2:0]);
+  if(data.length<2000)return;
+  const W=new Map();let seed=7;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+  for(let e=0;e<3;e++){
+    $('v-cases').querySelector('.state').textContent='재심 결과 추정 준비 중: '+(e+1)+' / 3';await new Promise(r=>setTimeout(r));
+    for(let i=data.length-1;i>0;i--){const j=rnd()*(i+1)|0;[data[i],data[j]]=[data[j],data[i]]}
+    const lr=.05/(1+e);
+    for(const [f,l] of data){
+      const v=scores(W,f),m=Math.max(...v),ex=v.map(x=>Math.exp(x-m)),z=ex[0]+ex[1]+ex[2];
+      for(let k=0;k<3;k++){const g=lr*((k===l)-ex[k]/z);if(Math.abs(g)<lr*.02)continue;for(const x of f){let w=W.get(x);if(!w)W.set(x,w=[0,0,0]);w[k]+=g}}
+    }
+  }
+  model=W;
+}
+function estimate(s){
+  if(!model||s.length<=8)return guessFromText(s);
+  const v=scores(model,feats(s));return CLS_NAME[CLS[v.indexOf(Math.max(...v))]];
+}
+
+function makeRow(x,i){
+  const yoji=String(x.yoji??''),sahang=String(x.sahang??''),caseNo=String(x.caseNo??'').trim();
+  const kind=(caseNo.match(/(부해|부노|교섭|단위|공정|차별)/)||[])[1]||'';
+  const nm=String(x.caseNm??'');
+  const area=KIND[kind]?KIND[kind][0]:(/차별/.test(nm)?'차별':/부당노동|교섭|공정대표/.test(nm)?'집단':'개별');
+  let type=KIND_TYPE[kind];
+  if(!type){
+    const hit=TYPES.find(t=>t[1].test(sahang))||TYPES.find(t=>t[1].test(yoji.slice(0,500)));
+    type=hit?hit[0]:'기타';
+  }
+  const all=sahang+'\n'+yoji;
+  let reasons=[];
+  if(area==='개별'&&type!=='요건 판단'){
+    const ss=sentences(all).filter(s=>!VICTIM.test(s));
+    const scoped=ss.filter(s=>/사유|비위|행위|위반|이유로/.test(s)).join(' ');
+    reasons=REASONS.filter(r=>r[1].test(scoped)).map(r=>r[0]);
+  }
+  const issues=ISSUES.filter(r=>r[1].test(all)).map(r=>r[0]);
+  const [res,est]=parseResult(String(x.result??''),sahang);
+  return {i,date:String(x.date??'').replace(/[./]/g,'-').replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3'),
+    comm:String(x.comm??''),caseNo,kind,area,type,reasons,issues,raw:String(x.result??''),res,est,sahang,yoji,
+    k:x.k||null,cho:x.cho||null,up:[],down:null};
+}
+
+function link(){
+  const idx=new Map();
+  const key=(code,kc,year,no)=>code+'|'+kc+'|'+year+'|'+(+no);
+  for(const r of ROWS){
+    const m=r.caseNo.match(/(\d{4})\D+(\d+)$/);
+    if(r.k&&m&&r.comm!=='중앙노동위원회'&&KIND[r.kind])idx.set(key(r.k.k1,KIND[r.kind][1],m[1],m[2]),r);
+  }
+  for(const r of ROWS){
+    const m=r.cho&&String(r.cho.n||'').match(/^(\w+?)_(\d{4})([A-Z]+)(\d+)$/);
+    if(!m)continue;
+    const d=idx.get(key(m[1],m[3],m[2],m[4]));
+    if(d){r.down=d;d.up.push(r)}
+  }
+  for(const r of ROWS){
+    if(r.res)continue;
+    const d=r.down&&r.down.res;
+    if(r.raw==='초심유지'&&d)r.res=d;
+    else if(r.raw==='초심취소'&&(d==='인정'||d==='일부인정'))r.res='기각';
+    else if(r.raw==='초심취소'&&d==='기각')r.res='인정';
+    else r.res=estimate(r.sahang);
+  }
+}
+
+/* ---------- 검색 ---------- */
+const SYN=[['횡령','배임','유용','착복','법인카드','부정수급'],['폭언','욕설','막말','고성'],['폭행','폭력','멱살'],['성희롱','성추행','성적언동'],['괴롭힘','제76조의2'],['저성과','업무능력','근무성적','역량부족'],['갱신기대권','갱신거절','기간만료'],['수습','시용','본채용'],['전보','전직','배치전환','인사발령'],['대기발령','직위해제'],['정리해고','경영상이유','경영상해고','긴박한경영상'],['권고사직','사직권유','퇴직권유'],['겸직','겸업','경업','이중취업'],['정보유출','영업비밀','자료유출'],['무단결근','결근'],['양정','재량권','과중'],['노란봉투법','원청','원사업주','사용자성'],['산재','업무상재해','요양'],['육아휴직','육아기','출산휴가'],['근로자성','근로기준법상근로자','종속적인관계']];
+const COMM={'중노위':'중앙','중앙':'중앙','서울':'서울','경기':'경기','인천':'인천','부산':'부산','대구':'경북','경북':'경북','경남':'경남','충남':'충남','대전':'충남','충북':'충북','전남':'전남','광주':'전남','전북':'전북','강원':'강원','울산':'울산','제주':'제주'};
+const WIN={'인정':['인정','일부인정'],'인정된':['인정','일부인정'],'일부인정':['일부인정'],'기각':['기각'],'기각된':['기각'],'각하':['각하']};
+function parseQuery(q){
+  const P={groups:[],not:[],res:null,comm:'',year:'',recent:false};
+  q=q.replace(/직장\s*내\s*(?=괴롭힘|성희롱)/g,'');
+  for(const m of q.matchAll(/(-?)"([^"]+)"|(\S+)/g)){
+    if(m[2]){(m[1]?P.not:P.groups).push(m[1]?norm(m[2]):[norm(m[2])]);continue}
+    let t=m[3].toLowerCase();
+    if(t.length>1&&t[0]==='-'){P.not.push(norm(t.slice(1)));continue}
+    if(WIN[t]){P.res=WIN[t];continue}
+    const c=t.replace(/(지노위|지방노동위원회)$/,'');if(COMM[c]){P.comm=COMM[c];continue}
+    const y=t.match(/^(20\d\d)년?$/);if(y){P.year=y[1];continue}
+    if(t==='최근'){P.recent=true;continue}
+    if(/^(사건|사례|판정|관련|대한|경우)$/.test(t))continue;
+    const n=norm(t),g=SYN.find(s=>s.includes(n));
+    P.groups.push(g?[n,...g.filter(x=>x!==n)]:[n]);
+  }
+  return P;
+}
+const has=(r,t)=>r.h1.includes(t)||r.h2.includes(t)||r.h3.includes(t);
+function baseMatch(r,P,f,since){
+  if(f.comm&&r.comm!==f.comm)return false;
+  if(f.res&&r.res!==f.res)return false;
+  if(f.from&&r.date<f.from)return false;
+  if(f.to&&r.date>f.to)return false;
+  if(P.res&&!P.res.includes(r.res))return false;
+  if(P.comm&&!r.comm.startsWith(P.comm))return false;
+  if(P.year&&!r.date.startsWith(P.year))return false;
+  if(since&&r.date<since)return false;
+  if(P.not.some(t=>has(r,t)))return false;
+  return P.groups.every(g=>g.some(t=>has(r,t)));
+}
+function score(r,P){return P.groups.reduce((s,g)=>s+Math.max(...g.map((t,i)=>((r.h1.includes(t)?5:0)+(r.h2.includes(t)?3:0)+(r.h3.includes(t)?1+Math.min(3,r.h3.split(t).length-2)*.3:0))*(i?.7:1))),0)}
+
+function chips(el,names,counts,isOn,click){
+  el.innerHTML='';
+  for(const n of names){
+    if(!counts.get(n)&&!isOn(n))continue;
+    const b=document.createElement('button');b.className='chip'+(isOn(n)?' on':'');
+    b.innerHTML=esc(n)+'<small>'+(counts.get(n)||0).toLocaleString()+'</small>';
+    b.onclick=()=>{click(n);page=1;run()};el.appendChild(b);
+  }
+}
+function count(list,get){const m=new Map();for(const r of list)for(const k of [].concat(get(r)))m.set(k,(m.get(k)||0)+1);return m}
+
+function run(){
+  const P=parseQuery($('q').value.trim());
+  terms=[].concat(...P.groups).filter(t=>t.length>1);
+  const f={comm:$('fComm').value,res:$('fRes').value,from:$('fFrom').value,to:$('fTo').value};
+  let since='';if(P.recent){const d=new Date();d.setFullYear(d.getFullYear()-2);since=d.toISOString().slice(0,10)}
+  const base=ROWS.filter(r=>baseMatch(r,P,f,since));
+  const inArea=base.filter(r=>!state.area||r.area===state.area);
+  const inType=inArea.filter(r=>!state.type||r.type===state.type);
+  LIST=inType.filter(r=>[...state.reason].every(x=>r.reasons.includes(x))&&[...state.issue].every(x=>r.issues.includes(x)));
+  const toggle=(s,n)=>s.has(n)?s.delete(n):s.add(n);
+  chips($('cArea'),['개별','집단','차별'],count(base,r=>r.area),n=>state.area===n,n=>{state.area=state.area===n?'':n;state.type=''});
+  chips($('cType'),[...TYPES.map(t=>t[0]),...Object.values(KIND_TYPE),'기타'],count(inArea,r=>r.type),n=>state.type===n,n=>{state.type=state.type===n?'':n});
+  chips($('cReason'),REASONS.map(t=>t[0]),count(LIST,r=>r.reasons),n=>state.reason.has(n),n=>toggle(state.reason,n));
+  chips($('cIssue'),ISSUES.map(t=>t[0]),count(LIST,r=>r.issues),n=>state.issue.has(n),n=>toggle(state.issue,n));
+  const sort=$('fSort').value;
+  if(sort==='rel'){const sc=new Map(LIST.map(r=>[r,score(r,P)]));LIST.sort((a,b)=>sc.get(b)-sc.get(a)||b.date.localeCompare(a.date))}
+  else LIST.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+  const c=count(LIST,r=>r.res),n=k=>c.get(k)||0,den=n('인정')+n('일부인정')+n('기각');
+  $('stats').innerHTML='<span><b>'+LIST.length.toLocaleString()+'</b>건</span>'+['인정','일부인정','기각','각하','확인필요'].map(k=>'<span>'+k+' '+n(k).toLocaleString()+'</span>').join('')+'<span>인정률 <b>'+(den?((n('인정')+n('일부인정'))/den*100).toFixed(1)+'%':'-')+'</b></span>';
+  table();
+}
+
+/* ---------- 표시 ---------- */
+function paint(text){
+  let h=esc(text);
+  if(terms.length){
+    const res=[...new Set(terms)].sort((a,b)=>b.length-a.length).map(t=>[...t].map(c=>esc(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'));
+    const re=new RegExp('('+res.join('|')+')','gi');
+    h=h.replace(/(&[#a-z0-9]+;)|([^&]+)/gi,(m,ent,txt)=>ent||txt.replace(re,'<mark>$1</mark>'));
+  }
+  return h;
+}
+function reasoningAt(r){
+  const ss=sentences(r.yoji).map((s,i)=>[s,i]).filter(a=>!isHeading(a[0]));
+  const why=ss.filter(a=>WHY.test(a[0]));
+  return (why.length?why:ss).slice(0,2).map(([s,i])=>[stripHead(s),i]);
+}
+const reasoning=r=>reasoningAt(r).map(a=>a[0]);
+const RC={'인정':'r-in','일부인정':'r-part','기각':'r-no'};
+const resHtml=r=>'<span class="res '+(RC[r.res]||'r-x')+'">'+r.res+(r.est?'*':'')+'</span>'+(/초심/.test(r.raw)?'<div class="m">'+esc(r.raw)+'</div>':'');
+const tagHtml=r=>[r.type,...r.reasons,...r.issues].map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+function table(){
+  const pages=Math.max(1,Math.ceil(LIST.length/PER));page=Math.min(page,pages);
+  const rows=LIST.slice((page-1)*PER,page*PER);
+  $('tb').innerHTML=rows.map(r=>{
+    const ex=reasoning(r)[0]||'';
+    return '<tr><td><input type="checkbox" data-c="'+r.i+'"'+(sel.has(r.i)?' checked':'')+'></td><td>'+esc(r.date)+'</td><td>'+esc(r.caseNo)+'<div class="m">'+esc(r.comm)+'</div></td><td>'+resHtml(r)+'</td><td><div class="sah" tabindex="0" data-o="'+r.i+'">'+paint(r.sahang||'(판정사항 없음)')+'</div><div class="ex"><span class="why">'+paint(ex.length>230?ex.slice(0,230)+'…':ex)+'</span></div><div>'+tagHtml(r)+'</div></td></tr>'}).join('')||'<tr><td></td><td colspan="4">조건에 맞는 사건이 없습니다.</td></tr>';
+  $('pg').textContent=page+' / '+pages;$('prev').disabled=page<=1;$('next').disabled=page>=pages;
+  $('all').checked=rows.length>0&&rows.every(r=>sel.has(r.i));$('nSel').textContent=sel.size;
+}
+function nlrcUrl(r){
+  const k=r.k;if(!k||!k.k2)return '';
+  return 'https://nlrc.go.kr/nlrc/mainCase/judgment/search/detail.do?'+new URLSearchParams({type:'brjuPoin',subType:'06',even_gubn:k.k3||'',comm_code:k.k1||'',even_numb:k.k2,resu_yeno:k.k4||'',midd_rscd:k.k5||'',r_merge_yesno:k.k6||'',r_rep_merge_yesno:k.k7||'',r_link_even_numb:k.k8||'',detail_gubn:''});
+}
+function openDetail(r){
+  const why=new Set(sentences(r.yoji).filter(s=>WHY.test(s)&&!isHeading(s)));
+  const body=r.yoji.split(/\n/).map(line=>sentences(line).map(s=>why.has(s)?'<span class="why">'+paint(s)+'</span>':paint(s)).join(' ')).join('\n');
+  const rel=[...(r.down?[['초심',r.down]]:[]),...r.up.map(u=>['재심',u])];
+  const url=nlrcUrl(r),d=$('drawer');
+  d.innerHTML='<div class="row"><button id="dc">닫기</button>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">노동위원회 원문 열기</a>':'')+rel.map(([l,x])=>'<button data-o="'+x.i+'">'+l+' '+esc(x.caseNo)+' ('+x.res+')</button>').join('')+'</div><h2>'+paint(r.sahang)+'</h2><p>'+esc(r.comm)+' · '+esc(r.caseNo)+' · '+esc(r.date)+'</p><div>'+resHtml(r)+'</div><p>'+tagHtml(r)+'</p><div class="body">'+body+'</div>';
+  d.style.display='block';d.scrollTop=0;$('dc').onclick=()=>d.style.display='none';
+}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o)openDetail(ROWS[+o.dataset.o])});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('drawer').style.display='none';if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.o)openDetail(ROWS[+e.target.dataset.o])});
+$('tb').onchange=e=>{const i=+e.target.dataset.c;e.target.checked?sel.add(i):sel.delete(i);$('nSel').textContent=sel.size};
+$('all').onchange=e=>{LIST.slice((page-1)*PER,page*PER).forEach(r=>e.target.checked?sel.add(r.i):sel.delete(r.i));table()};
+
+/* ---------- 문장 생성과 저장 ---------- */
+const kdate=d=>{const m=d.match(/^(\d{4})-(\d\d)-(\d\d)/);return m?m[1]+'. '+(+m[2])+'. '+(+m[3])+'.':d};
+const picked=()=>[...sel].map(i=>ROWS[i]).sort((a,b)=>a.date.localeCompare(b.date));
+function conclusion(r){
+  if(r.raw==='초심유지')return '초심판정을 유지하였다';
+  if(r.raw==='초심취소')return '초심판정을 취소하였다';
+  if(r.raw==='초심일부취소')return '초심판정의 일부를 취소하였다';
+  return {'인정':'신청을 인정하였다','일부인정':'신청의 일부를 인정하였다','기각':'신청을 기각하였다','각하':'신청을 각하하였다'}[r.res]||'판정하였다(결론은 원문 확인 필요)';
+}
+function sentence(r){
+  const q=reasoningAt(r).map(([s,i],n,a)=>(n?(i===a[n-1][1]+1?' ':' (중략) '):'')+s).join('');
+  return r.comm+'는 '+kdate(r.date)+' 판정('+r.caseNo+')에서 '+(q?'“'+q+'”라고 판단하여 ':'')+conclusion(r)+'.';
+}
+$('mkOp').onclick=()=>{
+  const p=picked();if(!p.length){$('op').value='표에서 사건을 먼저 체크해 주세요.';return}
+  const groups=[p.filter(r=>/인정/.test(r.res)),p.filter(r=>r.res==='기각'||r.res==='각하'),p.filter(r=>r.res==='확인필요')];
+  $('op').value=groups.filter(g=>g.length).map(g=>g.map(sentence).join(' ')).join('\n\n');
+};
+$('mkCite').onclick=()=>{$('op').value=picked().map(r=>r.comm+' '+kdate(r.date)+' 판정, '+r.caseNo).join('\n')||'표에서 사건을 먼저 체크해 주세요.'};
+$('copy').onclick=async()=>{const t=$('op');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}};
+$('clr').onclick=()=>{sel.clear();table()};
+$('csv').onclick=()=>{
+  const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const rows=[['판정일','위원회','사건번호','결과','유형','사유','쟁점','판정사항','판정요지']].concat((sel.size?picked():LIST).map(r=>[r.date,r.comm,r.caseNo,r.res+(r.est?'(추정)':''),r.type,r.reasons.join(', '),r.issues.join(', '),r.sahang,r.yoji]));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));
+  a.download='판정검색결과.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+function start(){
+    const last=ROWS.reduce((m,r)=>r.date>m?r.date:m,'');
+  $('info').textContent=ROWS.length.toLocaleString()+'건 · 최근 판정일 '+last;
+  const opts=(el,label,vals)=>el.innerHTML='<option value="">'+label+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+  opts($('fComm'),'위원회 전체',[...new Set(ROWS.map(r=>r.comm))].filter(Boolean).sort());
+  opts($('fRes'),'결과 전체',['인정','일부인정','기각','각하','확인필요']);
+  run();
+}
+let timer;
+$('q').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{page=1;$('fSort').value=$('q').value.trim()?'rel':'date';run()},300)};
+['fComm','fRes','fFrom','fTo','fSort'].forEach(id=>$(id).onchange=()=>{page=1;run()});
+$('reset').onclick=()=>{['q','fComm','fRes','fFrom','fTo'].forEach(id=>$(id).value='');$('fSort').value='date';state.area=state.type='';state.reason.clear();state.issue.clear();page=1;run()};
+$('prev').onclick=()=>{page--;table();scrollTo(0,0)};
+$('next').onclick=()=>{page++;table();scrollTo(0,0)};
+/* ---------- 공통: 자료 읽기, 메뉴 ---------- */
+async function loadData(name){
+  for(const path of ['data/'+name+'.json.gz','data/'+name+'.json']){
+    const r=await fetch(path,{cache:'no-cache'});
+    if(!r.ok)continue;
+    const b=new Uint8Array(await r.arrayBuffer());
+    const gz=b[0]===0x1f&&b[1]===0x8b;
+    const s=gz?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);
+    return JSON.parse(s);
+  }
+  return null;
+}
+const EMPTY='<div class="card">아직 모은 자료가 없습니다.</div>';
+const words=q=>q.trim().split(/\s+/).filter(Boolean).map(norm);
+const match=(text,ws)=>ws.every(w=>text.includes(w));
+function mark(text,ws){
+  if(!ws.length)return esc(text);
+  const re=new RegExp('('+ws.map(w=>[...w].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')).join('|')+')','gi');
+  return String(text).split(re).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('');
+}
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const loaded={};
+async function once(name,init){
+  if(loaded[name])return;loaded[name]=true;
+  const box=$('v-'+name);
+  box.querySelector('.state').innerHTML='<div class="card">자료를 읽는 중입니다.</div>';
+  try{
+    const d=await loadData(name);
+    box.querySelector('.state').innerHTML=d?'':EMPTY;
+    box.querySelector('.body').hidden=!d;
+    if(d)await init(d,box.querySelector('.state'));
+  }catch(e){loaded[name]=false;box.querySelector('.state').innerHTML='<div class="card">자료를 읽지 못했습니다. 새로고침해 주세요.</div>'}
+}
+
+/* ---------- 판정 검색 ---------- */
+async function initCases(d,state){
+  const items=d.cases||[];
+  ROWS=[];
+  $('v-cases').querySelector('.body').hidden=true;
+  for(let i=0;i<items.length;i++){
+    ROWS.push(makeRow(items[i],i));
+    if(i%2000===1999){state.innerHTML='<div class="card">분류 중: '+(i+1).toLocaleString()+' / '+items.length.toLocaleString()+'건</div>';await new Promise(r=>setTimeout(r))}
+  }
+  await train(ROWS);
+  link();
+  for(const r of ROWS){r.h1=norm(r.sahang);r.h2=norm([r.caseNo,r.comm,r.type,r.reasons.join(' '),r.issues.join(' ')].join(' '));r.h3=norm(r.yoji)}
+  state.innerHTML='';$('v-cases').querySelector('.body').hidden=false;
+  start();
+}
+
+/* ---------- 법령 ---------- */
+function initLaws(d){
+  const laws=d.laws||[];
+  const arts=laws.flatMap(l=>(l.articles||[]).map(a=>({l,a,h:norm(l.name+' '+a.no+' '+(a.title||'')+' '+a.text)})));
+  $('lawSel').innerHTML='<option value="">전체 법령</option>'+laws.map((l,i)=>'<option value="'+i+'">'+esc(l.name)+'</option>').join('');
+  const show=()=>{
+    const ws=words($('lawQ').value),li=$('lawSel').value,one=li===''?null:laws[+li];
+    if(!ws.length&&!one){$('lawOut').innerHTML='<div class="card">법령을 고르거나 검색어를 넣어 주세요. 예: 해고 서면통지</div>';return}
+    const hit=arts.filter(x=>(!one||x.l===one)&&match(x.h,ws)),cap=one&&!ws.length?hit.length:100;
+    $('lawOut').innerHTML='<p class="hint">'+hit.length.toLocaleString()+'개 조문'+(hit.length>cap?' 중 '+cap+'개 표시':'')+' · 수집일 '+esc(d.updated||'-')+'</p>'+hit.slice(0,cap).map(x=>'<div class="card"><b>'+esc(x.l.name)+' '+esc(x.a.no)+(x.a.title?' ('+mark(x.a.title,ws)+')':'')+'</b>'+(x.l.enforced?' <span class="hint">시행 '+esc(x.l.enforced)+'</span>':'')+'<div class="pre">'+mark(x.a.text,ws)+'</div></div>').join('');
+  };
+  $('lawQ').oninput=show;$('lawSel').onchange=show;show();
+}
+
+/* ---------- 노동이슈 ---------- */
+function initIssues(d){
+  const items=(d.items||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('isCat').innerHTML='<option value="">전체 분류</option>'+[...new Set(items.map(x=>x.category).filter(Boolean))].map(c=>'<option>'+esc(c)+'</option>').join('');
+  const show=()=>{
+    const ws=words($('isQ').value),cat=$('isCat').value;
+    const hit=items.filter(x=>(!cat||x.category===cat)&&match(norm(x.title+' '+(x.summary||'')+' '+(x.source||'')),ws)).slice(0,200);
+    let day='';
+    $('isOut').innerHTML='<p class="hint">마지막 수집 '+esc(d.updated||'-')+'</p>'+hit.map(x=>{
+      const head=x.date!==day?'<h3>'+esc(day=x.date)+'</h3>':'',u=safeUrl(x.url);
+      return head+'<div class="card"><span class="tag">'+esc(x.category||'')+'</span> '+(u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+mark(x.title,ws)+'</a>':mark(x.title,ws))+' <span class="hint">'+esc(x.source||'')+'</span>'+(x.summary?'<div>'+mark(x.summary,ws)+'</div>':'')+'</div>'}).join('');
+  };
+  $('isQ').oninput=show;$('isCat').onchange=show;show();
+}
+
+/* ---------- 매뉴얼·질의회시 ---------- */
+function initGuides(d){
+  const units=(d.units||[]).map(u=>({...u,h:norm(u.title+' '+u.text),t:norm(u.title)}));
+  $('gdDoc').innerHTML='<option value="">전체 자료</option>'+[...new Set(units.map(u=>u.doc))].sort().map(c=>'<option>'+esc(c)+'</option>').join('');
+  const show=()=>{
+    const ws=words($('gdQ').value),doc=$('gdDoc').value;
+    if(!ws.length&&!doc){$('gdOut').innerHTML='<div class="card">검색어를 넣어 주세요. 예: 연차 1년 미만</div>';return}
+    const hit=units.filter(u=>(!doc||u.doc===doc)&&match(u.h,ws)).sort((a,b)=>ws.filter(w=>b.t.includes(w)).length-ws.filter(w=>a.t.includes(w)).length||String(b.date||'').localeCompare(String(a.date||'')));
+    $('gdOut').innerHTML='<p class="hint">'+hit.length.toLocaleString()+'건'+(hit.length>60?' 중 60건 표시':'')+'</p>'+hit.slice(0,60).map(u=>{
+      const at=ws.length?Math.max(0,u.text.indexOf($('gdQ').value.trim().split(/\s+/)[0])-60):0;
+      return '<details class="card"><summary><b>'+mark(u.title,ws)+'</b><div class="hint">'+esc(u.doc)+(u.date?' · '+esc(u.date):'')+(u.page?' · '+esc(u.page)+'쪽':'')+'</div>'+mark(u.text.slice(at,at+200),ws)+'…</summary><div class="pre">'+mark(u.text,ws)+'</div></details>'}).join('');
+  };
+  $('gdQ').oninput=show;$('gdDoc').onchange=show;show();
+}
+
+const TABS={cases:initCases,laws:initLaws,issues:initIssues,guides:initGuides};
+function route(){
+  const t=TABS[location.hash.slice(1)]?location.hash.slice(1):'cases';
+  for(const k in TABS){$('v-'+k).hidden=k!==t;document.querySelector('nav a[href="#'+k+'"]').classList.toggle('on',k===t)}
+  $('drawer').style.display='none';
+  once(t,TABS[t]);
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
