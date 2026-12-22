@@ -9,26 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch two result pages of the judgment list
-        run: |
-          mkdir -p out
-          UA="nomu-search-collector/0.1 (+https://github.com/${GITHUB_REPOSITORY})"
-          B=https://nlrc.go.kr/nlrc/mainCase/judgment/search
-          curl -sS --max-time 60 -A "$UA" -c jar -o /dev/null "$B/index.do"
-          one() {
-            out=$1; shift
-            sleep 3
-            curl -sS --max-time 90 -A "$UA" -b jar -c jar -e "$B/index.do" -H 'X-Requested-With: XMLHttpRequest' \
-              "$@" -o "out/$out" -w "$out http=%{http_code} size=%{size_download}\n" | tee -a out/status.txt
-          }
-          D="--data key_end_fdate=2026-11-01 --data key_end_tdate=2026-12-22 --data key_comm_code="
-          one bh.html --data-urlencode 'searchGubn[]=BH' --data 'currentPage=1' --data-urlencode 'pQuery=해고' $D "$B/list.do"
-          one bhempty.html --data-urlencode 'searchGubn[]=BH' --data 'currentPage=1' --data 'pQuery=' $D "$B/list.do"
-          one bh2.html --data-urlencode 'searchGubn[]=BH' --data 'currentPage=2' --data 'pQuery=' $D "$B/list.do"
-          one bhword.html --data-urlencode 'searchGubn[]=BH' --data 'currentPage=1' --data-urlencode 'pQuery=여부' $D "$B/list.do"
-          one detail.html --data 'type=brjuPoin' --data 'subType=06' --data 'even_gubn=JR01' --data 'comm_code=06' \
-            --data 'even_numb=2609080947520099220' --data 'resu_yeno=Y' --data 'midd_rscd=11' \
-            --data 'r_merge_yesno=N' --data 'r_rep_merge_yesno=N' --data 'r_link_even_numb=' --data 'detail_gubn=' "$B/detail.do"
+      - uses: actions/checkout@v4
+      - name: Compare search words
+        run: python3 tools/probe.py
       - name: Save the result to a temporary branch
         run: |
           cd out
