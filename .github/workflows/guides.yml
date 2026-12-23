@@ -1,0 +1,37 @@
+name: 자료 폴더 바로 반영
+
+on:
+  push:
+    branches: [main]
+    paths: ['tools/guides_folder.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: guides
+  cancel-in-progress: false
+
+jobs:
+  guides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 20
+      - name: 반영
+        env:
+          GIT_PUSH: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          pip install -q pypdf olefile
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/guides.py
+      - name: 사이트 다시 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "게시 요청 실패"

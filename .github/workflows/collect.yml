@@ -1,4 +1,4 @@
-name: 판정 자료 매일 수집
+name: 판정·법령 자료 매일 수집
 
 on:
   schedule:
@@ -32,6 +32,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pip install -q pypdf olefile || true
+          if [ -z "$WINDOW" ] || [ "$(TZ=Asia/Seoul date +%H)" -lt 4 ] || [ "$(TZ=Asia/Seoul date +%H)" -ge 23 ]; then
+            python3 tools/laws.py || echo "::warning::법령 수집 일부 실패"
+            WINDOW= python3 tools/guides.py || echo "::warning::자료 폴더 반영 실패"
+          fi
           python3 tools/collect.py
       - name: 사이트 다시 게시
         if: always()

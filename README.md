@@ -9,9 +9,9 @@
 | 파일 | 형식 |
 |---|---|
 | `data/cases/index.json`, `data/cases/YYYY-MM.json.gz` | 판정월별 파일. `{"cases":[{"comm","caseNo","caseNm","date","result","sahang","yoji","k"}]}` |
-| `data/laws` | `{"updated","laws":[{"name","enforced","articles":[{"no","title","text"}]}]}` |
+| `data/laws/index.json`, `data/laws/<법령ID>.json.gz` | 목록과 법령별 본문. `{"articles":[{"no","title","text","chapter"}],"tables":[]}` (`tools/laws.py`, law.go.kr) |
 | `data/issues` | `{"updated","items":[{"date","category","title","source","url","summary"}]}` |
-| `data/guides` | `{"units":[{"doc","date","page","title","text"}]}` |
+| `data/guides/index.json`, `data/guides/<파일ID>.json.gz` | `tools/guides_folder.txt`에 적은 드라이브 공개 폴더의 PDF·HWP·HWPX·DOCX·TXT 본문 (`tools/guides.py`) |
 
 ## 판정 자료 수집
 

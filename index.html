@@ -44,6 +44,14 @@ td .m{font-size:12px;color:var(--sub)}
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(680px,100%);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.18);padding:20px;overflow:auto;display:none;z-index:5}
 #drawer h2{font-size:16px;margin:8px 0}
 #drawer .body{white-space:pre-wrap;line-height:1.9}
+.lawgrid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:12px;align-items:start}
+#lawList{max-height:calc(100vh - 24px);overflow:auto;position:sticky;top:12px;padding:6px}
+#lawList a{display:block;padding:5px 9px;border-radius:7px;color:inherit;text-decoration:none;font-size:13px;cursor:pointer}
+#lawList a:hover{background:var(--accbg)}#lawList a.on{background:var(--acc);color:#fff}
+.art{scroll-margin-top:12px}.art .t{font-weight:700}.art .pre{line-height:1.9}.art.target{border-color:var(--acc);box-shadow:0 0 0 2px var(--accbg)}
+.art a.ref{color:var(--acc);text-decoration:none;cursor:pointer}
+.ktabs{display:flex;gap:4px;margin:8px 0 0}.ktabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:800px){.lawgrid{grid-template-columns:1fr}#lawList{position:static;max-height:220px}}
 [hidden]{display:none!important}
 @media(max-width:800px){table,thead,tbody,tr,td{display:block;width:auto!important}thead{display:none}tr{border-bottom:2px solid var(--line)}td{border:0;padding:4px 10px}}
 </style>
@@ -87,7 +95,13 @@ td .m{font-size:12px;color:var(--sub)}
   <p class="hint">결과, 유형, 사유, 쟁점은 낱말 규칙으로 자동 분류한 것이라 틀릴 수 있습니다. 결과 옆의 * 표시는 판정사항 문구나 초심 결과로 추정한 값입니다. 인정률은 (인정+일부인정) ÷ (인정+일부인정+기각)이며 각하는 뺍니다. 초심과 재심은 각각 1건으로 셉니다.</p>
 </div>
 </section>
-<section id="v-laws" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="lawQ" placeholder="조문 검색" style="flex:1 1 320px"><select id="lawSel"></select></div></div><div id="lawOut"></div></div></div></section>
+<section id="v-laws" hidden><div class="wrap"><div class="state"></div><div class="body" hidden>
+  <div class="card">
+    <div class="row"><input type="search" id="lawQ" placeholder="예: 근기법 23조   |   산안법 시행령 16조   |   해고 서면통지" style="flex:1 1 420px;padding:9px 12px"><div class="tabs" id="lawScope" style="margin:0"></div></div>
+    <p class="hint">법령 약칭과 조문 번호를 넣으면 그 조문으로 갑니다. 낱말만 넣으면 모든 법령 본문에서 찾습니다. 부칙과 별표 본문은 담지 않았습니다.</p>
+  </div>
+  <div class="lawgrid"><aside class="card" id="lawList"></aside><div id="lawOut"></div></div>
+</div></div></section>
 <section id="v-issues" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="isQ" placeholder="이슈 검색" style="flex:1 1 320px"><select id="isCat"></select></div></div><div id="isOut"></div></div></div></section>
 <section id="v-guides" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="gdQ" placeholder="매뉴얼·질의회시 검색" style="flex:1 1 320px"><select id="gdDoc"></select></div></div><div id="gdOut"></div></div></div></section>
 <aside id="drawer"></aside>
@@ -413,6 +427,17 @@ async function loadJson(path){
 async function loadData(name){
   return await loadJson('data/'+name+'.json.gz')||await loadJson('data/'+name+'.json');
 }
+/* 매뉴얼 자료는 드라이브 파일별로 나뉘어 있다 (tools/guides.py) */
+async function loadGuides(){
+  const ix=await loadJson('data/guides/index.json');
+  if(!ix)return loadData('guides');
+  const units=[],ok=ix.files.filter(f=>f.file);
+  for(let i=0;i<ok.length;i+=6){
+    const part=await Promise.all(ok.slice(i,i+6).map(f=>loadJson('data/guides/'+f.file)));
+    for(const d of part)if(d)for(const u of d.units)units.push(u);
+  }
+  return units.length||ix.files.length?{units,info:ix}:null;
+}
 /* 판정 자료는 판정월별 파일로 나뉘어 있다 (tools/collect.py) */
 async function loadCases(){
   const ix=await loadJson('data/cases/index.json');
@@ -441,7 +466,7 @@ async function once(name,init){
   const box=$('v-'+name);
   box.querySelector('.state').innerHTML='<div class="card">자료를 읽는 중입니다.</div>';
   try{
-    const d=await(name==='cases'?loadCases():loadData(name));
+    const d=await(name==='cases'?loadCases():name==='laws'?loadJson('data/laws/index.json'):name==='guides'?loadGuides():loadData(name));
     box.querySelector('.state').innerHTML=d?'':EMPTY;
     box.querySelector('.body').hidden=!d;
     if(d)await init(d,box.querySelector('.state'));
@@ -467,17 +492,110 @@ async function initCases(d,state){
 }
 
 /* ---------- 법령 ---------- */
-function initLaws(d){
-  const laws=d.laws||[];
-  const arts=laws.flatMap(l=>(l.articles||[]).map(a=>({l,a,h:norm(l.name+' '+a.no+' '+(a.title||'')+' '+a.text)})));
-  $('lawSel').innerHTML='<option value="">전체 법령</option>'+laws.map((l,i)=>'<option value="'+i+'">'+esc(l.name)+'</option>').join('');
-  const show=()=>{
-    const ws=words($('lawQ').value),li=$('lawSel').value,one=li===''?null:laws[+li];
-    if(!ws.length&&!one){$('lawOut').innerHTML='<div class="card">법령을 고르거나 검색어를 넣어 주세요. 예: 해고 서면통지</div>';return}
-    const hit=arts.filter(x=>(!one||x.l===one)&&match(x.h,ws)),cap=one&&!ws.length?hit.length:100;
-    $('lawOut').innerHTML='<p class="hint">'+hit.length.toLocaleString()+'개 조문'+(hit.length>cap?' 중 '+cap+'개 표시':'')+' · 수집일 '+esc(d.updated||'-')+'</p>'+hit.slice(0,cap).map(x=>'<div class="card"><b>'+esc(x.l.name)+' '+esc(x.a.no)+(x.a.title?' ('+mark(x.a.title,ws)+')':'')+'</b>'+(x.l.enforced?' <span class="hint">시행 '+esc(x.l.enforced)+'</span>':'')+'<div class="pre">'+mark(x.a.text,ws)+'</div></div>').join('');
+const ALIAS={'근기법':'근로기준법','최임법':'최저임금법','퇴직급여법':'근로자퇴직급여 보장법','퇴급법':'근로자퇴직급여 보장법','근퇴법':'근로자퇴직급여 보장법',
+  '임채법':'임금채권보장법','남녀고용평등법':'남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률','남녀고평법':'남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률','고평법':'남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률',
+  '기간제법':'기간제 및 단시간근로자 보호 등에 관한 법률','파견법':'파견근로자 보호 등에 관한 법률','채용절차법':'채용절차의 공정화에 관한 법률',
+  '고령자고용법':'고용상 연령차별금지 및 고령자고용촉진에 관한 법률','연령차별금지법':'고용상 연령차별금지 및 고령자고용촉진에 관한 법률',
+  '외국인고용법':'외국인근로자의 고용 등에 관한 법률','외고법':'외국인근로자의 고용 등에 관한 법률','장애인고용법':'장애인고용촉진 및 직업재활법','장고법':'장애인고용촉진 및 직업재활법',
+  '직안법':'직업안정법','근복법':'근로복지기본법','가사근로자법':'가사근로자의 고용개선 등에 관한 법률','건설근로자법':'건설근로자의 고용개선 등에 관한 법률',
+  '노조법':'노동조합 및 노동관계조정법','노동조합법':'노동조합 및 노동관계조정법','노위법':'노동위원회법','근참법':'근로자참여 및 협력증진에 관한 법률',
+  '공무원노조법':'공무원의 노동조합 설립 및 운영 등에 관한 법률','교원노조법':'교원의 노동조합 설립 및 운영 등에 관한 법률',
+  '산안법':'산업안전보건법','중처법':'중대재해 처벌 등에 관한 법률','중대재해처벌법':'중대재해 처벌 등에 관한 법률',
+  '산재법':'산업재해보상보험법','산재보험법':'산업재해보상보험법','고보법':'고용보험법','징수법':'고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률','보험료징수법':'고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률',
+  '노무사법':'공인노무사법','산안규칙':'산업안전보건기준에 관한 규칙','안전보건규칙':'산업안전보건기준에 관한 규칙','취업제한규칙':'유해ㆍ위험작업의 취업 제한에 관한 규칙'};
+const squash=s=>norm(s).replace(/[·ㆍ.]/g,'');
+async function initLaws(d,state){
+  const metas=d.laws||[],families=[...new Set(metas.map(m=>m.family))];
+  const names={};
+  for(const m of metas)names[squash(m.key)]=m;
+  for(const a in ALIAS){const m=names[squash(ALIAS[a])];if(m)names[squash(a)]=m}
+  for(const a in ALIAS){const m=names[squash(a)];if(!m||m.kind!=='법'||!a.endsWith('법'))continue;
+    for(const [suf,kind] of [['령','시행령'],['칙','시행규칙']]){const x=metas.find(y=>y.key===m.key+' '+kind);if(x)names[squash(a.slice(0,-1))+suf]=x}}
+  const keys=Object.keys(names).sort((a,b)=>b.length-a.length);
+  const texts={};
+  const read=async m=>texts[m.key]||(texts[m.key]=await loadJson('data/laws/'+m.file));
+  let cur=metas[0],scope='',allReady=null;
+  const readAll=()=>allReady||(allReady=(async()=>{for(let i=0;i<metas.length;i+=8)await Promise.all(metas.slice(i,i+8).map(read))})().catch(e=>{allReady=null;throw e}));
+  const siteUrl=m=>'https://www.law.go.kr/%EB%B2%95%EB%A0%B9/'+encodeURIComponent(m.name.replace(/ /g,''));
+  const inFamily=(f,kind)=>metas.filter(m=>m.family===f&&m.kind===kind);
+
+  /* "근기법 23조", "산안법 시행령 16조의2", "근기령 7조" → {law, no, rest} */
+  function parse(q){
+    let t=squash(q),m=null,key=keys.find(k=>t.startsWith(k));
+    if(key){
+      m=names[key];t=t.slice(key.length);
+      const k=t.match(/^(시행령|령|시행규칙|규칙)/);
+      if(k&&m.kind==='법'){const want=k[1].endsWith('령')?'시행령':'규칙',x=inFamily(m.family,want)[0];if(x){m=x;t=t.slice(k[1].length)}}
+    }
+    const a=t.match(/^제?(\d+)조(?:의(\d+))?$/);
+    return {law:m,no:a?'제'+a[1]+'조'+(a[2]?'의'+a[2]:''):'',rest:a?'':t};
+  }
+
+  function list(){
+    $('lawList').innerHTML=families.map(f=>{const m=inFamily(f,'법')[0]||metas.find(x=>x.family===f);return '<a data-f="'+esc(f)+'"'+(cur.family===f?' class="on"':'')+'>'+esc(m.name)+'</a>'}).join('');
+  }
+  function head(){
+    const kinds=['법','시행령','규칙'];
+    const sib=metas.filter(m=>m.family===cur.family&&m.kind==='규칙');
+    return '<div class="card"><b style="font-size:17px">'+esc(cur.name)+'</b><div class="hint">시행 '+esc(cur.enforced)+' · 공포 '+esc(cur.promulgated)+' 제'+esc(cur.ancNo)+'호 · 조문 '+cur.count+'개 · 확인일 '+esc(d.checked)+' · <a href="'+siteUrl(cur)+'" target="_blank" rel="noopener noreferrer">법제처 원문</a></div>'+
+      '<div class="ktabs">'+kinds.map(k=>'<button data-k="'+k+'"'+(cur.kind===k?' class="on"':'')+(inFamily(cur.family,k).length?'':' disabled')+'>'+k+'</button>').join('')+'</div>'+
+      (cur.kind==='규칙'&&sib.length>1?'<div class="tabs" style="margin:8px 0 0">'+sib.map(m=>'<span class="chip'+(m===cur?' on':'')+'" data-key="'+esc(m.key)+'">'+esc(m.name)+'</span>').join('')+'</div>':'')+'</div>';
+  }
+  const refs=html=>html.replace(/(?<![」』]\s?)제(\d+)조(의\d+)?/g,(x,n,s)=>'<a class="ref" data-no="제'+n+'조'+(s||'')+'">'+x+'</a>');
+  function card(a,ws,opt){
+    return '<div class="card art"'+(opt.id?' id="a-'+esc(a.no)+'"':'')+'><div class="t">'+(opt.law?'<a class="ref" data-key="'+esc(opt.law.key)+'" data-no="'+esc(a.no)+'">'+esc(opt.law.name)+' '+esc(a.no)+'</a>':esc(a.no))+(a.title?' ('+mark(a.title,ws)+')':'')+'</div><div class="pre">'+(opt.link?refs(mark(a.text,ws)):mark(a.text,ws))+'</div></div>';
+  }
+  async function view(target){
+    const m=cur;list();
+    $('lawOut').innerHTML=head()+'<div class="card">본문을 읽는 중입니다.</div>';
+    const t=await read(m);
+    if(m!==cur||$('lawQ').dataset.mode==='search')return;
+    let ch='';
+    const body=t.articles.map(a=>{const h=a.chapter&&a.chapter!==ch?'<h3>'+esc(ch=a.chapter)+'</h3>':'';return h+card(a,[],{id:true,link:true})}).join('');
+    const tables=t.tables.length?'<details class="card"><summary><b>별표 '+t.tables.length+'건</b> <span class="hint">목록만 담았습니다. 내용은 법제처 원문에서 봅니다.</span></summary>'+t.tables.map(x=>'<div>'+esc(x)+'</div>').join('')+'</details>':'';
+    $('lawOut').innerHTML=head()+body+tables;
+    if(target){const el=document.getElementById('a-'+target);
+      if(el){el.classList.add('target');el.scrollIntoView()}
+      else $('lawOut').insertAdjacentHTML('afterbegin','<div class="card">'+esc(m.name)+'에 '+esc(target)+'가 없습니다.</div>')}
+  }
+  function open(m,no){cur=m;$('lawQ').dataset.mode='';return view(no)}
+  let timer,seq=0;
+  async function search(){
+    const n=++seq,q=$('lawQ').value.trim();
+    if(!q){$('lawQ').dataset.mode='';return view()}
+    const p=parse(q);
+    if(p.no)return open(p.law||cur,p.no);
+    if(p.law&&!p.rest)return open(p.law);
+    $('lawQ').dataset.mode='search';
+    $('lawOut').innerHTML='<div class="card">모든 법령을 읽는 중입니다.</div>';
+    await readAll();
+    if(n!==seq)return;
+    let ws=words(q),one=null;
+    const first=squash(ws[0]||'');
+    if(ws.length>1&&names[first]){one=names[first];ws=ws.slice(1)}
+    const hit=[];
+    for(const m of metas){
+      if(one?m.family!==one.family:false)continue;
+      if(scope&&m.kind!==scope)continue;
+      for(const a of texts[m.key].articles)if(match(norm(a.title+' '+a.text),ws))hit.push({m,a,t:ws.filter(w=>norm(a.title).includes(w)).length});
+    }
+    hit.sort((x,y)=>y.t-x.t);
+    $('lawOut').innerHTML='<p class="hint">'+hit.length.toLocaleString()+'개 조문'+(hit.length>100?' 중 100개 표시':'')+' · 제목에 검색어가 있는 조문부터</p>'+(hit.slice(0,100).map(x=>card(x.a,ws,{law:x.m})).join('')||'<div class="card">찾는 조문이 없습니다.</div>');
+  }
+  const chips=()=>{$('lawScope').innerHTML=[['','전체'],['법','법'],['시행령','시행령'],['규칙','규칙']].map(([v,l])=>'<span class="chip'+(scope===v?' on':'')+'" data-s="'+v+'">'+l+'</span>').join('')};
+  $('lawScope').onclick=e=>{const c=e.target.closest('[data-s]');if(!c)return;scope=c.dataset.s;chips();if($('lawQ').value.trim())search()};
+  $('lawQ').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,350)};
+  $('lawList').onclick=e=>{const a=e.target.closest('[data-f]');if(!a)return;$('lawQ').value='';open(inFamily(a.dataset.f,'법')[0]||metas.find(m=>m.family===a.dataset.f));$('lawOut').scrollIntoView()};
+  $('lawOut').onclick=e=>{
+    const k=e.target.closest('[data-k]'),c=e.target.closest('[data-key]:not([data-no])'),r=e.target.closest('a.ref');
+    if(k){$('lawQ').value='';open(inFamily(cur.family,k.dataset.k)[0])}
+    else if(c){$('lawQ').value='';open(metas.find(m=>m.key===c.dataset.key))}
+    else if(r){
+      if(r.dataset.key){$('lawQ').value='';open(metas.find(m=>m.key===r.dataset.key),r.dataset.no)}
+      else{const el=document.getElementById('a-'+r.dataset.no);if(el){document.querySelectorAll('.art.target').forEach(x=>x.classList.remove('target'));el.classList.add('target');el.scrollIntoView()}}
+    }
   };
-  $('lawQ').oninput=show;$('lawSel').onchange=show;show();
+  chips();await view();
 }
 
 /* ---------- 노동이슈 ---------- */
@@ -496,7 +614,11 @@ function initIssues(d){
 }
 
 /* ---------- 매뉴얼·질의회시 ---------- */
-function initGuides(d){
+function initGuides(d,state){
+  if(d.info){
+    const bad=d.info.files.filter(f=>f.error);
+    state.innerHTML='<p class="hint">자료 '+(d.info.files.length-bad.length)+'개 · 마지막 반영 '+esc(d.info.updated)+'</p>'+(bad.length?'<details class="card"><summary>읽지 못한 파일 '+bad.length+'개</summary>'+bad.map(f=>'<div>'+esc(f.name)+' <span class="hint">'+esc(f.error)+'</span></div>').join('')+'</details>':'');
+  }
   const units=(d.units||[]).map(u=>({...u,h:norm(u.title+' '+u.text),t:norm(u.title)}));
   $('gdDoc').innerHTML='<option value="">전체 자료</option>'+[...new Set(units.map(u=>u.doc))].sort().map(c=>'<option>'+esc(c)+'</option>').join('');
   const show=()=>{
@@ -505,7 +627,7 @@ function initGuides(d){
     const hit=units.filter(u=>(!doc||u.doc===doc)&&match(u.h,ws)).sort((a,b)=>ws.filter(w=>b.t.includes(w)).length-ws.filter(w=>a.t.includes(w)).length||String(b.date||'').localeCompare(String(a.date||'')));
     $('gdOut').innerHTML='<p class="hint">'+hit.length.toLocaleString()+'건'+(hit.length>60?' 중 60건 표시':'')+'</p>'+hit.slice(0,60).map(u=>{
       const at=ws.length?Math.max(0,u.text.indexOf($('gdQ').value.trim().split(/\s+/)[0])-60):0;
-      return '<details class="card"><summary><b>'+mark(u.title,ws)+'</b><div class="hint">'+esc(u.doc)+(u.date?' · '+esc(u.date):'')+(u.page?' · '+esc(u.page)+'쪽':'')+'</div>'+mark(u.text.slice(at,at+200),ws)+'…</summary><div class="pre">'+mark(u.text,ws)+'</div></details>'}).join('');
+      return '<details class="card"><summary><b>'+mark(u.title,ws)+'</b><div class="hint">'+esc(u.doc)+(u.date?' · '+esc(u.date):'')+(u.page?' · '+esc(u.page)+'쪽':'')+'</div>'+mark(u.text.slice(at,at+200),ws)+'…</summary><div class="pre">'+mark(u.text,ws)+'</div>'+(safeUrl(u.url)?'<p><a href="'+safeUrl(u.url)+'" target="_blank" rel="noopener noreferrer">원본 파일 열기</a></p>':'')+'</details>'}).join('');
   };
   $('gdQ').oninput=show;$('gdDoc').onchange=show;show();
 }
