@@ -7,14 +7,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-      - name: Fetch one law text
-        run: python3 tools/probe_law.py
+      - name: Collect all laws once
+        run: python3 tools/laws.py
       - name: Save the result to a temporary branch
         if: always()
         run: |
+          cp -r data/laws out
           cd out
           git init -q
           git config user.name "github-actions"
