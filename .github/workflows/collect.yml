@@ -2,12 +2,10 @@ name: 판정 자료 매일 수집
 
 on:
   schedule:
-    - cron: '17 17 * * *'   # 한국시간 02:17
-    - cron: '17 23 * * *'   # 한국시간 08:17 (앞 실행이 접속에 실패했을 때 대비)
+    # 수집은 한국시간 01:00~03:55에만 한다. 예약 실행이 늦게 시작되는 것을 감안해 일찍 걸어 두고 1시까지 기다린다.
+    - cron: '17 15 * * *'   # 한국시간 00:17
+    - cron: '7 17 * * *'    # 한국시간 02:07 (앞 실행이 접속에 실패했을 때 대비)
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['tools/collect.py', '.github/workflows/collect.yml']
 
 permissions:
   contents: write
@@ -28,7 +26,8 @@ jobs:
       - name: 수집
         env:
           GIT_PUSH: '1'
-          BUDGET_MIN: '300'
+          BUDGET_MIN: '170'
+          WINDOW: ${{ github.event_name == 'schedule' && '01:00-03:55' || '' }}
           PYTHONUNBUFFERED: '1'
         run: |
           git config user.name "github-actions[bot]"

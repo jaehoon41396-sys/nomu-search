@@ -14,10 +14,12 @@ CATS = {'BH': ['신청'], 'DR': ['신청'], 'RP': ['신청'], 'SP': ['신청'], 
 DELAY = float(os.environ.get('DELAY', '1.2'))
 BUDGET = float(os.environ.get('BUDGET_MIN', '300')) * 60
 MAX_DETAILS = int(os.environ.get('MAX_DETAILS', '0'))
-RECENT_MONTHS = int(os.environ.get('RECENT_MONTHS', '6'))
+RECENT_MONTHS = int(os.environ.get('RECENT_MONTHS', '0'))  # 0이면 평일 3개월, 일요일 6개월
+WINDOW = os.environ.get('WINDOW', '')  # 예: '01:00-03:55' (한국시간). 비우면 BUDGET_MIN 동안 실행
+KST = datetime.timezone(datetime.timedelta(hours=9))
 OLDEST = os.environ.get('OLDEST', '2014-01')
 PUSH = os.environ.get('GIT_PUSH') == '1'
-START = time.time()
+DEADLINE = time.time() + BUDGET
 fetched = 0
 fails_in_a_row = 0
 
@@ -35,11 +37,11 @@ def request(path, data=None):
     global fails_in_a_row
     body = urllib.parse.urlencode(data).encode() if data else None
     headers = {'Referer': BASE + '/index.do', 'X-Requested-With': 'XMLHttpRequest'} if data else {}
-    for wait in (20, 60, 180, None):
+    for wait in (10, 30, 90, None):
         time.sleep(DELAY)
         try:
             req = urllib.request.Request(BASE + path, data=body, headers=headers)
-            text = opener.open(req, timeout=90).read().decode('utf-8', 'replace')
+            text = opener.open(req, timeout=30).read().decode('utf-8', 'replace')
             fails_in_a_row = 0
             return text
         except Exception as e:
@@ -129,8 +131,13 @@ def month_list(ym):
     return found
 
 
+def window_times(now, spec):
+    """now가 속한 날짜의 (시작, 종료) 시각."""
+    return [now.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
+
+
 def check_time():
-    if time.time() - START > BUDGET:
+    if time.time() > DEADLINE:
         raise Stop('이번 실행에 정한 시간이 끝났습니다')
 
 
@@ -161,7 +168,7 @@ def write_index(index):
 
 
 def today():
-    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    return datetime.datetime.now(KST).date()
 
 
 def previous(ym):
@@ -220,6 +227,16 @@ def collect_month(ym, index):
 
 
 def main():
+    global DEADLINE
+    if WINDOW:
+        now = datetime.datetime.now(KST)
+        start, end = window_times(now, WINDOW)
+        if now >= end:
+            print('정해진 시간(%s)이 지나 이번 실행은 건너뜁니다' % WINDOW, flush=True)
+            return
+        if now < start:
+            time.sleep((start - now).total_seconds())
+        DEADLINE = end.timestamp()
     OUT.mkdir(parents=True, exist_ok=True)
     index = read_index()
     try:
@@ -228,7 +245,8 @@ def main():
         print('사이트에 연결하지 못했습니다. 다음 예약 실행에서 다시 시도합니다.', flush=True)
         sys.exit(1)
     recent = [today().strftime('%Y-%m')]
-    while len(recent) < RECENT_MONTHS:
+    months = RECENT_MONTHS or (6 if today().weekday() == 6 else 3)
+    while len(recent) < months:
         recent.append(previous(recent[-1]))
     ok = True
     try:
