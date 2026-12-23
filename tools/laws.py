@@ -147,9 +147,12 @@ def main():
     result, failed, changed, streak = [], [], 0, 0
     deadline = time.time() + float(os.environ.get('LAW_BUDGET_MIN', '40')) * 60
 
-    def save(rows):
+    last = index.get('checked', '')
+
+    def save(rows, final=False):
         done = {r['key'] for r in rows}
-        path.write_text(json.dumps({'checked': today, 'failed': failed,
+        # 확인일은 모두 확인한 날만 바꾼다
+        path.write_text(json.dumps({'checked': today if final and not failed else last, 'failed': failed,
                                     'laws': rows + [m for k, m in old.items() if k not in done]},
                                    ensure_ascii=False, indent=1))
 
@@ -195,7 +198,7 @@ def main():
         save(result)
         if changed and streak < 2:
             publish('법령 반영 중 %s: %d개' % (today, len(result)))
-    save(result)
+    save(result, final=True)
     if result:
         publish('법령 확인 %s: %d개 (바뀜 %d, 실패 %d)' % (today, len(result), changed, len(failed)))
     print('법령 %d개, 새로 받음 %d, 실패 %d' % (len(result), changed, len(failed)))

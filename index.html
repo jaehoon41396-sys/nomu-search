@@ -541,7 +541,27 @@ async function initLaws(d,state){
       '<div class="ktabs">'+kinds.map(k=>'<button data-k="'+k+'"'+(cur.kind===k?' class="on"':'')+(inFamily(cur.family,k).length?'':' disabled')+'>'+k+'</button>').join('')+'</div>'+
       (cur.kind==='규칙'&&sib.length>1?'<div class="tabs" style="margin:8px 0 0">'+sib.map(m=>'<span class="chip'+(m===cur?' on':'')+'" data-key="'+esc(m.key)+'">'+esc(m.name)+'</span>').join('')+'</div>':'')+'</div>';
   }
-  const refs=html=>html.replace(/(?<![」』]\s?)제(\d+)조(의\d+)?/g,(x,n,s)=>'<a class="ref" data-no="제'+n+'조'+(s||'')+'">'+x+'</a>');
+  /* 조문 번호 연결. 「다른 법」, "법", "영", "같은 법" 뒤에 나열된 번호는 그 법령으로 잇고, 모르는 법령이면 잇지 않는다. */
+  const GAP=/^(?:\s|,|ㆍ|및|또는|부터|까지|와|과|제\d+[항호]|의\d+|[가-하]목|각\s*[호목]|단서|본문|전단|후단|\((?:[^()]|\([^()]*\))*\))*$/;
+  function refs(html){
+    const fam=k=>metas.find(x=>x.family===cur.family&&x.kind===k)||null;
+    let ctx=cur,named=null,end=-1;
+    return html.replace(/「[^」]*」|(?<![가-힣])같은\s*(?:법|영|규칙)(?:\s*시행령|\s*시행규칙)?|(?<![가-힣])(?:법|영)(?=\s*제\d+조)|제(\d+)조(의\d+)?/g,(x,n,sub,at,all)=>{
+      const near=end>=0&&GAP.test(all.slice(end,at).replace(/<\/?mark>/g,''));
+      end=at+x.length;
+      if(n===undefined){
+        if(x[0]==='「')ctx=named=names[squash(x.slice(1,-1).replace(/<\/?mark>/g,''))]||null;
+        else if(x.startsWith('같은')){
+          const k=x.endsWith('시행령')?'시행령':x.endsWith('시행규칙')?'규칙':'';
+          ctx=named&&k?metas.find(m=>m.family===named.family&&m.kind===k)||null:named;
+        }else ctx=fam(x==='법'?'법':'시행령');
+        return x;
+      }
+      if(!near)ctx=cur;
+      if(!ctx)return x;
+      return '<a class="ref" data-no="제'+n+'조'+(sub||'')+'"'+(ctx===cur?'':' data-key="'+esc(ctx.key)+'"')+'>'+x+'</a>';
+    });
+  }
   function card(a,ws,opt){
     return '<div class="card art"'+(opt.id?' id="a-'+esc(a.no)+'"':'')+'><div class="t">'+(opt.law?'<a class="ref" data-key="'+esc(opt.law.key)+'" data-no="'+esc(a.no)+'">'+esc(opt.law.name)+' '+esc(a.no)+'</a>':esc(a.no))+(a.title?' ('+mark(a.title,ws)+')':'')+'</div><div class="pre">'+(opt.link?refs(mark(a.text,ws)):mark(a.text,ws))+'</div></div>';
   }
