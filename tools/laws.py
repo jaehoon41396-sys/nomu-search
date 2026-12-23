@@ -32,10 +32,10 @@ opener.addheaders = [('User-Agent', 'nomu-search-collector/1.0 (+https://github.
 
 def request(url, referer=None):
     headers = {'Referer': referer, 'X-Requested-With': 'XMLHttpRequest'} if referer else {}
-    for wait in (5, 10, 20, 40, 60, None):
+    for wait in (5, 15, 30, None):
         time.sleep(1.5)
         try:
-            return opener.open(urllib.request.Request(url, headers=headers), timeout=60).read().decode('utf-8', 'replace')
+            return opener.open(urllib.request.Request(url, headers=headers), timeout=30).read().decode('utf-8', 'replace')
         except Exception as e:
             print('  요청 실패', type(e).__name__, flush=True)
             if wait is None:
@@ -144,14 +144,28 @@ def main():
         print('오늘은 이미 확인했습니다')
         return
     old = {m['key']: m for m in index['laws']}
-    result, failed, changed = [], [], 0
+    result, failed, changed, streak = [], [], 0, 0
+    deadline = time.time() + float(os.environ.get('LAW_BUDGET_MIN', '40')) * 60
+
+    def save(rows):
+        done = {r['key'] for r in rows}
+        path.write_text(json.dumps({'checked': today, 'failed': failed,
+                                    'laws': rows + [m for k, m in old.items() if k not in done]},
+                                   ensure_ascii=False, indent=1))
+
     for family in FAMILIES:
         targets = [(family, '법'), (family + ' 시행령', '시행령'), (family + ' 시행규칙', '규칙')]
         targets += [(n, '규칙') for n in EXTRA_RULES.get(family, [])]
         for name, kind in targets:
             prev = old.get(name)
+            if streak >= 2 or time.time() > deadline:  # 접속이 안 되거나 시간이 다 되면 다음 실행에 맡긴다
+                failed.append(name)
+                if prev:
+                    result.append(prev)
+                continue
             try:
                 info = page_info(name)
+                streak = 0
                 if info is None:
                     if prev:
                         raise ValueError('법령 화면을 읽지 못했습니다')
@@ -174,13 +188,16 @@ def main():
                 print(name, '조문 %d개, 별표 %d개' % (len(articles), len(tables)), flush=True)
             except Exception as e:
                 print(name, '실패:', type(e).__name__, e, flush=True)
+                streak = streak + 1 if isinstance(e, OSError) else 0
                 failed.append(name)
                 if prev:
                     result.append(prev)
-        path.write_text(json.dumps({'checked': today, 'failed': failed, 'laws': result + [
-            m for k, m in old.items() if k not in {r['key'] for r in result}]}, ensure_ascii=False, indent=1))
-    path.write_text(json.dumps({'checked': today, 'failed': failed, 'laws': result}, ensure_ascii=False, indent=1))
-    publish('법령 확인 %s: %d개 (바뀜 %d, 실패 %d)' % (today, len(result), changed, len(failed)))
+        save(result)
+        if changed and streak < 2:
+            publish('법령 반영 중 %s: %d개' % (today, len(result)))
+    save(result)
+    if result:
+        publish('법령 확인 %s: %d개 (바뀜 %d, 실패 %d)' % (today, len(result), changed, len(failed)))
     print('법령 %d개, 새로 받음 %d, 실패 %d' % (len(result), changed, len(failed)))
     sys.exit(1 if failed else 0)
 
