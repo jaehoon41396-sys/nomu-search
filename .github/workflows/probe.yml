@@ -13,7 +13,7 @@ jobs:
         run: |
           mkdir -p out && cd out
           UA="nomu-search-collector/1.0 (+https://github.com/${GITHUB_REPOSITORY})"
-          get() { sleep 2; curl -sS -L --max-time 60 -A "$UA" -o "$1" -w "$1 http=%{http_code} size=%{size_download}\n" "${@:2}" 2>&1 | tee -a status.txt; }
+          get() { sleep 2; curl -sS -L --retry 6 --retry-delay 10 --retry-all-errors --max-time 60 -A "$UA" -o "$1" -w "$1 http=%{http_code} size=%{size_download}\n" "${@:2}" 2>&1 | tee -a status.txt; }
           get robots.txt https://www.law.go.kr/robots.txt
           get main.html "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95"
           SEQ=$(grep -o 'lsiSeq=[0-9]*' main.html | head -1 | cut -d= -f2)
