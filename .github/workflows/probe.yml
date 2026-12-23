@@ -9,18 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Look at the law pages
-        run: |
-          mkdir -p out && cd out
-          UA="nomu-search-collector/1.0 (+https://github.com/${GITHUB_REPOSITORY})"
-          get() { sleep 2; curl -sS -L --retry 6 --retry-delay 10 --retry-all-errors --max-time 60 -A "$UA" -o "$1" -w "$1 http=%{http_code} size=%{size_download}\n" "${@:2}" 2>&1 | tee -a status.txt; }
-          get robots.txt https://www.law.go.kr/robots.txt
-          get main.html "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95"
-          SEQ=$(grep -o 'lsiSeq=[0-9]*' main.html | head -1 | cut -d= -f2)
-          [ -n "$SEQ" ] || SEQ=$(grep -o 'id="lsiSeq"[^>]*value="[0-9]*"' main.html | grep -o '[0-9]*' | tail -1)
-          echo "lsiSeq=$SEQ" | tee -a status.txt
-          get frame.html "https://www.law.go.kr/lsInfoP.do?lsiSeq=$SEQ"
-          get body.html -X POST --data "lsiSeq=$SEQ&efYn=Y" https://www.law.go.kr/lsInfoR.do
+      - uses: actions/checkout@v5
+      - name: Fetch one law text
+        run: python3 tools/probe_law.py
       - name: Save the result to a temporary branch
         if: always()
         run: |
