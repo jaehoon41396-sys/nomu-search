@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 17:30",
+ "updated": "2026-12-24 18:13",
  "files": [
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
@@ -50,10 +50,10 @@
    "id": "12vSEsNgmV15uQ--nv9Di3W20S-5xb4yF",
    "name": "1._사내근로복지기금_실무매뉴얼_(2022,_고용노동부).pdf",
    "modified": "8/25/24",
-   "v": 0,
+   "v": 2,
    "file": "12vSEsNgmV15uQ--nv9Di3W20S-5xb4yF.json.gz",
    "units": 131,
-   "hash": "b4024e82b707df7f8666b89be46b5e868f38b322",
+   "hash": "9c35c5e4a6fa01f2c159be26c70209aefc527a67",
    "ocr": true
   },
   {
@@ -97,10 +97,10 @@
    "id": "1VzUCBqnRCPPlr3FG51rerC807O6xW7zj",
    "name": "14-7. 중대재해처벌법_질의회시집_ 고용노동부_202305.pdf",
    "modified": "4/2/24",
-   "v": 0,
+   "v": 2,
    "file": "1VzUCBqnRCPPlr3FG51rerC807O6xW7zj.json.gz",
    "units": 221,
-   "hash": "f310bffc1a80dddc80a19005690364b06f1a11b4",
+   "hash": "42c793ac4cb51edd4b5019988bd1e6904021c740",
    "ocr": true
   },
   {
@@ -116,10 +116,10 @@
    "id": "1jqNMyFzxUIilwaN1H_9v7oUIL0pquA6_",
    "name": "202009_질의회시집노동조합_및_노동관계조정법.pdf",
    "modified": "2/15/22",
-   "v": 0,
+   "v": 2,
    "file": "1jqNMyFzxUIilwaN1H_9v7oUIL0pquA6_.json.gz",
    "units": 579,
-   "hash": "1d89039feb43f1d79a8f949bc5009b8d159e6228",
+   "hash": "e952f3586ec273e7eb34205dd2f9a19b6f4953e5",
    "ocr": true
   },
   {
@@ -233,8 +233,7 @@
    "file": "1m_VtLiyNEPSTtm90-PqlaMiJ8OmlAuip.json.gz",
    "units": 579,
    "hash": "1d89039feb43f1d79a8f949bc5009b8d159e6228",
-   "ocr": true,
-   "same": "202009_질의회시집노동조합_및_노동관계조정법.pdf"
+   "ocr": true
   },
   {
    "id": "1gcQwzXx8bYuLaFFAuEL_4ZZf5TyAsB8Z",
