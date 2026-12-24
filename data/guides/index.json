@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 16:56",
+ "updated": "2026-12-24 17:08",
  "files": [
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
@@ -237,188 +237,252 @@
    "id": "1gcQwzXx8bYuLaFFAuEL_4ZZf5TyAsB8Z",
    "name": "3.확정기여형퇴직연금제도(DC형) 표준규약(230405).pdf",
    "modified": "Oct 4",
+   "v": 2,
    "file": "1gcQwzXx8bYuLaFFAuEL_4ZZf5TyAsB8Z.json.gz",
-   "units": 29
+   "units": 29,
+   "hash": "90d04d46fa7ec44f4ee091773203765c95badc2a"
   },
   {
    "id": "1xYIoKAHnjGgxdWsWiB-wgx-Us443uXpn",
    "name": "3_ ★210809_대체공휴일 확대 적용 관련 주요 Q&A(홈페이지 게시).pdf",
    "modified": "5/29/25",
+   "v": 2,
    "file": "1xYIoKAHnjGgxdWsWiB-wgx-Us443uXpn.json.gz",
-   "units": 13
+   "units": 13,
+   "hash": "8b38885446777c38d1d2f8a409ab8a2745eea1a3"
   },
   {
    "id": "1A42w4ORRYHIXRHswDmXcXyqR8nJ8J5KC",
    "name": "4-1. 근로자참여법 질의회시집_고용노동부_2022.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1A42w4ORRYHIXRHswDmXcXyqR8nJ8J5KC.json.gz",
-   "units": 284,
-   "error": "'utf-8' codec can't encode character '\\udfb6' in position 8338: surrogates not allowed"
+   "units": 276,
+   "hash": "f561eb965597fae280a5972f73c0cf956dc4f185",
+   "same": "2022년판 근로자참여법 질의회시집.pdf"
   },
   {
    "id": "1Lj_3_oDl9JWGiLhjvzsVax726-aBOG1e",
    "name": "4-2. 노사협의회 운영 매뉴얼_고용노동부_2022.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1Lj_3_oDl9JWGiLhjvzsVax726-aBOG1e.json.gz",
-   "units": 203
+   "units": 203,
+   "hash": "13bfea41535a62608cd0d3c239079c71663cb636"
   },
   {
    "id": "17M1z2PEVf4sQH6xx5EzygIQNaeN5zXA7",
    "name": "[18.06.08]  고용평등 및 일가정 양립 지원 질의회시집(수정) (1).pdf",
    "modified": "6/7/23",
+   "v": 2,
    "file": "17M1z2PEVf4sQH6xx5EzygIQNaeN5zXA7.json.gz",
-   "units": 380
+   "units": 380,
+   "hash": "1f062a806ab51dc1e418a634c8a9b4d8195ef19a",
+   "same": "12-2. 남녀고용평등법 질의회시_201806.pdf"
   },
   {
    "id": "15ibcMtLtJSfi6-9qyNYDdN2KAZhHDTIW",
    "name": "[18.06.08]  고용평등 및 일가정 양립 지원 질의회시집(수정).pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "15ibcMtLtJSfi6-9qyNYDdN2KAZhHDTIW.json.gz",
-   "units": 380
+   "units": 380,
+   "hash": "1f062a806ab51dc1e418a634c8a9b4d8195ef19a",
+   "same": "12-2. 남녀고용평등법 질의회시_201806.pdf"
   },
   {
    "id": "1rry_NpQkz2iiJHOZQoxTd0sEKh7N19UE",
    "name": "[2022.5]심판업무 매뉴얼.pdf",
    "modified": "Jul 26",
+   "v": 2,
    "file": "1rry_NpQkz2iiJHOZQoxTd0sEKh7N19UE.json.gz",
-   "units": 496
+   "units": 496,
+   "hash": "0ca533e84a99ea2b9762ce61eb6d60016020b918"
   },
   {
    "id": "17bvHIfDSpWMtWUASmY-Noa2_dlUuCERT",
    "name": "[25.06.] 건설업 산업안전 보건관리비 해설 및 질의회시집(최종).pdf",
    "modified": "7/7/25",
+   "v": 2,
    "file": "17bvHIfDSpWMtWUASmY-Noa2_dlUuCERT.json.gz",
-   "units": 199
+   "units": 199,
+   "hash": "23d2820d8197a40fe3b62feeb77310138f1a6ddf",
+   "same": "건설업 산업안전 보건관리비 해설 및 질의회시집(최종).pdf"
   },
   {
    "id": "15EOPA5tVPf3oV29XOJdA-jx0iMuHZatN",
    "name": "[별표 1] 근로자파견대상업무(제2조제1항 관련)(파견근로자 보호 등에 관한 법률 시행령) (1).pdf",
    "modified": "1/18/23",
+   "v": 2,
    "file": "15EOPA5tVPf3oV29XOJdA-jx0iMuHZatN.json.gz",
-   "units": 1
+   "units": 1,
+   "hash": "39dfcb3d9fdd87c683e8fdd9b7363557f080c69a"
   },
   {
    "id": "1PR1PGyhPCJymU3FhxI18mlfevc_9m2zm",
    "name": "[참고] 한국표준직업분류_2000년.pdf",
    "modified": "10:59 pm",
+   "v": 2,
    "file": "1PR1PGyhPCJymU3FhxI18mlfevc_9m2zm.json.gz",
-   "units": 687
+   "units": 687,
+   "hash": "55f5eed7efe742e27e92e94dd0a9c81018f523d9"
   },
   {
    "id": "1yNLr8EbaC1HcZryckVo4V2x4XR_6EhTu",
    "name": "_5판_인사담당자를_위한_일가정양립지원규정_매뉴얼_2026_.pdf",
    "modified": "Sep 1",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "1yNLr8EbaC1HcZryckVo4V2x4XR_6EhTu.json.gz",
+   "units": 245,
+   "hash": "829b4a9c747729b10d230f244b1c68ad87fd6e00",
+   "ocr": true
   },
   {
    "id": "1E5eJaPiCvnPE_Jd-1m10VXsxGTtuW9Y2",
    "name": "★[24.10.25] 유연근무제 매뉴얼(최종-인쇄본).pdf",
    "modified": "10/28/24",
+   "v": 2,
    "file": "1E5eJaPiCvnPE_Jd-1m10VXsxGTtuW9Y2.json.gz",
-   "units": 155
+   "units": 155,
+   "hash": "3baaccfd16245d04eb42103cce22fca575074666"
   },
   {
    "id": "1Vw8YtL_VJrPKVM32Vo_RhBk_bKxs40gG",
    "name": "★★220218 근로복지기본법 질의회시집(2022년판).pdf",
    "modified": "Jan 21",
+   "v": 2,
    "file": "1Vw8YtL_VJrPKVM32Vo_RhBk_bKxs40gG.json.gz",
-   "units": 494
+   "units": 494,
+   "hash": "0ffc69413419cc24ceb9dbbc237a61e0379d0c15"
   },
   {
    "id": "1MsJK8s_QU3GyInWlqocG954gQdoak3fi",
    "name": "감시단속적 근로자의 근로시간휴게시간 구분 가이드라인 - 고용노동부(201610).pdf",
    "modified": "2/9/22",
+   "v": 2,
    "file": "1MsJK8s_QU3GyInWlqocG954gQdoak3fi.json.gz",
-   "units": 11
+   "units": 11,
+   "hash": "a83350184919b50868a37fe81ea2e74fed673dfd"
   },
   {
    "id": "1RqTpgQzP83OcnOzd_bmFNU5Wc98Pn_uQ",
    "name": "개정 근로기준법 설명자료(휴게시간)_202612.pdf",
    "modified": "Dec 2",
+   "v": 2,
    "file": "1RqTpgQzP83OcnOzd_bmFNU5Wc98Pn_uQ.json.gz",
-   "units": 10
+   "units": 10,
+   "hash": "c8bcfcf339b5a37d4b8ccd85f2796b1644add7ba"
   },
   {
    "id": "1zrMByoHu6f3YxykI0XwujeABag9iTZs1",
    "name": "건설업 산업안전 보건관리비 해설 및 질의회시집(최종).pdf",
    "modified": "Sep 10",
+   "v": 2,
    "file": "1zrMByoHu6f3YxykI0XwujeABag9iTZs1.json.gz",
-   "units": 199
+   "units": 199,
+   "hash": "23d2820d8197a40fe3b62feeb77310138f1a6ddf"
   },
   {
    "id": "1Uc27n7j8Q2yVJwoKXJ2qyZYP2s1xf2_x",
    "name": "근로기준법 질의회시집(2000.4월~2018.3월).pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1Uc27n7j8Q2yVJwoKXJ2qyZYP2s1xf2_x.json.gz",
-   "units": 997
+   "units": 997,
+   "hash": "c358b22a3feac679fe5c8ea7bd1f3ce6cb4f5ad4",
+   "same": "0. 근로기준법 질의회시집_고용노동부_201803.pdf"
   },
   {
    "id": "1rhMPAKs2Kg4tGpFkD2CJmr69TsGb1VEm",
    "name": "근로자퇴직급여 질의회시집-(최종).pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1rhMPAKs2Kg4tGpFkD2CJmr69TsGb1VEm.json.gz",
-   "units": 974
+   "units": 974,
+   "hash": "ddf940ac5bb91b5ab15f697c067237fdd55461c4"
   },
   {
    "id": "1O4R0Rm0pPKSwP2SYqbbVFDuSLclV8cr9",
    "name": "기간제법_질의회시집(2018.4.~2024.8.).pdf",
    "modified": "Jan 15",
+   "v": 2,
    "file": "1O4R0Rm0pPKSwP2SYqbbVFDuSLclV8cr9.json.gz",
-   "units": 422
+   "units": 422,
+   "hash": "e703d39a2a9573abcab212c8a4329b7fcc7a8adc"
   },
   {
    "id": "1AvLRtyP7Jcu3b2SVC42CHaVNR7auCX8C",
    "name": "노동절 관련 근로기준법 적용 지침(고용노동부).hwpx",
    "modified": "May 28",
+   "v": 2,
    "file": "1AvLRtyP7Jcu3b2SVC42CHaVNR7auCX8C.json.gz",
-   "units": 4
+   "units": 4,
+   "hash": "00c92bc0acbaff6725efaa93aa41f071fc8ee2aa"
   },
   {
    "id": "1uRIRmfteIbclghBMIty7CP01WfhOShMX",
    "name": "노동절 관련 근로기준법 적용 지침(고용노동부).pdf",
    "modified": "10:52 pm",
+   "v": 2,
    "file": "1uRIRmfteIbclghBMIty7CP01WfhOShMX.json.gz",
-   "units": 8
+   "units": 8,
+   "hash": "8ca8e6ca0dfb8f64218f88ec46461402cf97f1d6"
   },
   {
    "id": "17bFQpZgBvJ2KZ72CvMZGnHGMKrUnvf-N",
    "name": "노사협의회_운영매뉴얼과_함께_보는_질의회시_100문100답.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "17bFQpZgBvJ2KZ72CvMZGnHGMKrUnvf-N.json.gz",
-   "units": 129
+   "units": 129,
+   "hash": "3bde0ac43165698726ce0e7cdd24b578c00f8d25"
   },
   {
    "id": "1RmEOHCfTH8JDwh0cAzAhvVJXFLVWWByT",
    "name": "도급사업 안전보건관리 운영 매뉴얼(최종) (1).pdf",
    "modified": "2/25/24",
+   "v": 2,
    "file": "1RmEOHCfTH8JDwh0cAzAhvVJXFLVWWByT.json.gz",
-   "units": 160
+   "units": 160,
+   "hash": "a650dcd822a7b9d81ef549271bd47442ddb8357a"
   },
   {
    "id": "12p8zYS8DgnfuAEFy_hLJ1lNpQ7Ux71v5",
    "name": "모성보호와 일가정 양립 지원 업무편람(2025).pdf",
    "modified": "4/16/25",
+   "v": 2,
    "file": "12p8zYS8DgnfuAEFy_hLJ1lNpQ7Ux71v5.json.gz",
-   "units": 585
+   "units": 585,
+   "hash": "e7540429d96e9446e2f14329c88bf3a0fee93069"
   },
   {
    "id": "1PODSPpNDWNjkHuKw54YyQNLI3QL6yXf_",
    "name": "배포_직장 내 성희롱 예방대응 매뉴얼(24.1).pdf",
    "modified": "7/12/24",
+   "v": 2,
    "file": "1PODSPpNDWNjkHuKw54YyQNLI3QL6yXf_.json.gz",
-   "units": 132
+   "units": 132,
+   "hash": "a827f6b2e2502d32507fe12e7d31d5441ab8f0d5"
   },
   {
    "id": "1BTc5mJ6iqwjS9Ta78lxj2_eY0jTpTmgl",
    "name": "복수노조 그 궁금증을 풀어드립니다.pdf",
    "modified": "5/1/24",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "1BTc5mJ6iqwjS9Ta78lxj2_eY0jTpTmgl.json.gz",
+   "units": 14,
+   "hash": "8e17d000a1bef464ef4bfcebaeab10efe211c387",
+   "ocr": true
   },
   {
    "id": "1clUtfCOHAiiSwiwgDZ6AOsbDm3gx8QG9",
    "name": "복수노조 및 근로시간면제제도 질의회시 모음집.pdf",
    "modified": "11:01 pm",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "1clUtfCOHAiiSwiwgDZ6AOsbDm3gx8QG9.json.gz",
+   "units": 362,
+   "hash": "ce7c461026c4b6940c5b0a5229674837d7489b72",
+   "ocr": true
   },
   {
    "id": "1g7szn9e6hLHXmNwgITWXIG9eOwQkW-Uc",
