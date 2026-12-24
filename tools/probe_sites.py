@@ -5,7 +5,7 @@ import guides
 out = pathlib.Path('out'); out.mkdir(exist_ok=True)
 log = open(out / 'sites.txt', 'w')
 subprocess.run('sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils poppler-data tesseract-ocr tesseract-ocr-kor >/dev/null', shell=True, check=True)
-data = guides.download({'id': '1eKe6tWqBsgqiSQjNkaImlh5FbOuK0ATJ', 'name': 'a.pdf'})
+data = guides.download({'id': '1eKe6tWqBsgqiSQjNkaImlh5FbOuK0ATJ', 'name': 'a.pdf', 'kind': 'file'})
 urllib.request.urlretrieve('https://github.com/tesseract-ocr/tessdata_best/raw/main/kor.traineddata', '/tmp/best/kor.traineddata') if os.makedirs('/tmp/best', exist_ok=True) is None else None
 f = pathlib.Path('/tmp/a.pdf'); f.write_bytes(data)
 for dpi in (220, 300):
