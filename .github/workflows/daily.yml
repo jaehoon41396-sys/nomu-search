@@ -10,10 +10,18 @@ on:
       limit:
         description: '행정해석을 이번에 최대 몇 건 받을지 (비우면 시간 한도까지)'
         required: false
+      window:
+        description: '수집 시간대 (자동 재시도용)'
+        required: false
+      attempt:
+        description: '몇 번째 시도인지 (자동 재시도용)'
+        required: false
+        default: '1'
 
 permissions:
   contents: write
   pages: write
+  actions: write   # 접속 실패 때 새 서버에서 다시 실행
 
 concurrency:
   group: daily
@@ -31,16 +39,31 @@ jobs:
         env:
           GIT_PUSH: '1'
           BUDGET_MIN: '170'
-          WINDOW: ${{ github.event_name == 'schedule' && '01:00-03:55' || '' }}
+          WINDOW: ${{ github.event_name == 'schedule' && '01:00-03:55' || inputs.window }}
           LIMIT: ${{ inputs.limit }}
           PYTHONUNBUFFERED: '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/issues.py || echo "::warning::노동이슈 일부 실패"
-          python3 tools/interps.py || echo "::warning::행정해석 수집 실패"
+          failed=
+          python3 tools/issues.py || { failed=1; echo "::warning::노동이슈 일부 실패"; }
+          python3 tools/interps.py || { failed=1; echo "::warning::행정해석 수집 실패"; }
+          echo "FAILED=$failed" >> "$GITHUB_ENV"
       - name: 사이트 다시 게시
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "게시 요청 실패"
+      # GitHub 서버에 따라 정부 사이트 접속이 안 될 때가 있어, 새 서버를 받아 다시 시도한다.
+      - name: 접속 실패 시 다시 실행
+        if: env.FAILED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+          LIMIT: ${{ inputs.limit }}
+          WINDOW: ${{ github.event_name == 'schedule' && '01:00-03:55' || inputs.window }}
+        run: |
+          if [ "$ATTEMPT" -lt 6 ]; then
+            gh workflow run daily.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+              -f limit="$LIMIT" -f window="$WINDOW" -f attempt="$((ATTEMPT+1))"
+          fi
