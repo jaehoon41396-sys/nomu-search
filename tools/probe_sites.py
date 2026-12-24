@@ -1,50 +1,20 @@
-import urllib.request, urllib.robotparser, urllib.parse, re, pathlib, time, gzip, http.cookiejar, socket
+import sys, pathlib, gzip, json, glob
+sys.dont_write_bytecode = True
+sys.path.insert(0, 'tools')
+import interps
 out = pathlib.Path('out'); out.mkdir(exist_ok=True)
 log = open(out / 'sites.txt', 'w')
-UA = 'nomu-search-collector/1.0 (+https://github.com/jaehoon41396-sys/nomu-search)'
-op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-
-def get(url, tries=4):
-    for i in range(tries):
-        try:
-            with op.open(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=40) as r:
-                raw = r.read(3000000)
-                m = re.search(r'(?:charset|encoding)=["\']?([\w-]+)', raw[:3000].decode('ascii', 'ignore'))
-                return r.status, r.geturl(), raw.decode(r.headers.get_content_charset() or (m.group(1) if m else 'utf-8'), 'replace')
-        except urllib.error.HTTPError:
-            raise
-        except Exception:
-            if i == tries - 1:
-                raise
-            time.sleep(15)
-
-URLS = {
- 'g_two': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls1=%EB%B6%80&ofiCls2=350101',
- 'g_one': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls2=350101',
- 'd_p': 'https://www.law.go.kr/LSW/cgmExpcInfoP.do?mode=4&cgmExpcDatSeq=3121203&ofiClsCd=350123',
- 'd_r': 'https://www.law.go.kr/LSW/cgmExpcInfoR.do?mode=4&cgmExpcDatSeq=3121203&ofiClsCd=350123',
-}
-for key, url in URLS.items():
-    sp = urllib.parse.urlsplit(url)
-    host = '%s://%s' % (sp.scheme, sp.netloc)
-    print('=====', key, url, file=log)
-    rp = urllib.robotparser.RobotFileParser()
+have = set()
+for n in range(1, 4):
     try:
-        body = get(host + '/robots.txt')[2]
-        print('[robots]', body[:700].replace('\r', ''), file=log)
-        rp.parse(body.splitlines() if '<html' not in body.lower() else [])
-    except urllib.error.HTTPError as e:
-        print('[robots http]', e.code, file=log)
-        rp.parse([])
+        ids, total = interps.law_list(n)
     except Exception as e:
-        print('[robots error]', type(e).__name__, e, file=log)
-        log.flush(); continue
-    if not rp.can_fetch(UA, url):
-        print('robots 금지: 건너뜀', file=log); continue
+        print('list', n, type(e).__name__, file=log); continue
+    print('page', n, total, ids, file=log)
+for i in ['16556', '17120', '16998', '16832', '16440']:
     try:
-        st, final, body = get(url)
-        print('status', st, final, 'len', len(body), file=log)
-        (out / (key + '.html.gz')).write_bytes(gzip.compress(body.encode()))
+        page = interps.request(interps.LAW + 'cgmExpcInfoR.do?mode=4&cgmExpcDatSeq=%s&ofiClsCd=350101' % i)
+        (out / ('f%s.html' % i)).write_text(page)
+        print(i, len(page), file=log)
     except Exception as e:
-        print('page error', type(e).__name__, e, file=log)
-    log.flush()
+        print(i, type(e).__name__, e, file=log)
