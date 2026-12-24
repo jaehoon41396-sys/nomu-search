@@ -1,4 +1,4 @@
-name: 노동이슈·법령·행정해석 매일 수집
+name: 법령·행정해석 매일 수집
 
 on:
   schedule:
@@ -49,7 +49,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           failed=
-          python3 tools/issues.py || { failed=1; echo "::warning::노동이슈 일부 실패"; }
           python3 tools/laws.py || { failed=1; echo "::warning::법령 수집 일부 실패"; }
           python3 tools/interps.py || { failed=1; echo "::warning::행정해석 수집 실패"; }
           echo "FAILED=$failed" >> "$GITHUB_ENV"

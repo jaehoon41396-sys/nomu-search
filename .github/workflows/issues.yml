@@ -1,0 +1,66 @@
+name: 노동이슈 매일 수집
+
+on:
+  schedule:
+    # 한국시간 01:00~03:55에만 수집한다. 예약이 늦게 시작되는 것을 감안해 일찍 걸어 두고 기다린다.
+    - cron: '23 14 * * *'   # 한국시간 23:23
+    - cron: '23 15 * * *'   # 한국시간 00:23
+    - cron: '33 16 * * *'   # 한국시간 01:33
+    - cron: '13 17 * * *'   # 한국시간 02:13
+    - cron: '13 18 * * *'   # 한국시간 03:13 (예약이 늦거나 앞 실행이 실패했을 때 대비)
+  workflow_dispatch:
+    inputs:
+      window:
+        description: '수집 시간대 (자동 재시도용)'
+        required: false
+      attempt:
+        description: '몇 번째 시도인지 (자동 재시도용)'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+  pages: write
+  actions: write   # 접속 실패 때 새 서버에서 다시 실행
+
+concurrency:
+  group: issues
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 20
+      - name: 수집
+        env:
+          GIT_PUSH: '1'
+          BUDGET_MIN: '170'
+          WINDOW: ${{ github.event_name == 'schedule' && '01:00-03:55' || inputs.window }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          failed=
+          python3 tools/issues.py || { failed=1; echo "::warning::노동이슈 일부 실패"; }
+          echo "FAILED=$failed" >> "$GITHUB_ENV"
+      - name: 사이트 다시 게시
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "게시 요청 실패"
+      # GitHub 서버에 따라 정부 사이트 접속이 안 될 때가 있어, 새 서버를 받아 다시 시도한다.
+      - name: 접속 실패 시 다시 실행
+        if: env.FAILED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+          WINDOW: ${{ github.event_name == 'schedule' && '01:00-03:55' || inputs.window }}
+        run: |
+          if [ "$ATTEMPT" -lt 6 ]; then
+            gh workflow run issues.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+              -f window="$WINDOW" -f attempt="$((ATTEMPT+1))"
+          fi
