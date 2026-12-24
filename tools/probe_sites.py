@@ -19,12 +19,10 @@ def get(url, tries=4):
             time.sleep(15)
 
 URLS = {
- 'js_commSc': 'https://www.law.go.kr/LSW/assets/js/common/commSc.js',
- 'js_common': 'https://www.law.go.kr/LSW/assets/js/common/common.js',
- 'js_common0': 'https://www.law.go.kr/LSW/assets/js/common.js',
- 'f_ofi1': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls1=350101',
- 'f_inq': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&inqOrg=350101',
- 'f_listR': 'https://www.law.go.kr/LSW/cgmExpcScListR.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls1=350101',
+ 'g_two': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls1=%EB%B6%80&ofiCls2=350101',
+ 'g_one': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls2=350101',
+ 'd_p': 'https://www.law.go.kr/LSW/cgmExpcInfoP.do?mode=4&cgmExpcDatSeq=3121203&ofiClsCd=350123',
+ 'd_r': 'https://www.law.go.kr/LSW/cgmExpcInfoR.do?mode=4&cgmExpcDatSeq=3121203&ofiClsCd=350123',
 }
 for key, url in URLS.items():
     sp = urllib.parse.urlsplit(url)
