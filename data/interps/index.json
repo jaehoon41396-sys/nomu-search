@@ -5,14 +5,15 @@
   "2023.json.gz",
   "2022.json.gz",
   "2021.json.gz",
+  "2020.json.gz",
   "2018.json.gz",
   "2017.json.gz",
   "2016.json.gz",
   "2015.json.gz"
  ],
- "cursor": 18,
+ "cursor": 22,
  "complete": false,
- "updated": "2026-12-24 18:30",
- "count": 965,
+ "updated": "2026-12-25 01:26",
+ "count": 1182,
  "total_law": 9606
 }
