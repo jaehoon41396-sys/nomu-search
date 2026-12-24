@@ -30,14 +30,16 @@ def law_item(seq):
     page = request(LAW + 'cgmExpcInfoR.do?mode=4&cgmExpcDatSeq=%s&ofiClsCd=350101' % seq)
     text = clean(re.sub(r'(?s)<(script|style|head)\b.*?</\1>', '', page))
     text = text.split('【중앙부처 1차 해석에 대한 안내】')[0]
-    m = re.search(r'\[고용노동부,\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\]', text)
+    # [고용노동부, 2026. 7. 30.] 또는 [고용노동부 근로기준정책과-2211, 2023. 7. 10.]
+    m = re.search(r'\[고용노동부([^\]\n]*?),\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*\]', text)
     if not m or '【' not in text:
         raise ValueError('본문을 읽지 못했습니다')
     head, body = text[:m.start()], text[text.index('【'):]
     title = ' '.join(head.split())
-    ref = re.search(r'\[([^\]\n]*-\d+[^\]\n]*)\]', text[m.end():m.end() + 200])
-    return {'id': 'L' + seq, 'src': 'law', 'date': '%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3))),
-            'title': title or body.split('\n')[1][:100], 'ref': ref.group(1) if ref else '', 'text': body,
+    dept = re.search(r'고용노동부\s*\(([^)\n]+)\)', text[m.end():m.end() + 200])
+    ref = m.group(1).strip(' ,') or (dept.group(1) if dept else '')
+    return {'id': 'L' + seq, 'src': 'law', 'date': '%s-%02d-%02d' % (m.group(2), int(m.group(3)), int(m.group(4))),
+            'title': title or body.split('\n')[1][:100], 'ref': ref, 'text': body,
             'url': law_url(seq)}
 
 
@@ -93,6 +95,10 @@ class Stop(Exception):
     pass
 
 
+class Unreachable(Exception):
+    """접속이 이어서 실패한 경우. 실패로 끝내 새 서버에서 다시 시도하게 한다."""
+
+
 def fetch(store, ids, prefix, load, deadline, state):
     for i in ids:
         if prefix + i in store.ids:
@@ -103,13 +109,18 @@ def fetch(store, ids, prefix, load, deadline, state):
             raise Stop('이번에 받을 건수를 채웠습니다')
         try:
             store.add(load(i))
-            state['streak'] = 0
+            state['streak'] = state['unread'] = 0
         except Exception as e:
             print(' ', prefix + i, type(e).__name__, e, flush=True)
             state['failed'] += 1
-            state['streak'] += 1
-            if state['streak'] >= 5:
-                raise Stop('연달아 실패해 멈춥니다')
+            if isinstance(e, ValueError):  # 형식이 다른 문서 몇 건 때문에 전체를 멈추지 않는다
+                state['unread'] += 1
+                if state['unread'] >= 30:
+                    raise Unreachable('본문 형식이 이어서 맞지 않습니다')
+            else:
+                state['streak'] += 1
+                if state['streak'] >= 5:
+                    raise Unreachable('접속이 연달아 실패했습니다')
         if time.time() - store.saved > 900:
             store.save()
 
@@ -120,7 +131,7 @@ def main():
         return
     store = Store()
     sunday = datetime.datetime.now(KST).weekday() == 6
-    state = {'streak': 0, 'failed': 0, 'limit': int(os.environ.get('LIMIT') or 0)}
+    state = {'streak': 0, 'unread': 0, 'failed': 0, 'limit': int(os.environ.get('LIMIT') or 0)}
     error = 0
     try:
         for n in range(1, 40):  # 노동부 질의회신 게시판
