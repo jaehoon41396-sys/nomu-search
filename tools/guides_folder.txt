@@ -1,3 +1,4 @@
 # 구글 드라이브 자료 폴더 주소를 아래 줄에 붙여넣습니다.
 # 폴더 공유: "링크가 있는 모든 사용자 - 뷰어"
 # 폴더 안 자료의 본문은 공개 사이트에 올라갑니다. 고객사·내부 자료는 넣지 마세요.
+https://drive.google.com/drive/folders/1MJSe2zRjf8paYrYIEtSGNQaSN6SiB-gY
