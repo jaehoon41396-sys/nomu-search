@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 17:08",
+ "updated": "2026-12-24 17:09",
  "files": [
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
@@ -220,7 +220,8 @@
    "v": 2,
    "file": "1zwK8UlaKcieh-4siHSeDOt-qnlNZOsz0.json.gz",
    "units": 199,
-   "hash": "20be08faeb9c3d361e542b5d4c509f45cf4c884c"
+   "hash": "20be08faeb9c3d361e542b5d4c509f45cf4c884c",
+   "same": "판례+및+판정례로+본+복수노조와+단체교섭(2022.+5.) (1).pdf"
   },
   {
    "id": "1m_VtLiyNEPSTtm90-PqlaMiJ8OmlAuip",
@@ -488,141 +489,183 @@
    "id": "1g7szn9e6hLHXmNwgITWXIG9eOwQkW-Uc",
    "name": "복수노조 하 부당노동행위 공정대표의무 위반 예방 참고자료.PDF",
    "modified": "5/1/24",
+   "v": 2,
    "file": "1g7szn9e6hLHXmNwgITWXIG9eOwQkW-Uc.json.gz",
-   "units": 59
+   "units": 59,
+   "hash": "d40692192242d209c67d9a516a74da4dd85e6e58"
   },
   {
    "id": "1LFJIE0jOlWZtBJpctkDAp9ktk1V_l17Y",
    "name": "부산지방고용노동청 사다리 및 말비계 관련 질의회시(요약)-20190121 (1) (1) (1).pdf",
    "modified": "9/14/25",
+   "v": 2,
    "file": "1LFJIE0jOlWZtBJpctkDAp9ktk1V_l17Y.json.gz",
-   "units": 6
+   "units": 6,
+   "hash": "0997139a29198a17aa3cdf68bd70d4bf607057a1"
   },
   {
    "id": "1YevpZY_I2K08BryEYC4An81-U0_zR3LK",
    "name": "사업(사업장)단위 복수노조 업무매뉴얼.pdf",
    "modified": "Mar 6",
+   "v": 2,
    "file": "1YevpZY_I2K08BryEYC4An81-U0_zR3LK.json.gz",
-   "units": 88
+   "units": 88,
+   "hash": "b6396d7e6d1b7257b9b5a77ed07293529003f692"
   },
   {
    "id": "1alcj6GgyXwcM-SyS4eqLt2o_M2FfHedw",
    "name": "산업안전보건법 질의회시집.pdf",
    "modified": "2/17/22",
+   "v": 2,
    "file": "1alcj6GgyXwcM-SyS4eqLt2o_M2FfHedw.json.gz",
-   "units": 896
+   "units": 896,
+   "hash": "f38c39862c9ff2b169d228d1890a689f5396c314"
   },
   {
    "id": "123HCG5PGgJwzzTmoAU9elLZJV8ofvCT0",
    "name": "원하청 상생 교섭절차 매뉴얼 (요약).pdf",
    "modified": "Mar 3",
+   "v": 2,
    "file": "123HCG5PGgJwzzTmoAU9elLZJV8ofvCT0.json.gz",
-   "units": 10
+   "units": 10,
+   "hash": "43f8362e943a782410448da82e6fd8abc4cfa78b"
   },
   {
    "id": "1qgbVzUPT5LvkrinuoRxut5s9V5dhNnUA",
    "name": "임금채권보장법 질의회시집(1998.7월~2018.3월).pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1qgbVzUPT5LvkrinuoRxut5s9V5dhNnUA.json.gz",
-   "units": 233
+   "units": 233,
+   "hash": "5018b18284cfd849c3655db460e2915a64dd717a"
   },
   {
    "id": "1XCKUtCbQjRiTC8bWsPadcgJSpdsWfz-k",
    "name": "중대재해처벌법 중대산업재해 질의회시집(26년6월)_배포.pdf",
    "modified": "Jul 8",
+   "v": 2,
    "file": "1XCKUtCbQjRiTC8bWsPadcgJSpdsWfz-k.json.gz",
-   "units": 245
+   "units": 245,
+   "hash": "d7c1d117c377b379df63bbc326211c51f354e648"
   },
   {
    "id": "1Ckv2i4jXDQIWDV_mv7KRIIU3bpZqufCz",
    "name": "중대재해처벌법 중대산업재해 질의회시집(홈페이지 게시용).pdf",
    "modified": "5/8/25",
+   "v": 2,
    "file": "1Ckv2i4jXDQIWDV_mv7KRIIU3bpZqufCz.json.gz",
-   "units": 226
+   "units": 226,
+   "hash": "6cf3a7d51439283073afd3882fb8bb774a466ede"
   },
   {
    "id": "1MmzkonR7uhAmWcUACb0s0Z9OVDbqD-jB",
    "name": "중대재해처벌법대응진단매뉴얼(중소기업중앙회_경총).PDF",
    "modified": "Jul 29",
+   "v": 2,
    "file": "1MmzkonR7uhAmWcUACb0s0Z9OVDbqD-jB.json.gz",
-   "units": 101
+   "units": 99,
+   "hash": "400e0b7b94103a9d07b4a37e26dd640b03e24a25",
+   "same": "중대재해처벌법대응진단매뉴얼.PDF"
   },
   {
    "id": "1_sCGBai5lfOWxczXixSWkNXwfxC9YumV",
    "name": "중대재해처벌법대응진단매뉴얼.PDF",
    "modified": "Sep 10",
+   "v": 2,
    "file": "1_sCGBai5lfOWxczXixSWkNXwfxC9YumV.json.gz",
-   "units": 101
+   "units": 99,
+   "hash": "400e0b7b94103a9d07b4a37e26dd640b03e24a25"
   },
   {
    "id": "1oWaZ6vGG2ZY7CaEMfUKzPwbDNVbAaSrO",
    "name": "중앙노동위원회_복수노조 운영 안내 자료.pdf",
    "modified": "5/1/24",
+   "v": 2,
    "file": "1oWaZ6vGG2ZY7CaEMfUKzPwbDNVbAaSrO.json.gz",
-   "units": 4
+   "units": 4,
+   "hash": "6bb9fd35b00acbca23e7667911b5e2b84fd63459"
   },
   {
    "id": "1XB98TfkDoB9ezR4-tYrSTA1w_Jkh_h6B",
    "name": "직장 내 괴롭힘 예방·대응 매뉴얼('26.7월)★.pdf",
    "modified": "Jul 29",
+   "v": 2,
    "file": "1XB98TfkDoB9ezR4-tYrSTA1w_Jkh_h6B.json.gz",
-   "units": 148
+   "units": 148,
+   "hash": "d540fffb84092c5bcb88265d5d23663c0b71181b"
   },
   {
    "id": "1jW6A-w-LA5ue-Udo3U5XNItJOs7N77yL",
    "name": "채용절차법 조항별 Q&A 및 사례.pdf",
    "modified": "9/11/23",
+   "v": 2,
    "file": "1jW6A-w-LA5ue-Udo3U5XNItJOs7N77yL.json.gz",
-   "units": 16
+   "units": 16,
+   "hash": "13f4ee2002802fba6ea7d86e8cde07b28f49b310"
   },
   {
    "id": "1Wj13uU8OY0R_DAGYQpn2EjAw9DLZT2fM",
    "name": "통상임금 노사지도 지침(개정-2025.02.06.)-고용노동부(1).pdf",
    "modified": "12/15/25",
+   "v": 2,
    "file": "1Wj13uU8OY0R_DAGYQpn2EjAw9DLZT2fM.json.gz",
-   "units": 50
+   "units": 50,
+   "hash": "96dafce544c0ae1cfee6530162c3dc5fc6cc9684"
   },
   {
    "id": "1QmKefhi7ASRclj052bmQxsNXSdxLZjAH",
    "name": "퇴직급여제도 매뉴얼(중간정산처리지침).pdf",
    "modified": "Mar 15",
+   "v": 2,
    "file": "1QmKefhi7ASRclj052bmQxsNXSdxLZjAH.json.gz",
-   "units": 24
+   "units": 24,
+   "hash": "2cc9b635e6699c8e4950215c81b2e7c7baf774e6"
   },
   {
    "id": "1VEbXT5yjUStoGQgRn_1k0yC7oBhxz5tQ",
    "name": "퇴직연금규약 심사지침(최종).pdf",
    "modified": "Nov 12",
+   "v": 2,
    "file": "1VEbXT5yjUStoGQgRn_1k0yC7oBhxz5tQ.json.gz",
-   "units": 15
+   "units": 15,
+   "hash": "90ef47fa992f817b3cde534a678ac75de76a3c85"
   },
   {
    "id": "1Ro_A6-JKkIwq2goDRJOKZiYix-CsEtg6",
    "name": "파견법 질의회시집(2007.7월~2018.3월).pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1Ro_A6-JKkIwq2goDRJOKZiYix-CsEtg6.json.gz",
-   "units": 400
+   "units": 400,
+   "hash": "65a3666d10270868dc23ed43e8a395d67b3de831"
   },
   {
    "id": "1itTNC-4ukqd-521VAjrlNFb43Skv637n",
    "name": "파견법 질의회시집(2007.7월~2018.3월).pdf",
    "modified": "2/20/24",
+   "v": 2,
    "file": "1itTNC-4ukqd-521VAjrlNFb43Skv637n.json.gz",
-   "units": 400
+   "units": 400,
+   "hash": "65a3666d10270868dc23ed43e8a395d67b3de831",
+   "same": "파견법 질의회시집(2007.7월~2018.3월).pdf"
   },
   {
    "id": "11YZ8iHTGFpC-OhGZg602bLLD2C-sRvCv",
    "name": "판례+및+판정례로+본+복수노조와+단체교섭(2022.+5.) (1).pdf",
    "modified": "Mar 5",
+   "v": 2,
    "file": "11YZ8iHTGFpC-OhGZg602bLLD2C-sRvCv.json.gz",
-   "units": 199
+   "units": 199,
+   "hash": "20be08faeb9c3d361e542b5d4c509f45cf4c884c"
   },
   {
    "id": "1do-9zC3qxXAmFhWlUQkj_UXiQFYCxNmO",
    "name": "표준취업규칙(2026년, 배포).pdf",
    "modified": "10:53 pm",
+   "v": 2,
    "file": "1do-9zC3qxXAmFhWlUQkj_UXiQFYCxNmO.json.gz",
-   "units": 131
+   "units": 129,
+   "hash": "3dd212a931e310336145c4f774308a758d92c0b4"
   }
  ]
 }
