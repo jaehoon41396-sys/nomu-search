@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 17:24",
+ "updated": "2026-12-24 17:30",
  "files": [
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
@@ -258,10 +258,12 @@
    "id": "1A42w4ORRYHIXRHswDmXcXyqR8nJ8J5KC",
    "name": "4-1. 근로자참여법 질의회시집_고용노동부_2022.pdf",
    "modified": "4/2/24",
-   "v": 0,
+   "v": 2,
    "file": "1A42w4ORRYHIXRHswDmXcXyqR8nJ8J5KC.json.gz",
-   "units": 276,
-   "hash": "f561eb965597fae280a5972f73c0cf956dc4f185"
+   "units": 269,
+   "hash": "bd292af6a212cc630c2e2ceadcf5c1d3646ddb0b",
+   "ocr": true,
+   "same": "2022년판 근로자참여법 질의회시집.pdf"
   },
   {
    "id": "1Lj_3_oDl9JWGiLhjvzsVax726-aBOG1e",
