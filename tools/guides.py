@@ -185,7 +185,8 @@ def ocr_pages(data):
 
         def one(png):
             try:
-                r = subprocess.run(['tesseract', str(png), '-', '-l', 'kor+eng'], capture_output=True, timeout=180,
+                # 'kor+eng'는 한글을 영문자로 읽는 일이 잦아 한국어만 쓴다
+                r = subprocess.run(['tesseract', str(png), '-', '-l', 'kor'], capture_output=True, timeout=180,
                                    env=dict(os.environ, OMP_THREAD_LIMIT='1'))
                 return r.stdout.decode('utf-8', 'replace')
             except subprocess.TimeoutExpired:
