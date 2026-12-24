@@ -19,14 +19,10 @@ def get(url, tries=4):
             time.sleep(15)
 
 URLS = {
- 'labor': 'https://labor.moel.go.kr/cmmt/iqrs_list.do?gubun=ALL&searchVal=&stData=1937.12.01&edData=2026.12.24&sort=DATE&pageNum=40',
- 'labor1': 'https://labor.moel.go.kr/cmmt/iqrs_list.do',
- 'moelqna': 'https://www.moel.go.kr/info/publicdata/qnrinfo/qnrInfoList.do',
- 'moelnews': 'https://www.moel.go.kr/news/enews/report/enewsList.do',
- 'lawhome': 'https://www.law.go.kr/LSW/main.html',
- 'rss_kctu': 'https://worknworld.kctu.org/rss/allArticle.xml',
- 'rss_plus': 'https://cdn.laborplus.co.kr/rss/gn_rss_allArticle.xml',
- 'rss_today': 'https://www.labortoday.co.kr/rss/allArticle.xml',
+ 'cgm': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733',
+ 'expc': 'https://www.law.go.kr/LSW/expcSc.do?menuId=7&subMenuId=51&tabMenuId=237',
+ 'qview': 'https://www.moel.go.kr/info/publicdata/qnrinfo/qnrInfoView.do?qnr_uid=2022080300000001',
+ 'qlast': 'https://www.moel.go.kr/info/publicdata/qnrinfo/qnrInfoList.do?pageIndex=10',
 }
 for key, url in URLS.items():
     sp = urllib.parse.urlsplit(url)
