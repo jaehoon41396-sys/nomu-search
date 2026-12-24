@@ -57,7 +57,7 @@ td .m{font-size:12px;color:var(--sub)}
 </style>
 </head>
 <body>
-<header><h1>노무 검색실</h1><nav><a href="#cases">판정 검색</a><a href="#laws">법령</a><a href="#issues">노동이슈</a><a href="#guides">매뉴얼·질의회시</a></nav></header>
+<header><h1>노무 검색실</h1><nav><a href="#cases">판정 검색</a><a href="#laws">법령</a><a href="#interps">행정해석</a><a href="#issues">노동이슈</a><a href="#guides">매뉴얼·질의회시</a></nav></header>
 
 <section id="v-cases"><div class="wrap"><div class="state"></div></div>
 <div class="wrap body" id="app" hidden>
@@ -102,7 +102,8 @@ td .m{font-size:12px;color:var(--sub)}
   </div>
   <div class="lawgrid"><aside class="card" id="lawList"></aside><div id="lawOut"></div></div>
 </div></div></section>
-<section id="v-issues" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="isQ" placeholder="이슈 검색" style="flex:1 1 320px"><select id="isCat"></select></div></div><div id="isOut"></div></div></div></section>
+<section id="v-interps" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="ipQ" placeholder="예: 연차 1년 미만   |   갱신기대권   |   통상임금 상여금" style="flex:1 1 360px;padding:9px 12px"><select id="ipSrc"></select><select id="ipYear"></select></div><p class="hint">해석 당시의 법령을 기준으로 한 것이라 지금은 바뀌었거나 폐지된 내용이 섞여 있습니다. 인용 전에 원문과 현행 법령을 확인해 주세요.</p></div><div id="ipOut"></div></div></div></section>
+<section id="v-issues" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="isQ" placeholder="제목 검색" style="flex:1 1 320px"><select id="isSrc"></select><select id="isCat"></select></div><p class="hint">제목과 링크만 모읍니다. 분류는 제목의 낱말로 자동으로 붙인 것이라 틀릴 수 있습니다.</p></div><div id="isOut"></div></div></div></section>
 <section id="v-guides" hidden><div class="wrap"><div class="state"></div><div class="body" hidden><div class="card"><div class="row"><input type="search" id="gdQ" placeholder="매뉴얼·질의회시 검색" style="flex:1 1 320px"><select id="gdDoc"></select></div></div><div id="gdOut"></div></div></div></section>
 <aside id="drawer"></aside>
 
@@ -438,6 +439,19 @@ async function loadGuides(){
   }
   return units.length||ix.files.length?{units,info:ix}:null;
 }
+/* 행정해석은 연도별 파일로 나뉘어 있다 (tools/interps.py) */
+async function loadInterps(){
+  const ix=await loadJson('data/interps/index.json');
+  if(!ix||!ix.files.length)return null;
+  const items=[],box=$('v-interps').querySelector('.state');
+  for(let i=0;i<ix.files.length;i+=6){
+    const part=await Promise.all(ix.files.slice(i,i+6).map(f=>loadJson('data/interps/'+f)));
+    if(part.some(d=>!d))throw new Error('year file missing');
+    for(const d of part)for(const x of d.items)items.push(x);
+    box.innerHTML='<div class="card">자료를 읽는 중: '+items.length.toLocaleString()+'건</div>';
+  }
+  return {items,info:ix};
+}
 /* 판정 자료는 판정월별 파일로 나뉘어 있다 (tools/collect.py) */
 async function loadCases(){
   const ix=await loadJson('data/cases/index.json');
@@ -466,7 +480,7 @@ async function once(name,init){
   const box=$('v-'+name);
   box.querySelector('.state').innerHTML='<div class="card">자료를 읽는 중입니다.</div>';
   try{
-    const d=await(name==='cases'?loadCases():name==='laws'?loadJson('data/laws/index.json'):name==='guides'?loadGuides():loadData(name));
+    const d=await(name==='cases'?loadCases():name==='laws'?loadJson('data/laws/index.json'):name==='guides'?loadGuides():name==='interps'?loadInterps():loadData(name));
     box.querySelector('.state').innerHTML=d?'':EMPTY;
     box.querySelector('.body').hidden=!d;
     if(d)await init(d,box.querySelector('.state'));
@@ -621,16 +635,43 @@ async function initLaws(d,state){
 /* ---------- 노동이슈 ---------- */
 function initIssues(d){
   const items=(d.items||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  $('isCat').innerHTML='<option value="">전체 분류</option>'+[...new Set(items.map(x=>x.category).filter(Boolean))].map(c=>'<option>'+esc(c)+'</option>').join('');
+  const opts=(k,all)=>'<option value="">'+all+'</option>'+[...new Set(items.map(x=>x[k]).filter(Boolean))].sort().map(c=>'<option>'+esc(c)+'</option>').join('');
+  $('isSrc').innerHTML=opts('source','전체 출처');$('isCat').innerHTML=opts('category','전체 분류');
+  let cap=150,timer;
   const show=()=>{
-    const ws=words($('isQ').value),cat=$('isCat').value;
-    const hit=items.filter(x=>(!cat||x.category===cat)&&match(norm(x.title+' '+(x.summary||'')+' '+(x.source||'')),ws)).slice(0,200);
+    const ws=words($('isQ').value),cat=$('isCat').value,src=$('isSrc').value;
+    const hit=items.filter(x=>(!cat||x.category===cat)&&(!src||x.source===src)&&match(norm(x.title),ws));
     let day='';
-    $('isOut').innerHTML='<p class="hint">마지막 수집 '+esc(d.updated||'-')+'</p>'+hit.map(x=>{
+    $('isOut').innerHTML='<p class="hint">마지막 수집 '+esc(d.updated||'-')+(d.failed&&d.failed.length?' · 이번에 못 읽은 곳: '+esc(d.failed.join(', ')):'')+' · '+hit.length.toLocaleString()+'건</p>'+hit.slice(0,cap).map(x=>{
       const head=x.date!==day?'<h3>'+esc(day=x.date)+'</h3>':'',u=safeUrl(x.url);
-      return head+'<div class="card"><span class="tag">'+esc(x.category||'')+'</span> '+(u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+mark(x.title,ws)+'</a>':mark(x.title,ws))+' <span class="hint">'+esc(x.source||'')+'</span>'+(x.summary?'<div>'+mark(x.summary,ws)+'</div>':'')+'</div>'}).join('');
+      return head+'<div class="card" style="padding:9px 14px;margin-bottom:6px"><span class="tag">'+esc(x.category||'')+'</span> '+(u?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+mark(x.title,ws)+'</a>':mark(x.title,ws))+' <span class="hint">'+esc(x.source||'')+'</span></div>'}).join('')+(hit.length>cap?'<div class="pager"><button id="isMore">더 보기</button></div>':'');
+    if($('isMore'))$('isMore').onclick=()=>{cap+=150;show()};
   };
-  $('isQ').oninput=show;$('isCat').onchange=show;show();
+  const reset=()=>{cap=150;show()};
+  $('isQ').oninput=()=>{clearTimeout(timer);timer=setTimeout(reset,200)};$('isCat').onchange=reset;$('isSrc').onchange=reset;show();
+}
+
+/* ---------- 행정해석 ---------- */
+const SRC={law:'고용노동부 해석 (법제처 제공)',moel:'고용노동부 질의회신 게시판'};
+function initInterps(d,state){
+  const items=d.items.map(x=>({...x,t:norm(x.title),h:norm(x.title+' '+x.ref+' '+x.text)})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const i=d.info;
+  state.innerHTML='<p class="hint">'+items.length.toLocaleString()+'건 · 마지막 수집 '+esc(i.updated)+(i.total_law&&!i.complete?' · 법제처 제공분 '+i.total_law.toLocaleString()+'건을 매일 새벽에 나눠 모으는 중입니다':'')+'</p>';
+  $('ipSrc').innerHTML='<option value="">전체 출처</option>'+Object.entries(SRC).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+  $('ipYear').innerHTML='<option value="">전체 연도</option>'+[...new Set(items.map(x=>x.date.slice(0,4)).filter(Boolean))].map(y=>'<option>'+esc(y)+'</option>').join('');
+  let cap=50,timer;
+  const show=()=>{
+    const q=$('ipQ').value,ws=words(q),src=$('ipSrc').value,year=$('ipYear').value;
+    const hit=items.filter(x=>(!src||x.src===src)&&(!year||x.date.startsWith(year))&&match(x.h,ws));
+    if(ws.length)hit.sort((a,b)=>ws.filter(w=>b.t.includes(w)).length-ws.filter(w=>a.t.includes(w)).length||b.date.localeCompare(a.date));
+    const first=q.trim().split(/\s+/)[0];
+    $('ipOut').innerHTML='<p class="hint">'+hit.length.toLocaleString()+'건</p>'+hit.slice(0,cap).map(x=>{
+      const at=ws.length?Math.max(0,x.text.indexOf(first)-60):0;
+      return '<details class="card"><summary><b>'+mark(x.title,ws)+'</b><div class="hint">'+esc(x.date)+(x.ref?' · '+esc(x.ref):'')+' · '+esc(SRC[x.src]||'')+'</div>'+mark(x.text.slice(at,at+180),ws)+'…</summary><div class="pre">'+mark(x.text,ws)+'</div><p><a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">원문 열기</a></p></details>'}).join('')+(hit.length>cap?'<div class="pager"><button id="ipMore">더 보기</button></div>':'');
+    if($('ipMore'))$('ipMore').onclick=()=>{cap+=50;show()};
+  };
+  const reset=()=>{cap=50;show()};
+  $('ipQ').oninput=()=>{clearTimeout(timer);timer=setTimeout(reset,300)};$('ipSrc').onchange=reset;$('ipYear').onchange=reset;show();
 }
 
 /* ---------- 매뉴얼·질의회시 ---------- */
@@ -657,7 +698,7 @@ function initGuides(d,state){
   $('gdQ').oninput=()=>{clearTimeout(timer);timer=setTimeout(show,250)};$('gdDoc').onchange=show;show();
 }
 
-const TABS={cases:initCases,laws:initLaws,issues:initIssues,guides:initGuides};
+const TABS={cases:initCases,laws:initLaws,interps:initInterps,issues:initIssues,guides:initGuides};
 function route(){
   const t=TABS[location.hash.slice(1)]?location.hash.slice(1):'cases';
   for(const k in TABS){$('v-'+k).hidden=k!==t;document.querySelector('nav a[href="#'+k+'"]').classList.toggle('on',k===t)}

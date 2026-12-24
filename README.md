@@ -10,6 +10,7 @@
 |---|---|
 | `data/cases/index.json`, `data/cases/YYYY-MM.json.gz` | 판정월별 파일. `{"cases":[{"comm","caseNo","caseNm","date","result","sahang","yoji","k"}]}` |
 | `data/laws/index.json`, `data/laws/<법령ID>.json.gz` | 목록과 법령별 본문. `{"articles":[{"no","title","text","chapter"}],"tables":[]}` (`tools/laws.py`, law.go.kr) |
+| `data/interps/index.json`, `data/interps/YYYY.json.gz` | 고용노동부 행정해석 (`tools/interps.py`: law.go.kr 중앙부처 1차 해석, moel.go.kr 질의회신). labor.moel.go.kr `/cmmt/`는 robots.txt 금지라 받지 않음 |
 | `data/issues` | `{"updated","items":[{"date","category","title","source","url","summary"}]}` |
 | `data/guides/index.json`, `data/guides/<파일ID>.json.gz` | `tools/guides_folder.txt`에 적은 드라이브 공개 폴더의 PDF·HWP·HWPX·DOCX·TXT 본문 (`tools/guides.py`) |
 
@@ -23,3 +24,7 @@
 - 출처: 중앙노동위원회(nlrc.go.kr). 판정 내용은 고치지 않고 옮깁니다.
 
 법령·노동이슈·매뉴얼 수집 도구는 아직 없습니다.
+
+## 노동이슈 출처
+
+`tools/issues.py`: 고용노동부 보도자료, 매일노동뉴스·참여와혁신·노동과세계(RSS), 월간 노동법률(첫 화면). 제목과 링크만 담습니다. 네이버 뉴스는 robots.txt가 자동 수집을 금지해 제외했습니다.
