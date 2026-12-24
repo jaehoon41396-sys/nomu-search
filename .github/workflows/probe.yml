@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+      - name: Check source sites
+        run: python3 tools/probe_sites.py
       - name: Try PDF readers
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor poppler-utils poppler-data >/dev/null
