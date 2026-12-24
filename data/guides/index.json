@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 16:43",
+ "updated": "2026-12-24 16:56",
  "files": [
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
@@ -126,86 +126,112 @@
    "id": "16EDXNpYxeTeJRkAPOVTJuPnk3s_7jeYb",
    "name": "2022 중대산업재해 예방 매뉴얼(최종).pdf",
    "modified": "9/14/23",
+   "v": 2,
    "file": "16EDXNpYxeTeJRkAPOVTJuPnk3s_7jeYb.json.gz",
-   "units": 115
+   "units": 115,
+   "hash": "65b7fe59c375632a59370a95d0d41d58db02dcf1"
   },
   {
    "id": "17eW5cGvdzyXRiPnfPw85MERGTAf72Dzc",
    "name": "2022년도 집단적 노사관계 업무 매뉴얼.pdf",
    "modified": "5/21/25",
+   "v": 2,
    "file": "17eW5cGvdzyXRiPnfPw85MERGTAf72Dzc.json.gz",
-   "units": 635
+   "units": 628,
+   "hash": "54fc19171e655d7644734531edae284b1849f122"
   },
   {
    "id": "1pHGUekwyN00UkEF0_QrGtOhHeWDd5HGm",
    "name": "2022년판 근로자참여법 질의회시집.pdf",
    "modified": "1/31/24",
+   "v": 2,
    "file": "1pHGUekwyN00UkEF0_QrGtOhHeWDd5HGm.json.gz",
-   "units": 284,
-   "error": "'utf-8' codec can't encode character '\\udfb6' in position 8284: surrogates not allowed"
+   "units": 276,
+   "hash": "f561eb965597fae280a5972f73c0cf956dc4f185",
+   "same": "2022년판 근로자참여법 질의회시집.pdf"
   },
   {
    "id": "1eKe6tWqBsgqiSQjNkaImlh5FbOuK0ATJ",
    "name": "2022년판 근로자참여법 질의회시집.pdf",
    "modified": "2/27/23",
+   "v": 2,
    "file": "1eKe6tWqBsgqiSQjNkaImlh5FbOuK0ATJ.json.gz",
-   "units": 284,
-   "error": "'utf-8' codec can't encode character '\\udfb6' in position 8284: surrogates not allowed"
+   "units": 276,
+   "hash": "f561eb965597fae280a5972f73c0cf956dc4f185"
   },
   {
    "id": "1E2lzagBmpWT5rH1hwTT3zs6VHe_vM5mu",
    "name": "2026년_건강보험_사업장_업무편람.pdf",
    "modified": "12/29/25",
+   "v": 2,
    "file": "1E2lzagBmpWT5rH1hwTT3zs6VHe_vM5mu.json.gz",
-   "units": 378
+   "units": 361,
+   "hash": "4c1797e15d0e88642d3451f89382e464a220a784"
   },
   {
    "id": "1wCjveKBkKSiTW7jrxV3g8R7B-Phr9AMV",
    "name": "2026년_직장_내_괴롭힘_신고사건_처리_지침.pdf",
    "modified": "Aug 23",
+   "v": 2,
    "file": "1wCjveKBkKSiTW7jrxV3g8R7B-Phr9AMV.json.gz",
-   "units": 130
+   "units": 130,
+   "hash": "b630c58d41ade8859a6b8a1b91c7915fa5a46030"
   },
   {
    "id": "19wZGtBhOl2bDl77npM6XZDSPURwc7Txg",
    "name": "2026년산재·고용보험_가입_및_부과업무_실무편람_PDF.pdf",
    "modified": "Jul 23",
+   "v": 2,
    "file": "19wZGtBhOl2bDl77npM6XZDSPURwc7Txg.json.gz",
-   "units": 235
+   "units": 234,
+   "hash": "5d4251608e771bf2bdb94ac078c303f58e96fac9"
   },
   {
    "id": "1dHgm4qa1pOCSyVlsquLFG82t1dgt-q3u",
    "name": "220113_산업안전보건위원회 구성,운영 매뉴얼.pdf",
    "modified": "3/9/24",
+   "v": 2,
    "file": "1dHgm4qa1pOCSyVlsquLFG82t1dgt-q3u.json.gz",
-   "units": 168
+   "units": 167,
+   "hash": "c7cb59a66ab629d37731cc2066ebb5c7e78fe76c"
   },
   {
    "id": "1NQUoDsXxHMmcfPV19_cKCI50-J2kvDt4",
    "name": "260408_공짜노동_근절_위한_포괄임금_오남용_방지__지도지침_최종_.pdf",
    "modified": "May 5",
+   "v": 2,
    "file": "1NQUoDsXxHMmcfPV19_cKCI50-J2kvDt4.json.gz",
-   "units": 9
+   "units": 9,
+   "hash": "3384329f8765ff56030c3be83fd9b806e5a3cf95"
   },
   {
    "id": "1_Hw4z4pu8PUv5mf_lsufgVP5QkFJ61CY",
    "name": "2608_경영성과급_등_노동쟁의_대상_시행지침_안__260903_10시_발표_고용노동부.pdf",
    "modified": "Sep 2",
+   "v": 2,
    "file": "1_Hw4z4pu8PUv5mf_lsufgVP5QkFJ61CY.json.gz",
-   "units": 9
+   "units": 9,
+   "hash": "eb3c541744453d39a779eec35c398577e00c7e38"
   },
   {
    "id": "1zwK8UlaKcieh-4siHSeDOt-qnlNZOsz0",
    "name": "3-2. 판례 및 판정례로 본 복수노조와 단체교섭_중앙노동위원회_202205.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1zwK8UlaKcieh-4siHSeDOt-qnlNZOsz0.json.gz",
-   "units": 199
+   "units": 199,
+   "hash": "20be08faeb9c3d361e542b5d4c509f45cf4c884c"
   },
   {
    "id": "1m_VtLiyNEPSTtm90-PqlaMiJ8OmlAuip",
    "name": "3-3. 노동조합및노동관계조정법 질의회시 모음집_고용노동부_202009.pdf",
    "modified": "4/2/24",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "1m_VtLiyNEPSTtm90-PqlaMiJ8OmlAuip.json.gz",
+   "units": 579,
+   "hash": "1d89039feb43f1d79a8f949bc5009b8d159e6228",
+   "ocr": true,
+   "same": "202009_질의회시집노동조합_및_노동관계조정법.pdf"
   },
   {
    "id": "1gcQwzXx8bYuLaFFAuEL_4ZZf5TyAsB8Z",
