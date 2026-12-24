@@ -19,10 +19,12 @@ def get(url, tries=4):
             time.sleep(15)
 
 URLS = {
- 'cgm': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733',
- 'expc': 'https://www.law.go.kr/LSW/expcSc.do?menuId=7&subMenuId=51&tabMenuId=237',
- 'qview': 'https://www.moel.go.kr/info/publicdata/qnrinfo/qnrInfoView.do?qnr_uid=2022080300000001',
- 'qlast': 'https://www.moel.go.kr/info/publicdata/qnrinfo/qnrInfoList.do?pageIndex=10',
+ 'js_commSc': 'https://www.law.go.kr/LSW/assets/js/common/commSc.js',
+ 'js_common': 'https://www.law.go.kr/LSW/assets/js/common/common.js',
+ 'js_common0': 'https://www.law.go.kr/LSW/assets/js/common.js',
+ 'f_ofi1': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls1=350101',
+ 'f_inq': 'https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&inqOrg=350101',
+ 'f_listR': 'https://www.law.go.kr/LSW/cgmExpcScListR.do?menuId=7&subMenuId=729&tabMenuId=733&outmax=50&pg=1&ofiCls1=350101',
 }
 for key, url in URLS.items():
     sp = urllib.parse.urlsplit(url)
