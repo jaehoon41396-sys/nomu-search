@@ -1,93 +1,126 @@
 {
- "updated": "2026-12-24 16:14",
+ "updated": "2026-12-24 16:43",
  "files": [
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
    "name": "'25 사내 및 공동근로복지기금 질의회시집(최종).pdf",
    "modified": "10/29/25",
+   "v": 2,
    "file": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm.json.gz",
-   "units": 520
+   "units": 520,
+   "hash": "29348b3f187efc1c6c6dfd50be9417d05b201d2c"
   },
   {
    "id": "1QCVoCg-OLWqNGM98urZ2HsShtyZYpA1U",
    "name": "'25년 채용절차의 공정화에 관한 법률 업무 매뉴얼.pdf",
    "modified": "5/21/25",
+   "v": 2,
    "file": "1QCVoCg-OLWqNGM98urZ2HsShtyZYpA1U.json.gz",
-   "units": 293
+   "units": 293,
+   "hash": "abac45fc4f97ad37b599fea3d2a47c123d0eb88a"
   },
   {
    "id": "1HxBrdUIu3JXASoiLj7tLlsRPT-sANRZ4",
    "name": "'26년 폭염관련 산업안전보건규칙 질의회시집 (1).pdf",
    "modified": "10:46 pm",
+   "v": 2,
    "file": "1HxBrdUIu3JXASoiLj7tLlsRPT-sANRZ4.json.gz",
-   "units": 55
+   "units": 55,
+   "hash": "4b3c21cb9cf266d290247f5ed020e88425cbf224"
   },
   {
    "id": "1KREznYW-scYtQUsdNPKsK2umHxkHdPSs",
    "name": "(붙임) 산업안전보건법 질의회시집(고용노동부).pdf",
    "modified": "6/12/23",
+   "v": 2,
    "file": "1KREznYW-scYtQUsdNPKsK2umHxkHdPSs.json.gz",
-   "units": 726
+   "units": 726,
+   "hash": "43ac125c3d49701a1db3c08f6fba6b1ac6c74736"
   },
   {
    "id": "1j8xvWyHM27wrOXbxcaKTOd6vhHNKmhYv",
    "name": "0. 근로기준법 질의회시집_고용노동부_201803.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1j8xvWyHM27wrOXbxcaKTOd6vhHNKmhYv.json.gz",
-   "units": 997
+   "units": 997,
+   "hash": "c358b22a3feac679fe5c8ea7bd1f3ce6cb4f5ad4"
   },
   {
    "id": "12vSEsNgmV15uQ--nv9Di3W20S-5xb4yF",
    "name": "1._사내근로복지기금_실무매뉴얼_(2022,_고용노동부).pdf",
    "modified": "8/25/24",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "12vSEsNgmV15uQ--nv9Di3W20S-5xb4yF.json.gz",
+   "units": 131,
+   "hash": "b4024e82b707df7f8666b89be46b5e868f38b322",
+   "ocr": true
   },
   {
    "id": "1aj_AN7eMb-OMSsEGGza9-l1lMfHb0UWP",
    "name": "1.확정급여형퇴직연금제도(DB형) 표준규약(230405).pdf",
    "modified": "Oct 4",
+   "v": 2,
    "file": "1aj_AN7eMb-OMSsEGGza9-l1lMfHb0UWP.json.gz",
-   "units": 25
+   "units": 25,
+   "hash": "1d3355c271406e307b1c987788597c8cad849fb4"
   },
   {
    "id": "1SsgRL4XomwqflWpNiLV3MhO5HF2iSrv0",
    "name": "11-2. 기간제법+질의회시집(2007.7월_2018.3월).pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1SsgRL4XomwqflWpNiLV3MhO5HF2iSrv0.json.gz",
-   "units": 896
+   "units": 896,
+   "hash": "40b08e5b281e889f0477c3e00f38b4c15e9f6bba"
   },
   {
    "id": "19mpbDOI0C2b8NtMUbP06GoqtNP9iEHB6",
    "name": "12-2. 남녀고용평등법 질의회시_201806.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "19mpbDOI0C2b8NtMUbP06GoqtNP9iEHB6.json.gz",
-   "units": 380
+   "units": 380,
+   "hash": "1f062a806ab51dc1e418a634c8a9b4d8195ef19a"
   },
   {
    "id": "1VW64ARPd2apTNOjl-an-tTXmGID8-ffa",
    "name": "14-2. 산업안전보건법 질의회시집_고용노동부_202205.pdf",
    "modified": "4/2/24",
+   "v": 2,
    "file": "1VW64ARPd2apTNOjl-an-tTXmGID8-ffa.json.gz",
-   "units": 726
+   "units": 726,
+   "hash": "43ac125c3d49701a1db3c08f6fba6b1ac6c74736",
+   "same": "(붙임) 산업안전보건법 질의회시집(고용노동부).pdf"
   },
   {
    "id": "1VzUCBqnRCPPlr3FG51rerC807O6xW7zj",
    "name": "14-7. 중대재해처벌법_질의회시집_ 고용노동부_202305.pdf",
    "modified": "4/2/24",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "1VzUCBqnRCPPlr3FG51rerC807O6xW7zj.json.gz",
+   "units": 221,
+   "hash": "f310bffc1a80dddc80a19005690364b06f1a11b4",
+   "ocr": true
   },
   {
    "id": "1pJUUQ8pAaKD18XYHFk6X8z6PGlAhhXkP",
    "name": "20191231_기간제법업무매뉴얼(고용노동부) (5).pdf",
    "modified": "1/4/23",
+   "v": 2,
    "file": "1pJUUQ8pAaKD18XYHFk6X8z6PGlAhhXkP.json.gz",
-   "units": 328
+   "units": 328,
+   "hash": "dd98cf0d6474780d96c087587bcc6689efec2484"
   },
   {
    "id": "1jqNMyFzxUIilwaN1H_9v7oUIL0pquA6_",
    "name": "202009_질의회시집노동조합_및_노동관계조정법.pdf",
    "modified": "2/15/22",
-   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요"
+   "v": 2,
+   "file": "1jqNMyFzxUIilwaN1H_9v7oUIL0pquA6_.json.gz",
+   "units": 579,
+   "hash": "1d89039feb43f1d79a8f949bc5009b8d159e6228",
+   "ocr": true
   },
   {
    "id": "16EDXNpYxeTeJRkAPOVTJuPnk3s_7jeYb",
