@@ -4,7 +4,8 @@
 폴더 주소는 tools/guides_folder.txt 에 적는다. API 키는 쓰지 않는다.
 주의: 여기 담긴 내용은 공개 저장소와 공개 사이트에 그대로 올라간다.
 """
-import datetime, gzip, html, io, json, os, pathlib, re, struct, subprocess, sys, time
+import concurrent.futures, datetime, gzip, hashlib, html, io, json, os, pathlib, re, shutil, struct
+import subprocess, sys, tempfile, time
 import urllib.request, zipfile, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -12,6 +13,7 @@ OUT = ROOT / 'data' / 'guides'
 CONF = ROOT / 'tools' / 'guides_folder.txt'
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CHUNK, MAX_BYTES = 1500, 200 * 1024 * 1024
+VERSION = 2  # 읽는 방식을 바꾸면 올려서 모두 다시 읽는다
 UA = {'User-Agent': 'Mozilla/5.0 (nomu-search collector)'}
 
 
@@ -147,13 +149,51 @@ def from_hwp(data):
         return ''.join(out)
 
 
+def pdf_pages(data):
+    """쪽별 글자. pdftotext가 글꼴 정보가 빠진 한글 PDF도 바르게 읽는다."""
+    if shutil.which('pdftotext'):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = pathlib.Path(tmp, 'a.pdf')
+            f.write_bytes(data)
+            out = subprocess.run(['pdftotext', '-enc', 'UTF-8', str(f), '-'], capture_output=True, timeout=900)
+            if out.returncode == 0:
+                return out.stdout.decode('utf-8', 'replace').split('\f')
+    import pypdf
+    return [p.extract_text() or '' for p in pypdf.PdfReader(io.BytesIO(data)).pages]
+
+
+def ocr_pages(data):
+    """스캔한 PDF를 쪽마다 문자 인식한다."""
+    if not (shutil.which('pdftoppm') and shutil.which('tesseract')):
+        raise ValueError('스캔한 이미지 파일인데 문자 인식 도구가 없습니다')
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp, 'a.pdf')
+        f.write_bytes(data)
+        subprocess.run(['pdftoppm', '-r', '220', '-gray', '-png', str(f), tmp + '/p'], check=True, timeout=1800)
+
+        def one(png):
+            try:
+                r = subprocess.run(['tesseract', str(png), '-', '-l', 'kor+eng'], capture_output=True, timeout=180,
+                                   env=dict(os.environ, OMP_THREAD_LIMIT='1'))
+                return r.stdout.decode('utf-8', 'replace')
+            except subprocess.TimeoutExpired:
+                return ''
+        with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+            return list(pool.map(one, sorted(pathlib.Path(tmp).glob('p*.png'))))
+
+
 def pages_of(name, data):
-    """[(쪽 번호 또는 '', 본문)]"""
-    ext = name.lower().rsplit('.', 1)[-1]
+    """([(쪽 번호 또는 '', 본문)], 문자 인식 여부)"""
     if data[:4] == b'%PDF':
-        import pypdf
-        reader = pypdf.PdfReader(io.BytesIO(data))
-        return [(str(i), p.extract_text() or '') for i, p in enumerate(reader.pages, 1)]
+        pages, ocr = pdf_pages(data), False
+        if sum(len(re.sub(r'\s', '', t)) for t in pages) < max(30, 10 * len(pages)):
+            pages, ocr = ocr_pages(data), True
+        return [(str(i), t) for i, t in enumerate(pages, 1)], ocr
+    return plain_pages(name, data), False
+
+
+def plain_pages(name, data):
+    ext = name.lower().rsplit('.', 1)[-1]
     if data[:8] == b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1' and ext == 'hwp':
         return [('', from_hwp(data))]
     if data[:2] == b'PK' and ext == 'hwpx':
@@ -169,7 +209,10 @@ def pages_of(name, data):
 
 
 def split(text):
-    text = re.sub(r'[ \t\xa0]+', ' ', text.replace('\x00', '').replace('\uf53a', '한')).strip()
+    # 짝 없는 대리 문자와 제어 문자는 저장할 수 없거나 검색을 방해한다
+    text = text.encode('utf-16', 'surrogatepass').decode('utf-16', 'replace').replace('\uf53a', '한')
+    text = re.sub(r'[\x00-\x08\x0b-\x1f\x7f\ufffd]', ' ', text)
+    text = re.sub(r'[ \t\xa0]+', ' ', text).strip()
     chunk, size = [], 0
     for line in text.split('\n'):
         line = line.strip()
@@ -194,10 +237,11 @@ def split(text):
 def units_of(f, data):
     doc = re.sub(r'\.(pdf|hwp|hwpx|docx|txt|md)$', '', f['name'], flags=re.I)
     units = []
-    for page, text in pages_of(f['name'] + ('.docx' if f['kind'] == 'gdoc' else ''), data):
+    pages, ocr = pages_of(f['name'] + ('.docx' if f['kind'] == 'gdoc' else ''), data)
+    for page, text in pages:
         for part in split(text):
             title = next((x for x in part.split('\n') if len(re.sub(r'\W', '', x)) >= 4), part)[:70]
-            units.append({'doc': doc, 'date': '', 'page': page, 'title': title, 'text': part, 'url': f['url']})
+            units.append({'doc': doc, 'date': '', 'page': page, 'title': title, 'text': part, 'url': f['url'], **({'ocr': True} if ocr else {})})
     if sum(len(u['text']) for u in units) < 30:
         raise ValueError('글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요')
     return units
@@ -220,6 +264,18 @@ def publish(message):
     raise SystemExit('저장 실패')
 
 
+def mark_same(files):
+    """본문이 같은 파일은 이름이 가장 짧은 하나만 검색에 쓴다."""
+    first = {}
+    for f in sorted(files, key=lambda x: (len(x['name']), x['name'], x['id'])):
+        f.pop('same', None)
+        if f.get('hash'):
+            if f['hash'] in first:
+                f['same'] = first[f['hash']]
+            else:
+                first[f['hash']] = f['name']
+
+
 def main():
     lines = CONF.read_text().split('\n') if CONF.exists() else []
     fid = next((folder_id(x) for x in lines if x.strip() and not x.startswith('#') and folder_id(x)), None)
@@ -232,33 +288,47 @@ def main():
     found = listing(fid)
     if not found and old:
         raise SystemExit('폴더가 비어 보입니다. 기존 자료를 지우지 않고 멈춥니다')
-    files, changed = [], 0
-    for f in found:
+    files, changed, saved = [], 0, time.time()
+
+    def save(rows, message):
+        mark_same(rows)
+        stamp = datetime.datetime.now(KST).strftime('%Y-%m-%d %H:%M')
+        path.write_text(json.dumps({'updated': stamp, 'files': rows}, ensure_ascii=False, indent=1))
+        publish('%s %s: 파일 %d개' % (message, stamp, len(rows)))
+
+    for n, f in enumerate(found):
         prev = old.get(f['id'])
-        if prev and prev['modified'] == f['modified'] and prev['name'] == f['name'] and prev.get('file'):
+        if (prev and prev.get('v') == VERSION and prev['modified'] == f['modified'] and prev['name'] == f['name']
+                and not prev.get('error') and (OUT / prev.get('file', '-')).exists()):
             files.append(prev)
             continue
-        entry = {'id': f['id'], 'name': f['name'], 'modified': f['modified']}
+        entry = {'id': f['id'], 'name': f['name'], 'modified': f['modified'], 'v': VERSION}
         try:
             units = units_of(f, download(f))
-            entry['file'], entry['units'] = f['id'] + '.json.gz', len(units)
-            raw = json.dumps({'units': units}, ensure_ascii=False, separators=(',', ':'))
-            (OUT / entry['file']).write_bytes(gzip.compress(raw.encode(), 9, mtime=0))
-            changed += 1
-            print(f['name'], '-', len(units), '조각', flush=True)
+            raw = json.dumps({'units': units}, ensure_ascii=False, separators=(',', ':')).encode()
+            name = f['id'] + '.json.gz'
+            (OUT / name).write_bytes(gzip.compress(raw, 9, mtime=0))
+            text = re.sub(r'\s', '', ''.join(u['text'] for u in units))
+            entry.update(file=name, units=len(units), hash=hashlib.sha1(text.encode()).hexdigest())
+            if units[0].get('ocr'):
+                entry['ocr'] = True
+            print(f['name'], '-', len(units), '조각', '(문자 인식)' if entry.get('ocr') else '', flush=True)
         except Exception as e:
-            entry['error'] = str(e) if isinstance(e, ValueError) else '읽기 실패 (%s)' % type(e).__name__
+            entry['error'] = str(e) if type(e) is ValueError else '읽기 실패 (%s)' % type(e).__name__
             print(f['name'], '-', entry['error'], flush=True)
+        changed += 1
         files.append(entry)
+        if time.time() - saved > 600:  # 오래 걸리면 중간에 저장해 둔다
+            done = {x['id'] for x in files}
+            save(files + [x for x in old.values() if x['id'] not in done], '자료 반영 중')
+            saved = time.time()
     keep = {f.get('file') for f in files}
     for p in OUT.glob('*.json.gz'):
         if p.name not in keep:
             p.unlink()
             changed += 1
-    now = datetime.datetime.now(KST).strftime('%Y-%m-%d %H:%M')
     if changed or {f['id'] for f in files} != set(old) or not path.exists():
-        path.write_text(json.dumps({'updated': now, 'files': files}, ensure_ascii=False, indent=1))
-        publish('자료 폴더 반영 %s: 파일 %d개' % (now, len(files)))
+        save(files, '자료 폴더 반영')
     print('파일 %d개, 바뀜 %d' % (len(files), changed))
 
 

@@ -23,6 +23,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 20
+      - name: PDF·문자 인식 도구
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils poppler-data tesseract-ocr tesseract-ocr-kor >/dev/null || echo "::warning::도구 설치 실패"
       - name: 수집
         env:
           GIT_PUSH: '1'
