@@ -162,6 +162,18 @@ def pdf_pages(data):
     return [p.extract_text() or '' for p in pypdf.PdfReader(io.BytesIO(data)).pages]
 
 
+READABLE = re.compile(r'[\s\x00-\x7f가-힣一-鿿ㆍㅇ\u00a0-\u00ff\u2010-\u2bff\u3000-\u303f\u3200-\u33ff\uff00-\uffef]')
+
+
+def garbled(pages):
+    """글꼴 정보가 잘못되어 뜻 없는 글자가 나온 PDF인지 본다."""
+    bad = 0
+    for t in pages:
+        n = len(re.sub(r'\s', '', t))
+        bad += n >= 40 and len(READABLE.sub('', t)) / n > 0.15
+    return bad > len(pages) * 0.3
+
+
 def ocr_pages(data):
     """스캔한 PDF를 쪽마다 문자 인식한다."""
     if not (shutil.which('pdftoppm') and shutil.which('tesseract')):
@@ -186,7 +198,7 @@ def pages_of(name, data):
     """([(쪽 번호 또는 '', 본문)], 문자 인식 여부)"""
     if data[:4] == b'%PDF':
         pages, ocr = pdf_pages(data), False
-        if sum(len(re.sub(r'\s', '', t)) for t in pages) < max(30, 10 * len(pages)):
+        if sum(len(re.sub(r'\s', '', t)) for t in pages) < max(30, 10 * len(pages)) or garbled(pages):
             pages, ocr = ocr_pages(data), True
         return [(str(i), t) for i, t in enumerate(pages, 1)], ocr
     return plain_pages(name, data), False
