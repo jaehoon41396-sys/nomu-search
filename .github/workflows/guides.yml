@@ -1,6 +1,8 @@
-name: 자료 폴더 바로 반영
+name: 자료 폴더 반영
 
 on:
+  schedule:
+    - cron: '7,37 * * * *'   # 30분마다 폴더 확인. 바뀐 것이 없으면 바로 끝난다
   push:
     branches: [main]
     paths: ['tools/guides_folder.txt']
@@ -22,11 +24,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 20
+      - name: 폴더에 바뀐 것이 있는지 확인
+        id: check
+        run: python3 tools/guides.py --check
       - name: PDF·문자 인식 도구
+        if: steps.check.outputs.changed == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils poppler-data tesseract-ocr tesseract-ocr-kor >/dev/null || echo "::warning::도구 설치 실패"
       - name: 반영
+        if: steps.check.outputs.changed == 'true'
         env:
           GIT_PUSH: '1'
           PYTHONUNBUFFERED: '1'
@@ -36,6 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/guides.py
       - name: 사이트 다시 게시
+        if: steps.check.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "게시 요청 실패"

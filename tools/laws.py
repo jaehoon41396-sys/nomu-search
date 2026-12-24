@@ -130,7 +130,8 @@ def main():
     spec = os.environ.get('WINDOW', '')
     now = datetime.datetime.now(KST)
     if spec:
-        start, end = [now.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
+        day = now + datetime.timedelta(days=now.hour >= 20)  # 자정 전에 시작했으면 다음 날 새벽
+        start, end = [day.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
         if now >= end:
             print('정해진 시간이 지나 건너뜁니다')
             return

@@ -289,6 +289,15 @@ def mark_same(files):
                 first[f['hash']] = f['name']
 
 
+def reusable(prev, f):
+    """지난번 결과를 그대로 써도 되는지. 읽지 못한 파일은 하루 한 번만 다시 시도한다."""
+    if not prev or prev.get('v') != VERSION or prev['modified'] != f['modified'] or prev['name'] != f['name']:
+        return False
+    if prev.get('error'):
+        return prev.get('tried') == datetime.datetime.now(KST).date().isoformat()
+    return (OUT / prev.get('file', '-')).exists()
+
+
 def main():
     lines = CONF.read_text().split('\n') if CONF.exists() else []
     fid = next((folder_id(x) for x in lines if x.strip() and not x.startswith('#') and folder_id(x)), None)
@@ -299,6 +308,13 @@ def main():
     path = OUT / 'index.json'
     old = {f['id']: f for f in json.loads(path.read_text())['files']} if path.exists() else {}
     found = listing(fid)
+    if '--check' in sys.argv:  # 폴더에 바뀐 것이 있는지만 확인한다
+        stale = {f['id'] for f in found} != set(old) or not all(reusable(old.get(f['id']), f) for f in found)
+        print('바뀐 파일 있음' if stale else '바뀐 것 없음')
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                out.write('changed=%s\n' % str(stale).lower())
+        return
     if not found and old:
         raise SystemExit('폴더가 비어 보입니다. 기존 자료를 지우지 않고 멈춥니다')
     files, changed, saved = [], 0, time.time()
@@ -311,8 +327,7 @@ def main():
 
     for n, f in enumerate(found):
         prev = old.get(f['id'])
-        if (prev and prev.get('v') == VERSION and prev['modified'] == f['modified'] and prev['name'] == f['name']
-                and not prev.get('error') and (OUT / prev.get('file', '-')).exists()):
+        if reusable(prev, f):
             files.append(prev)
             continue
         entry = {'id': f['id'], 'name': f['name'], 'modified': f['modified'], 'v': VERSION}
@@ -328,6 +343,7 @@ def main():
             print(f['name'], '-', len(units), '조각', '(문자 인식)' if entry.get('ocr') else '', flush=True)
         except Exception as e:
             entry['error'] = str(e) if type(e) is ValueError else '읽기 실패 (%s)' % type(e).__name__
+            entry['tried'] = datetime.datetime.now(KST).date().isoformat()
             print(f['name'], '-', entry['error'], flush=True)
         changed += 1
         files.append(entry)

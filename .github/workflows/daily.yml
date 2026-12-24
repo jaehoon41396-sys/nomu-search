@@ -1,10 +1,13 @@
-name: 노동이슈·행정해석 매일 수집
+name: 노동이슈·법령·행정해석 매일 수집
 
 on:
   schedule:
     # 한국시간 01:00~03:55에만 수집한다. 예약이 늦게 시작되는 것을 감안해 일찍 걸어 두고 기다린다.
+    - cron: '23 14 * * *'   # 한국시간 23:23
     - cron: '23 15 * * *'   # 한국시간 00:23
-    - cron: '13 17 * * *'   # 한국시간 02:13 (앞 실행이 접속에 실패했을 때 대비)
+    - cron: '33 16 * * *'   # 한국시간 01:33
+    - cron: '13 17 * * *'   # 한국시간 02:13
+    - cron: '13 18 * * *'   # 한국시간 03:13 (예약이 늦거나 앞 실행이 실패했을 때 대비)
   workflow_dispatch:
     inputs:
       limit:
@@ -47,6 +50,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           failed=
           python3 tools/issues.py || { failed=1; echo "::warning::노동이슈 일부 실패"; }
+          python3 tools/laws.py || { failed=1; echo "::warning::법령 수집 일부 실패"; }
           python3 tools/interps.py || { failed=1; echo "::warning::행정해석 수집 실패"; }
           echo "FAILED=$failed" >> "$GITHUB_ENV"
       - name: 사이트 다시 게시

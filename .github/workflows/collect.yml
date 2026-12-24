@@ -1,10 +1,13 @@
-name: 판정·법령 자료 매일 수집
+name: 판정 자료 매일 수집
 
 on:
   schedule:
     # 수집은 한국시간 01:00~03:55에만 한다. 예약 실행이 늦게 시작되는 것을 감안해 일찍 걸어 두고 1시까지 기다린다.
+    - cron: '17 14 * * *'   # 한국시간 23:17
     - cron: '17 15 * * *'   # 한국시간 00:17
-    - cron: '7 17 * * *'    # 한국시간 02:07 (앞 실행이 접속에 실패했을 때 대비)
+    - cron: '27 16 * * *'   # 한국시간 01:27
+    - cron: '7 17 * * *'    # 한국시간 02:07
+    - cron: '7 18 * * *'    # 한국시간 03:07 (예약이 늦거나 앞 실행이 실패했을 때 대비)
   workflow_dispatch:
 
 permissions:
@@ -23,10 +26,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 20
-      - name: PDF·문자 인식 도구
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils poppler-data tesseract-ocr tesseract-ocr-kor >/dev/null || echo "::warning::도구 설치 실패"
       - name: 수집
         env:
           GIT_PUSH: '1'
@@ -36,11 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          pip install -q pypdf olefile || true
-          if [ -z "$WINDOW" ] || [ "$(TZ=Asia/Seoul date +%H)" -lt 4 ] || [ "$(TZ=Asia/Seoul date +%H)" -ge 23 ]; then
-            python3 tools/laws.py || echo "::warning::법령 수집 일부 실패"
-            WINDOW= python3 tools/guides.py || echo "::warning::자료 폴더 반영 실패"
-          fi
           python3 tools/collect.py
       - name: 사이트 다시 게시
         if: always()

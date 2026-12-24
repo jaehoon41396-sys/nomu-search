@@ -133,7 +133,8 @@ def month_list(ym):
 
 def window_times(now, spec):
     """now가 속한 날짜의 (시작, 종료) 시각."""
-    return [now.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
+    day = now + datetime.timedelta(days=now.hour >= 20)  # 자정 전에 시작했으면 다음 날 새벽
+    return [day.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
 
 
 def check_time():

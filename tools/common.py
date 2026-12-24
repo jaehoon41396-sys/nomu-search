@@ -64,7 +64,8 @@ def wait_window():
     if not spec:
         return budget
     now = datetime.datetime.now(KST)
-    start, end = [now.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
+    day = now + datetime.timedelta(days=now.hour >= 20)
+    start, end = [day.replace(hour=int(t[:2]), minute=int(t[3:]), second=0, microsecond=0) for t in spec.split('-')]
     if now >= end:
         print('정해진 시간이 지나 건너뜁니다')
         return None
