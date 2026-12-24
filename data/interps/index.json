@@ -1,7 +1,16 @@
 {
- "files": [],
- "cursor": 1,
+ "files": [
+  "2026.json.gz",
+  "2025.json.gz",
+  "2022.json.gz",
+  "2018.json.gz",
+  "2017.json.gz",
+  "2016.json.gz",
+  "2015.json.gz"
+ ],
+ "cursor": 2,
  "complete": false,
- "updated": "2026-12-24 16:44",
- "count": 0
+ "updated": "2026-12-24 16:57",
+ "count": 165,
+ "total_law": 9606
 }
