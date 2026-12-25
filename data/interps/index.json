@@ -16,11 +16,12 @@
   "2012.json.gz",
   "2011.json.gz",
   "2010.json.gz",
-  "2009.json.gz"
+  "2009.json.gz",
+  "2008.json.gz"
  ],
- "cursor": 82,
+ "cursor": 87,
  "complete": false,
- "updated": "2026-12-26 01:53",
- "count": 4174,
+ "updated": "2026-12-26 02:09",
+ "count": 4402,
  "total_law": 9606
 }
