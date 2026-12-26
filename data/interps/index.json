@@ -22,11 +22,12 @@
   "2006.json.gz",
   "2005.json.gz",
   "2004.json.gz",
-  "2003.json.gz"
+  "2003.json.gz",
+  "2002.json.gz"
  ],
- "cursor": 138,
+ "cursor": 142,
  "complete": false,
- "updated": "2026-12-27 02:03",
- "count": 6952,
+ "updated": "2026-12-27 02:18",
+ "count": 7186,
  "total_law": 9606
 }
