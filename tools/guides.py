@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""공개 공유한 구글 드라이브 폴더의 자료에서 글자를 뽑아 data/guides/에 저장한다.
+"""공개 공유한 구글 드라이브 폴더의 자료에서 글자를 뽑아 data/ 아래에 저장한다.
 
-폴더 주소는 tools/guides_folder.txt 에 적는다. API 키는 쓰지 않는다.
+폴더마다 사이트의 탭이 하나씩 대응한다(COLLECTIONS). 폴더 주소는 tools/*_folder.txt 에 적는다. API 키는 쓰지 않는다.
 주의: 여기 담긴 내용은 공개 저장소와 공개 사이트에 그대로 올라간다.
 """
 import concurrent.futures, datetime, gzip, hashlib, html, io, json, os, pathlib, re, shutil, struct
@@ -9,8 +9,9 @@ import subprocess, sys, tempfile, time
 import urllib.request, zipfile, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'data' / 'guides'
-CONF = ROOT / 'tools' / 'guides_folder.txt'
+# (폴더 주소 파일, data 아래 저장 폴더)
+COLLECTIONS = [('guides_folder.txt', 'guides'), ('safety_folder.txt', 'safety')]
+OUT = CONF = None  # main()에서 폴더마다 바꿔 쓴다
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CHUNK, MAX_BYTES = 1500, 200 * 1024 * 1024
 VERSION = 2  # 읽는 방식을 바꾸면 올려서 모두 다시 읽는다
@@ -44,6 +45,9 @@ def listing(fid, path='', depth=0):
     page = get('https://drive.google.com/embeddedfolderview?id=%s#list' % fid)[0].decode('utf-8', 'replace')
     if 'flip-entry' not in page and 'flip-list' not in page and 'folder' not in page.lower():
         raise ValueError('폴더를 읽지 못했습니다. 공유 설정을 확인해 주세요')
+    if not depth:  # 빈 폴더와 공유가 막힌 폴더를 로그에서 구별할 수 있게 폴더 이름을 남긴다
+        head = re.search(r'<title>(.*?)</title>', page, re.S)
+        print('폴더 이름:', html.unescape(head.group(1)).strip() if head else '(없음)', flush=True)
     files = []
     for block in page.split('class="flip-entry"')[1:]:
         link = re.search(r'href="([^"]+)"', block)
@@ -98,6 +102,26 @@ def from_hwpx(data):
             for t in re.findall(r'<hp:t(?: [^>]*)?>(.*?)</hp:t>|(</hp:p>)', xml, re.S):
                 out.append('\n' if t[1] else html.unescape(re.sub(r'<[^>]+>', ' ', t[0])))
         return ''.join(out)
+
+
+def from_pptx(data):
+    """[(슬라이드 번호, 본문)]"""
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        number = lambda n: int(re.findall(r'\d+', n)[-1])
+        names = sorted((n for n in z.namelist() if re.match(r'ppt/slides/slide\d+\.xml$', n)), key=number)
+        return [(str(i), xml_paragraphs(z.read(n).decode('utf-8'), 'a:p', 'a:t')) for i, n in enumerate(names, 1)]
+
+
+def from_xlsx(data):
+    """시트마다 한 행을 한 줄로 잇는다."""
+    import openpyxl
+    book = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    out = []
+    for sheet in book.worksheets:
+        rows = (' | '.join(str(v).strip() for v in row if v is not None and str(v).strip())
+                for row in sheet.iter_rows(values_only=True))
+        out.append(('', '[%s]\n' % sheet.title + '\n'.join(r for r in rows if r)))
+    return out
 
 
 def hwp_text(raw):
@@ -211,14 +235,18 @@ def plain_pages(name, data):
         return [('', from_hwp(data))]
     if data[:2] == b'PK' and ext == 'hwpx':
         return [('', from_hwpx(data))]
-    if data[:2] == b'PK' and ext != 'xlsx' and ext != 'pptx':
+    if data[:2] == b'PK' and ext == 'pptx':
+        return from_pptx(data)
+    if data[:2] == b'PK' and ext in ('xlsx', 'xlsm'):
+        return from_xlsx(data)
+    if data[:2] == b'PK':
         return [('', from_docx(data))]
     if ext in ('txt', 'md'):
         try:
             return [('', data.decode('utf-8-sig'))]
         except UnicodeDecodeError:
             return [('', data.decode('cp949'))]
-    raise ValueError('지원하지 않는 형식입니다 (PDF, HWP, HWPX, DOCX, TXT)')
+    raise ValueError('지원하지 않는 형식입니다 (PDF, HWP, HWPX, DOCX, PPTX, XLSX, TXT)')
 
 
 def split(text):
@@ -248,7 +276,7 @@ def split(text):
 
 
 def units_of(f, data):
-    doc = re.sub(r'\.(pdf|hwp|hwpx|docx|txt|md)$', '', f['name'], flags=re.I)
+    doc = re.sub(r'\.(pdf|hwp|hwpx|docx|pptx|xlsx|xlsm|txt|md)$', '', f['name'], flags=re.I)
     units = []
     pages, ocr = pages_of(f['name'] + ('.docx' if f['kind'] == 'gdoc' else ''), data)
     for page, text in pages:
@@ -265,7 +293,7 @@ def publish(message):
         return
     def git(*a, check=True):
         return subprocess.run(['git', '-C', str(ROOT), *a], check=check).returncode
-    git('add', '-A', 'data/guides')
+    git('add', '-A', str(OUT.relative_to(ROOT)))
     if git('diff', '--cached', '--quiet', check=False) == 0:
         return
     git('commit', '-qm', message)
@@ -298,23 +326,21 @@ def reusable(prev, f):
     return (OUT / prev.get('file', '-')).exists()
 
 
-def main():
+def folder_of():
     lines = CONF.read_text().split('\n') if CONF.exists() else []
-    fid = next((folder_id(x) for x in lines if x.strip() and not x.startswith('#') and folder_id(x)), None)
-    if not fid:
-        print('자료 폴더가 아직 연결되지 않았습니다')
-        return
+    return next((folder_id(x) for x in lines if x.strip() and not x.startswith('#') and folder_id(x)), None)
+
+
+def sync(fid, check):
+    """폴더 하나를 반영한다. check면 바뀐 것이 있는지만 돌려준다."""
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / 'index.json'
     old = {f['id']: f for f in json.loads(path.read_text())['files']} if path.exists() else {}
     found = listing(fid)
-    if '--check' in sys.argv:  # 폴더에 바뀐 것이 있는지만 확인한다
-        stale = {f['id'] for f in found} != set(old) or not all(reusable(old.get(f['id']), f) for f in found)
-        print('바뀐 파일 있음' if stale else '바뀐 것 없음')
-        if os.environ.get('GITHUB_OUTPUT'):
-            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-                out.write('changed=%s\n' % str(stale).lower())
-        return
+    print('%s 폴더: 파일 %d개' % (OUT.name, len(found)), flush=True)
+    if check:
+        return (not path.exists() or {f['id'] for f in found} != set(old)
+                or not all(reusable(old.get(f['id']), f) for f in found))
     if not found and old:
         raise SystemExit('폴더가 비어 보입니다. 기존 자료를 지우지 않고 멈춥니다')
     files, changed, saved = [], 0, time.time()
@@ -359,6 +385,28 @@ def main():
     if changed or {f['id'] for f in files} != set(old) or not path.exists():
         save(files, '자료 폴더 반영')
     print('파일 %d개, 바뀜 %d' % (len(files), changed))
+
+
+def main():
+    global OUT, CONF
+    check, stale, failed = '--check' in sys.argv, False, []
+    for conf, name in COLLECTIONS:
+        CONF, OUT = ROOT / 'tools' / conf, ROOT / 'data' / name
+        fid = folder_of()
+        if not fid:
+            continue
+        try:
+            stale |= bool(sync(fid, check))
+        except (Exception, SystemExit) as e:  # 한 폴더가 실패해도 다른 폴더는 반영한다
+            print(name, '실패:', type(e).__name__, e, flush=True)
+            failed.append(name)
+    if check:
+        print('바뀐 파일 있음' if stale else '바뀐 것 없음')
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                out.write('changed=%s\n' % str(stale).lower())
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

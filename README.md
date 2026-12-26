@@ -12,7 +12,8 @@
 | `data/laws/index.json`, `data/laws/<법령ID>.json.gz` | 목록과 법령별 본문. `{"articles":[{"no","title","text","chapter"}],"tables":[]}` (`tools/laws.py`, law.go.kr) |
 | `data/interps/index.json`, `data/interps/YYYY.json.gz` | 고용노동부 행정해석 (`tools/interps.py`: law.go.kr 중앙부처 1차 해석, moel.go.kr 질의회신). labor.moel.go.kr `/cmmt/`는 robots.txt 금지라 받지 않음 |
 | `data/issues` | `{"updated","items":[{"date","category","title","source","url","summary"}]}` |
-| `data/guides/index.json`, `data/guides/<파일ID>.json.gz` | `tools/guides_folder.txt`에 적은 드라이브 공개 폴더의 PDF·HWP·HWPX·DOCX·TXT 본문 (`tools/guides.py`) |
+| `data/guides/index.json`, `data/guides/<파일ID>.json.gz` | `tools/guides_folder.txt`에 적은 드라이브 공개 폴더의 PDF·HWP·HWPX·DOCX·PPTX·XLSX·TXT 본문 (`tools/guides.py`) |
+| `data/safety/…` | `tools/safety_folder.txt` 폴더, 형식은 위와 같음 |
 
 ## 판정 자료 수집
 
@@ -30,7 +31,7 @@
 | 판정 | `collect.yml` | 매일 01:00~03:55 |
 | 노동이슈 | `issues.yml` | 매일 01:00~03:55 |
 | 법령, 행정해석 | `daily.yml` | 매일 01:00~03:55 |
-| 매뉴얼·질의회시 | `guides.yml` | 30분마다 드라이브 폴더를 확인해, 바뀐 것이 있을 때만 반영 |
+| 매뉴얼·질의회시, 산업안전 관련 | `guides.yml` | 30분마다 드라이브 폴더를 확인해, 바뀐 것이 있을 때만 반영 |
 
 ## 노동이슈 출처
 

@@ -5,7 +5,7 @@ on:
     - cron: '7,37 * * * *'   # 30분마다 폴더 확인. 바뀐 것이 없으면 바로 끝난다
   push:
     branches: [main]
-    paths: ['tools/guides_folder.txt']
+    paths: ['tools/guides_folder.txt', 'tools/safety_folder.txt']
   workflow_dispatch:
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
           GIT_PUSH: '1'
           PYTHONUNBUFFERED: '1'
         run: |
-          pip install -q pypdf olefile
+          pip install -q pypdf olefile openpyxl
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/guides.py
