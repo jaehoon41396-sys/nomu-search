@@ -1,6 +1,979 @@
 {
- "updated": "2026-12-25 04:51",
+ "updated": "2026-12-27 10:06",
  "files": [
+  {
+   "id": "1ww20Bo8gcdntDW_7IWoSh7mGS9KAtI-7",
+   "name": "업무 참고 사례 모은 자료/각종 녹음행위/녹음행위 음성권 침해 불법행위 여부.hwp",
+   "modified": "11/3/25",
+   "v": 2,
+   "file": "1ww20Bo8gcdntDW_7IWoSh7mGS9KAtI-7.json.gz",
+   "units": 2,
+   "hash": "98f768591b66d273adc843169176c3af7c241edd"
+  },
+  {
+   "id": "1CBA4EV03NOGUWdLvlNn7Quxonmret6l5",
+   "name": "업무 참고 사례 모은 자료/각종 징계사유 관련/법인카드 사적사용(부정사용)에 대한 징계조치 및 제재.hwp",
+   "modified": "Jun 1",
+   "v": 2,
+   "file": "1CBA4EV03NOGUWdLvlNn7Quxonmret6l5.json.gz",
+   "units": 5,
+   "hash": "89300fd6f0bf18dfa57e1eb36fb91a34bd9f30fc"
+  },
+  {
+   "id": "1ALYKHYZet66PxN07UuOtobXUm7_ys2DR",
+   "name": "업무 참고 사례 모은 자료/공민권 행사/노동위원회 구제신청 당사자였던 근로자가 당해 구제신청과 관련한 행정소송 과정에서 법원에 참고인 자격으로 출석하는 것이 「.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1ALYKHYZet66PxN07UuOtobXUm7_ys2DR.json.gz",
+   "units": 1,
+   "hash": "4f9268231c59edd27fe7d1887de8cb8d76fa07f0"
+  },
+  {
+   "id": "1aVzcMJDnn6wyexQSfj5L2bdzr9vp1KuA",
+   "name": "업무 참고 사례 모은 자료/관리감독자 관련 (근기법 제63조 적용)/근로기준법상 ‘관리  감독 업무에 종사하는 근로자’를 판단하는 기준의 최근 판례 동향.hwp",
+   "modified": "Feb 9",
+   "v": 2,
+   "file": "1aVzcMJDnn6wyexQSfj5L2bdzr9vp1KuA.json.gz",
+   "units": 5,
+   "hash": "b4828dd1ac847c2eb1467ed3d656309164354ccf"
+  },
+  {
+   "id": "1BThY4KK-OuiYjEJ4ni7JM590DVDoLXcR",
+   "name": "업무 참고 사례 모은 자료/괴롭힘/“돼지야 살 빼” 폭언에 ‘낮술’ 한 하이마트 지점장…법원 “해고는 부당”.hwp",
+   "modified": "7/23/25",
+   "v": 2,
+   "file": "1BThY4KK-OuiYjEJ4ni7JM590DVDoLXcR.json.gz",
+   "units": 2,
+   "hash": "df68f78f7bbebda1dd0a06b9c4ea11d3eb6b9a0d"
+  },
+  {
+   "id": "1DpkV52ZIqgvFLKpDKAnfItZOvYv6kB88",
+   "name": "업무 참고 사례 모은 자료/괴롭힘/사용자가 조사 과정 참여자에게 비밀유지 서약서를 징구하지 않은 행위의 「근로기준법」 제76조의3 제7항 위반 여부 행정해석.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1DpkV52ZIqgvFLKpDKAnfItZOvYv6kB88.json.gz",
+   "units": 1,
+   "hash": "be64120d9f7a6988f674061d3394ee55e8eadb94"
+  },
+  {
+   "id": "1WU2zLzuG30gCUCsbtvoHpP0-fBFIOurR",
+   "name": "업무 참고 사례 모은 자료/괴롭힘/업무미숙에 대한 공개적 폭언 지속(괴롭힘 인정)_서울고등법원 2024나2060443 , 20250502.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1WU2zLzuG30gCUCsbtvoHpP0-fBFIOurR.json.gz",
+   "units": 1,
+   "hash": "d9a5a727b2d9b1915035a801f25cd56f454dd905"
+  },
+  {
+   "id": "1UxqniaSqqqM0amboPKKuFnkQUD8_ZFPL",
+   "name": "업무 참고 사례 모은 자료/괴롭힘/하청업체 직원에 대한 폭언 시 징계사유 인정_서울고법 2025.7.10. 2024누60161 판결.hwp",
+   "modified": "9/23/25",
+   "v": 2,
+   "file": "1UxqniaSqqqM0amboPKKuFnkQUD8_ZFPL.json.gz",
+   "units": 2,
+   "hash": "5158b823bfc9adef99b6d5846b844057a8f1f0b0"
+  },
+  {
+   "id": "1X6IyJP9OayUHBECmJV4eiU8TZJdCnNc5",
+   "name": "업무 참고 사례 모은 자료/괴롭힘/허위신고에 대해 피신고인이 신고인 위자료 청구하는 경우 인정.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1X6IyJP9OayUHBECmJV4eiU8TZJdCnNc5.json.gz",
+   "units": 1,
+   "hash": "e2123725f71528a401a708d4f5978c85ef9afd35"
+  },
+  {
+   "id": "1P_y9K0EIKePRXSfoxVysd0o1gupKGO2U",
+   "name": "업무 참고 사례 모은 자료/근로계약 관련(시용 포함)/시용근로자/시용근로자 본채용 거부(기간제 전환 거부)시 서면통보 필요_광주고법 2024나23049.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1P_y9K0EIKePRXSfoxVysd0o1gupKGO2U.json.gz",
+   "units": 1,
+   "hash": "352c91299e1e1cebcb867d33fd2dcac2558eeae4"
+  },
+  {
+   "id": "1XxOrx1yKRskXuso5lhgG1HhDRC3pQW-f",
+   "name": "업무 참고 사례 모은 자료/근로계약 관련(시용 포함)/실무전형 기간 중 「근로기준법」 적용 여부.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1XxOrx1yKRskXuso5lhgG1HhDRC3pQW-f.json.gz",
+   "units": 1,
+   "hash": "d2163a6f06000a389833974b057228cafb63c660"
+  },
+  {
+   "id": "1vqdypiCUbwUdFOJJVPoWHbXingg3S2GZ",
+   "name": "업무 참고 사례 모은 자료/근로계약 관련(시용 포함)/전자근로계약의 유효 요건.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1vqdypiCUbwUdFOJJVPoWHbXingg3S2GZ.json.gz",
+   "units": 1,
+   "hash": "ea62f1428b4f743f50d2b4accc0160f7c6652b6c"
+  },
+  {
+   "id": "1NlhiXHQ_UY8jcN_EO0K3j6kpWCjwoA3L",
+   "name": "업무 참고 사례 모은 자료/근로자대표/근로자대표 여러명인 경우 대표권 행사 방법.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1NlhiXHQ_UY8jcN_EO0K3j6kpWCjwoA3L.json.gz",
+   "units": 1,
+   "hash": "310ab9d5641699cfdd9767797cd800dd5f631dd4"
+  },
+  {
+   "id": "17jcEpM8fBjVOqjV0Mzl5f60D7jc25BRs",
+   "name": "업무 참고 사례 모은 자료/근로자대표/특정 직종의 부분 근로자대표를 선출할 때 제한적으로 전직이 가능한 다른 직종은 적용이 예상되는 근로자집단으로 볼 수 있는지.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "17jcEpM8fBjVOqjV0Mzl5f60D7jc25BRs.json.gz",
+   "units": 2,
+   "hash": "d6b105bd9e44dde03fd6ac82887ba58ef211c901"
+  },
+  {
+   "id": "1Zb7STFf5EZVatVBctDuO0jRlNeplXj-3",
+   "name": "업무 참고 사례 모은 자료/근로자성 관련/교육매니저 근로자성 인정 사례_대법원 2023다219752.hwp",
+   "modified": "9/16/25",
+   "v": 2,
+   "file": "1Zb7STFf5EZVatVBctDuO0jRlNeplXj-3.json.gz",
+   "units": 5,
+   "hash": "c3efb6c93ba25736a7412a6fd2131e98972a0b61"
+  },
+  {
+   "id": "1R17GGn8aZcPFEyIwo9SxBqAlSmrYknUl",
+   "name": "업무 참고 사례 모은 자료/근로자성 관련/부사장이 근로계약서 쓰고 근로소득세 납부했지만 근로자성 부정된 사례_서울고법 2024누66480 판결.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1R17GGn8aZcPFEyIwo9SxBqAlSmrYknUl.json.gz",
+   "units": 1,
+   "hash": "cf4a1c026e3ecb388a11d807bd7109a0ad7e816b"
+  },
+  {
+   "id": "1ZBwAAI07A9wtAp8OV576_cI_SIZaplhd",
+   "name": "업무 참고 사례 모은 자료/기간제 근로자 사용/기간제 계속근로기간 단절 공채 채용_서울고법 2025.5.28. 2024누47588.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1ZBwAAI07A9wtAp8OV576_cI_SIZaplhd.json.gz",
+   "units": 1,
+   "hash": "0a4adad15a9016e95adee421a46ee17de946267c"
+  },
+  {
+   "id": "1_Z0yxiAxUq6XIX_AJHSjfst76x3oKGOE",
+   "name": "업무 참고 사례 모은 자료/기간제 근로자 사용/단체협약의 ‘비정규직의 고용기간은 3개월을 초과할 수 없고, 계속 사용하고자 할 경우에는 정규직 발령을 내야한다’는 규정만으로는 기간제근로자가 당연히 정규직으로 전환된다고 할 수 없다.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1_Z0yxiAxUq6XIX_AJHSjfst76x3oKGOE.json.gz",
+   "units": 1,
+   "hash": "b988e05da902f83a7fb15f36a56a62037ebf189c"
+  },
+  {
+   "id": "1YKGM8B5aC4z_nRLqH50fFpLJ0wDDTGbw",
+   "name": "업무 참고 사례 모은 자료/기간제 근로자 사용/무기계약직 사회적 신분 해당 인정 판례_서울중앙지법 2023나64678.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1YKGM8B5aC4z_nRLqH50fFpLJ0wDDTGbw.json.gz",
+   "units": 1,
+   "hash": "f31989ace60ab939cd7257924b940d39576e0c28"
+  },
+  {
+   "id": "1LDciuNWGEcvb816Qe38aRTGxdw-vBWVB",
+   "name": "업무 참고 사례 모은 자료/노동관행 성립/노동관행 성립 관련 최근 판례 모음.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1LDciuNWGEcvb816Qe38aRTGxdw-vBWVB.json.gz",
+   "units": 4,
+   "hash": "a86573317ca0840eedf685e7aae29da13579f423"
+  },
+  {
+   "id": "1_2OkomItAfn9prVXPbR0WeETGWB8k3On",
+   "name": "업무 참고 사례 모은 자료/노사협의회 관련/회사주도 선관위 구성 근로자위원 선거 적법_서울중앙지법 2023가합96060.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1_2OkomItAfn9prVXPbR0WeETGWB8k3On.json.gz",
+   "units": 1,
+   "hash": "c213fb9a7b719e506b8166069a44df41296e5fc3"
+  },
+  {
+   "id": "1qa5hyiVHQkcwHvD6wLe3c4aHB1IL6JPB",
+   "name": "업무 참고 사례 모은 자료/노조법/노동조합 활동/전시장에 노조 스티커 붙인 경우 업무방해, 재물손괴 인정_광주지법 2024고단1614.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1qa5hyiVHQkcwHvD6wLe3c4aHB1IL6JPB.json.gz",
+   "units": 1,
+   "hash": "8f6fdf40c457961fcf16c2411273a7bd644f7f47"
+  },
+  {
+   "id": "1gq7Hgglggq9rdFkrzBO08hDFEvdVXXSJ",
+   "name": "업무 참고 사례 모은 자료/노조법/노조법_공정대표의무/조합원 수 기준으로 차량 임차비용을 지원한 것은 공정대표의무 위반에 해당되지 않음_대법원 2022두64693.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1gq7Hgglggq9rdFkrzBO08hDFEvdVXXSJ.json.gz",
+   "units": 2,
+   "hash": "018a8016b31e4857f4d9141b39c7c65b6d62981d"
+  },
+  {
+   "id": "1kU8h6rLovvZDMfA6trMaFibvjf0SOVgo",
+   "name": "업무 참고 사례 모은 자료/노조법/노조의 고소, 고발 남발에 대해 불기소 처분 받아도 해고사유 불가_서울행정법원 2023구합5530.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1kU8h6rLovvZDMfA6trMaFibvjf0SOVgo.json.gz",
+   "units": 1,
+   "hash": "db941bbd09c1adc824b859b92c9a3137a42a7917"
+  },
+  {
+   "id": "1NVg4wJAAOhMw8ukDq6DuY71StPTxuKXI",
+   "name": "업무 참고 사례 모은 자료/노조법/유일노조와 교섭중 신설노조 생긴경우 교섭권.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1NVg4wJAAOhMw8ukDq6DuY71StPTxuKXI.json.gz",
+   "units": 5,
+   "hash": "2eb91483bd4daa643eec305adcf63ab156f3ce11"
+  },
+  {
+   "id": "1iHHjNrx5VKyh03FUpfrpBViPTXHCVnDL",
+   "name": "업무 참고 사례 모은 자료/모성보호/배우자출산휴가 미신청시 부여 의무_여성고용정책과-1234 2025.4.10.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1iHHjNrx5VKyh03FUpfrpBViPTXHCVnDL.json.gz",
+   "units": 1,
+   "hash": "5d6af848e7a1bb20c0853e0c080d85a3698446da"
+  },
+  {
+   "id": "1DZrixFnCx8UJp99u-e_WSIqXzg8NCIAH",
+   "name": "업무 참고 사례 모은 자료/모성보호/약정육아휴직을 사용한 경우 연차휴가 산정 관련.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1DZrixFnCx8UJp99u-e_WSIqXzg8NCIAH.json.gz",
+   "units": 2,
+   "hash": "f156c28a0f3c8b81b85a2f4e9314d83f7ece3235"
+  },
+  {
+   "id": "1kJAk_qYtgi3Vhb_jM1GLrYSpw9uvT4RW",
+   "name": "업무 참고 사례 모은 자료/모성보호/추가 6개월 육아휴직은 육아기단축 전환 대상 아니라는 해석_법제처 25-0293.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1kJAk_qYtgi3Vhb_jM1GLrYSpw9uvT4RW.json.gz",
+   "units": 1,
+   "hash": "68b923b069fb68961b54e398463fc5a41db95646"
+  },
+  {
+   "id": "1eZNdUmg78l4iLb6rK4NSP30Ma5bX7N6H",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/2019-39호 임금정보브리프-2(임금체계 개편 사례)_pay band 관련 자료_4p 부터 참고.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "1eZNdUmg78l4iLb6rK4NSP30Ma5bX7N6H.json.gz",
+   "units": 7,
+   "hash": "47cd4b35e472008e683f4e4d7bbbb47415e7284f"
+  },
+  {
+   "id": "1cEzhGamc9yFXrIwpYW7X7WyW4V8bKEi0",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/2021-66호 임금정보브리프-2(임금체계 개편 사례)_직급체계 개편 관련 자료_6p 참고.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "1cEzhGamc9yFXrIwpYW7X7WyW4V8bKEi0.json.gz",
+   "units": 6,
+   "hash": "e91b077ac19d729523caa7c0016aa156985df865"
+  },
+  {
+   "id": "1JJW4hayROl3h6zSFOGq35mLR8KXO7sx6",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/2024-90호_임금정보브리프-2(국내 기업의 ‘한국형’ 직무급 도입 사례)_직군별 pay band 관련 자료_5p 부터 참고.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "1JJW4hayROl3h6zSFOGq35mLR8KXO7sx6.json.gz",
+   "units": 12,
+   "hash": "fa6324bfe5364ae19d8968ba96b4a3a7af12de67"
+  },
+  {
+   "id": "10uh10jFvybhhbCvBTvDjK-LkqLASXr2J",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/2025-95호_임금정보브리프-2(다국적 기업 한국 법인의 직무급 도입)_직무기반 보상 체계 관련 사례.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "10uh10jFvybhhbCvBTvDjK-LkqLASXr2J.json.gz",
+   "units": 12,
+   "hash": "dbee567b4d27027e67fa9d9f3d5195581ded3e3f"
+  },
+  {
+   "id": "12KtsgjD3Loziurp6a31JF7OHmx3q3gUc",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/Annual Survey Report 2024 민간 기업 임금관리.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "12KtsgjD3Loziurp6a31JF7OHmx3q3gUc.json.gz",
+   "units": 47,
+   "hash": "8b2f143519a1e5a61d543d9458496d21b24485dc"
+  },
+  {
+   "id": "1J2UaosF8__znnRCGEpjOP_igQ8G9M95f",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/고용노동부_임금체계 개편가이드북_46p 이후 참고.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "1J2UaosF8__znnRCGEpjOP_igQ8G9M95f.json.gz",
+   "units": 163,
+   "hash": "1c4b9b8f42167ae775f233e3561a3111881d65a9"
+  },
+  {
+   "id": "1wFAfuzHOk9ug1vU-YT6yKZyB6OLcCZFB",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/월간인사관리_2209_김석집대표_국내100대기업직급체계현황과특징_직급체계 개편 관련 자료.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "1wFAfuzHOk9ug1vU-YT6yKZyB6OLcCZFB.json.gz",
+   "units": 8,
+   "hash": "d1fbefd1565edeee4fa117ff2d81e869fe0460e2"
+  },
+  {
+   "id": "1dhkqHShhpAvlm03uhtV8oRTYbqNvUmTP",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/임금정보브리프 통권 제91호(No.2  직급단계 축소에 따른 보상체계 혁신 사례)_직급체계 개편 자료_8p 이후 참고.pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "1dhkqHShhpAvlm03uhtV8oRTYbqNvUmTP.json.gz",
+   "units": 35,
+   "hash": "1a4a06706a609208e944e6823c6331c261c1ca91"
+  },
+  {
+   "id": "1PCKsl0YhQ-EVYiJsUtSbBSiJTsUFLt9l",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/임금정보브리프통권제80호(2022임금체계및인력운용실태조사).pdf",
+   "modified": "10/22/25",
+   "v": 2,
+   "error": "지원하지 않는 형식입니다 (PDF, HWP, HWPX, DOCX, PPTX, XLSX, TXT)",
+   "tried": "2026-12-27"
+  },
+  {
+   "id": "15KU_IFr4xrFtWpIch-yrWdqOv-q61MaM",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사/직급체계 개편 및 직급별 페이밴드 관련_기고문 모음(링크).xlsx",
+   "modified": "10/22/25",
+   "v": 2,
+   "file": "15KU_IFr4xrFtWpIch-yrWdqOv-q61MaM.json.gz",
+   "units": 1,
+   "hash": "bda84e9d7ae6600f54ebce86f746f1f6f0479ce6"
+  },
+  {
+   "id": "1shN94GCpoXYpm1nkAoqQocmoc7DG-9IY",
+   "name": "업무 참고 사례 모은 자료/베스핀글로벌 직급체계 개편 관련 자료/직급체계 개편 및 직급별 페이밴드 설정_자료 조사.zip",
+   "modified": "10/22/25",
+   "v": 2,
+   "error": "읽기 실패 (KeyError)",
+   "tried": "2026-12-27"
+  },
+  {
+   "id": "1zAZ1r76m97N2-z7xl84AlCkKExZwGeL1",
+   "name": "업무 참고 사례 모은 자료/부당해고 관련/원직복직의 의미 판례_260225.hwp",
+   "modified": "Feb 24",
+   "v": 2,
+   "file": "1zAZ1r76m97N2-z7xl84AlCkKExZwGeL1.json.gz",
+   "units": 2,
+   "hash": "2973e9f1ed4f37fe73140516d74aac7d436f9633"
+  },
+  {
+   "id": "1Qyh8hGLO-27PXlLx3iQU7ghoZ3q_2UVV",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/「파견근로자 보호 등에 관한 법률」에 따른 직접고용간주 효과의 유지 여부가 문제된 사건.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1Qyh8hGLO-27PXlLx3iQU7ghoZ3q_2UVV.json.gz",
+   "units": 1,
+   "hash": "d8688d3d14d327ecde953c7af45a13fe869436d9"
+  },
+  {
+   "id": "1LzbGO5nOt56Leo0h6qU-192iQS0eKhFG",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/공정 전체 외주화 하더라도 불법파견 인정 사례(현대모비스)_서울중앙지법 20250424 2020가합523219 판결.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1LzbGO5nOt56Leo0h6qU-192iQS0eKhFG.json.gz",
+   "units": 2,
+   "hash": "f5f5ce10fee77265004e877bb015a952956eaaf5"
+  },
+  {
+   "id": "1jX_fUXpM5DMSCc3Qc3_sgk27u7gexmRs",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/과업지시서 있더라도 불법파견 아니라고 본 사례_한수원_서울고법 2024나2029619.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1jX_fUXpM5DMSCc3Qc3_sgk27u7gexmRs.json.gz",
+   "units": 2,
+   "hash": "b8f261368e3ef0cf03205b5a1b621049b8296386"
+  },
+  {
+   "id": "17mNuVMxuSYgcmx5-ig9zCF2TCN7uKRfC",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/남해화학 직접공정 불법파견”…‘독자 임금 지급ㆍ단협’에도 불법파견.hwp",
+   "modified": "7/23/25",
+   "v": 2,
+   "file": "17mNuVMxuSYgcmx5-ig9zCF2TCN7uKRfC.json.gz",
+   "units": 2,
+   "hash": "3152014137e5ff09f7707005d14e8e1c44c3d594"
+  },
+  {
+   "id": "13APRIvMtwu0nAK8uHs1noXZlQ2gRYTaM",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/불법파견 상당한 지휘명령 (전산시스템, 매뉴얼)_삼성전자서비스_ 대법원 2022다166 판결 20250612.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "13APRIvMtwu0nAK8uHs1noXZlQ2gRYTaM.json.gz",
+   "units": 1,
+   "hash": "3923bb6fd2d1ab2a58d9ea93fde5e42b34a70e4c"
+  },
+  {
+   "id": "13pp33xtRjO-SM1CP905Vgu96gHOocF9T",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/시스템 고장났을 때 직접 지시한 예외 케이스 있는 경우 불법파견 아님(진성도급).hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "13pp33xtRjO-SM1CP905Vgu96gHOocF9T.json.gz",
+   "units": 2,
+   "hash": "78807f213c44915439c95420dd1c7c1af1eeddda"
+  },
+  {
+   "id": "16nlUDI_HxStQfDq_q-iKTlJPniZLL006",
+   "name": "업무 참고 사례 모은 자료/불법파견(진성도급) 및 파견법/작업지침(표준작업지침) 불법파견 부정 케이스(셀트리온)_서울고법 20250501 2023나15293 판결.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "16nlUDI_HxStQfDq_q-iKTlJPniZLL006.json.gz",
+   "units": 2,
+   "hash": "67d695ba1765ef322a7dc9f3f132611246e164c8"
+  },
+  {
+   "id": "1Laxjn9mSIX3sQUUtIDrpjMEnOm_xsqDj",
+   "name": "업무 참고 사례 모은 자료/사회적 신분 관련/무기계약직 사회적신분 차별 인정 사례_YTN.hwp",
+   "modified": "Jan 11",
+   "v": 2,
+   "file": "1Laxjn9mSIX3sQUUtIDrpjMEnOm_xsqDj.json.gz",
+   "units": 2,
+   "hash": "ba7d81e81fa5cb8168ea6728cb66762743f7baaa"
+  },
+  {
+   "id": "1wIkBktjm8q__HIJSCQm85Px73mWMkA94",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/(2025년도판) 2024년 산재보험재심사재결사례집 (상).pdf",
+   "modified": "10/26/25",
+   "v": 2,
+   "file": "1wIkBktjm8q__HIJSCQm85Px73mWMkA94.json.gz",
+   "units": 605,
+   "hash": "821fedc52961c4d064e66837c8f6abe98acefc62"
+  },
+  {
+   "id": "1Tgop3mHCLF_WdPVB7lUzaeFnXSD-bXd3",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/(2025년도판) 2024년 산재보험재심사재결사례집 (하).pdf",
+   "modified": "10/26/25",
+   "v": 2,
+   "file": "1Tgop3mHCLF_WdPVB7lUzaeFnXSD-bXd3.json.gz",
+   "units": 297,
+   "hash": "86448447294458bbabc892b1de30caf0c345e5e3"
+  },
+  {
+   "id": "1nhvmlpjR-_lB_7RQi-Tada0wDxEideN_",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/2017년_산재보험심사결정사례집.pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1nhvmlpjR-_lB_7RQi-Tada0wDxEideN_.json.gz",
+   "units": 512,
+   "hash": "a1cbe6a37146771ea95bc5b254a271f028acc964"
+  },
+  {
+   "id": "1A9rn9XofZYtNShAVK-nZEhZGUDALEs90",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/2019산재보험심사결정사례집.pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1A9rn9XofZYtNShAVK-nZEhZGUDALEs90.json.gz",
+   "units": 442,
+   "hash": "0bb545f21c469f6bca20a4f07a7c9986b3743b07"
+  },
+  {
+   "id": "1B6mHwh0K7So0wzQSJdu_8NwTR-YCm9Ab",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/2022년 산업재해보상보험재결사례집 [2023년도판].pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1B6mHwh0K7So0wzQSJdu_8NwTR-YCm9Ab.json.gz",
+   "units": 1030,
+   "hash": "68bf4b3ffc005821a29184b4d0e6037a3017f031"
+  },
+  {
+   "id": "1dD3MJzk5NSHqiJW7u2Qu_ZANYg0d32AO",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/2024년도 산업재해보상보험재심사 재결사례집 (1).pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1dD3MJzk5NSHqiJW7u2Qu_ZANYg0d32AO.json.gz",
+   "units": 1035,
+   "hash": "ada06e0ba3c2e20131baefe76308cef01c01fee1"
+  },
+  {
+   "id": "1lsPJXUJmmxCQWP_x1q0ltPFC4GIR4uij",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/2025년도_산재보험심사결정사례집(2024년_사례).pdf",
+   "modified": "8/18/25",
+   "v": 2,
+   "file": "1lsPJXUJmmxCQWP_x1q0ltPFC4GIR4uij.json.gz",
+   "units": 481,
+   "hash": "2a1f30d7401d11214a1e4c061fd4c1166b74d5e8"
+  },
+  {
+   "id": "1rsNSxY9hVyVYaaqQNafK3AEONsP-V8XX",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/38851_산재보험심사결정사례집(2016).pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1rsNSxY9hVyVYaaqQNafK3AEONsP-V8XX.json.gz",
+   "units": 650,
+   "hash": "a13b44003fd6158c59ea6731781985624ee7bc48"
+  },
+  {
+   "id": "1JQz57Nwt2HNGU2zm-cSQ0Erm9Tkw_DwI",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/산재보험심사결정사례집(2020).pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1JQz57Nwt2HNGU2zm-cSQ0Erm9Tkw_DwI.json.gz",
+   "units": 524,
+   "hash": "7e31ef9b6d741560b0e6020a75f88b1418a08518"
+  },
+  {
+   "id": "1ErQeOo2EwNWgWAkc_iXKnCh_z9oXiqDI",
+   "name": "업무 참고 사례 모은 자료/산재 결정사례집/산재보험심사결정사례집근로복지공단_2021.pdf",
+   "modified": "9/21/25",
+   "v": 2,
+   "file": "1ErQeOo2EwNWgWAkc_iXKnCh_z9oXiqDI.json.gz",
+   "units": 759,
+   "hash": "29506e59c21c78a74f09dba534fed67fb110f7c4"
+  },
+  {
+   "id": "1clJu2rxMJYDLbUAJRHaAtXZCvEXdILWZ",
+   "name": "업무 참고 사례 모은 자료/성희롱/고백공격 직장 내 성희롱 인정 사례.hwp",
+   "modified": "9/16/25",
+   "v": 2,
+   "file": "1clJu2rxMJYDLbUAJRHaAtXZCvEXdILWZ.json.gz",
+   "units": 5,
+   "hash": "9a525d024110308806fe5a07b7a3890271acb359"
+  },
+  {
+   "id": "1lw_USrEmUdns_nZthuhmKPzc-A_cLws0",
+   "name": "업무 참고 사례 모은 자료/성희롱/여성 직원이 탕비실에 가면 따라가거나 탕비실에서 말을 건 행위_성희롱X.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1lw_USrEmUdns_nZthuhmKPzc-A_cLws0.json.gz",
+   "units": 7,
+   "hash": "29838bd6c0026a3df5d40ae75893594d5450adfe"
+  },
+  {
+   "id": "1VLaXMkaVTFdXqWqo7r1ujCpa3_-hwyq-",
+   "name": "업무 참고 사례 모은 자료/성희롱/직장 내 성희롱 존부가 노동위원회 판단 대상에 포함되는지 여부 판례.hwp",
+   "modified": "Feb 24",
+   "v": 2,
+   "file": "1VLaXMkaVTFdXqWqo7r1ujCpa3_-hwyq-.json.gz",
+   "units": 2,
+   "hash": "b0a99418d9884c685002d0aa149984bcf6268507"
+  },
+  {
+   "id": "1AZ8Slq9DDds6WgB3zP-EmPMwjNysfImS",
+   "name": "업무 참고 사례 모은 자료/업무상 재해(사고, 질병 등) 관련/과거 재직했던 사업장에서 발생한 업무상 질병이 현재 재직 중인 사업장에서 재발한 경우 현재 재직 중인 사업장에서 보상 책임이 있는지.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1AZ8Slq9DDds6WgB3zP-EmPMwjNysfImS.json.gz",
+   "units": 1,
+   "hash": "516dd4bd48a5d588e39606660ff91899fb126905"
+  },
+  {
+   "id": "1Idx9vYnD-rquQkKomgp-ns1FK3RYEp7l",
+   "name": "업무 참고 사례 모은 자료/연차휴가/1년 중 일부 기간 육아휴직 사용시 연차촉진.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1Idx9vYnD-rquQkKomgp-ns1FK3RYEp7l.json.gz",
+   "units": 1,
+   "hash": "2babc0319c814d3cf5956640394edd060f173c9b"
+  },
+  {
+   "id": "1ce47nMaMcCYGuCNn-ASX8yuQSZlhrx1r",
+   "name": "업무 참고 사례 모은 자료/연차휴가/“연차는 3일 전에 신청해야” 휴가 반려했더니…‘근기법 위반’ 기소된 대표이사.hwp",
+   "modified": "7/23/25",
+   "v": 2,
+   "file": "1ce47nMaMcCYGuCNn-ASX8yuQSZlhrx1r.json.gz",
+   "units": 3,
+   "hash": "4f278a9d02e303a34fa441a7f5656a2932dfd879"
+  },
+  {
+   "id": "113S6mmkr4xRVf4iAbXoJr8zAv2RbDD5u",
+   "name": "업무 참고 사례 모은 자료/연차휴가/고용노동부 질의회신_2차 연차유급휴가사용촉진 운영 관련_241125 (1).pdf",
+   "modified": "Oct 5",
+   "v": 2,
+   "file": "113S6mmkr4xRVf4iAbXoJr8zAv2RbDD5u.json.gz",
+   "units": 2,
+   "hash": "2d21fe9782fda7d5e084d6e1a7dc5761e15c347e",
+   "ocr": true
+  },
+  {
+   "id": "1_DuE6smqXgB2zCcREk9fXUyCoggx1k_i",
+   "name": "업무 참고 사례 모은 자료/연차휴가/고용노동부 질의회신_연차사용촉진 일자 변경 관련_241104.pdf",
+   "modified": "Oct 12",
+   "v": 2,
+   "file": "1_DuE6smqXgB2zCcREk9fXUyCoggx1k_i.json.gz",
+   "units": 3,
+   "hash": "0461f486c8fd2897fec839328a765d6b8c4958ad",
+   "ocr": true
+  },
+  {
+   "id": "15O8_mRTk93A0zHYkdDQmcuEAOidO2eck",
+   "name": "업무 참고 사례 모은 자료/연차휴가/고용노동부 질의회신_이월된 연차가 있는 경우 연차휴가의 차감 순서_241125 (1).pdf",
+   "modified": "Oct 15",
+   "v": 2,
+   "file": "15O8_mRTk93A0zHYkdDQmcuEAOidO2eck.json.gz",
+   "units": 2,
+   "hash": "8b63fe8512d4f3ebc55dd0d4585f8d1d289cff7e",
+   "ocr": true
+  },
+  {
+   "id": "1bVF_H0u9KV-RYHhN7pN_R0dXw6pYie8M",
+   "name": "업무 참고 사례 모은 자료/연차휴가/연차휴가 이월한 경우 평균임금 산정(미사용수당 반영).hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1bVF_H0u9KV-RYHhN7pN_R0dXw6pYie8M.json.gz",
+   "units": 1,
+   "hash": "e8eb6dc320fd6654a1bd1fb902812331f6bd82cf"
+  },
+  {
+   "id": "1nSVeQ5enYnNyLOF49lTAV_2eG0M4yaTN",
+   "name": "업무 참고 사례 모은 자료/영업비밀 유출 이중취업 등/영업비밀 유출 직원에 대한 조치 관련_전직금지 가처분 등.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1nSVeQ5enYnNyLOF49lTAV_2eG0M4yaTN.json.gz",
+   "units": 6,
+   "hash": "152d4395487c315802e7386799dbd1d71ef55b43"
+  },
+  {
+   "id": "1yaT5Wez2THeADZQAhY3M2ZW-0FIf6qAU",
+   "name": "업무 참고 사례 모은 자료/이중징계 관련/징계 이후 추가 효과(연봉동결, 승진제한, 성과급제한 등) 발생하는 경우 이중징계 이슈.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1yaT5Wez2THeADZQAhY3M2ZW-0FIf6qAU.json.gz",
+   "units": 5,
+   "hash": "a01bb1ea4465786a37074e1422e34fb564190e70"
+  },
+  {
+   "id": "1qZH88g17rBr-iBMaRiLnz43bFl34OzqG",
+   "name": "업무 참고 사례 모은 자료/이중징계 관련/징계 후 동일 사안 형사처벌 받은 것을 이유로 면직하는 경우 이중징계.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1qZH88g17rBr-iBMaRiLnz43bFl34OzqG.json.gz",
+   "units": 1,
+   "hash": "c6ad86929fd2e22ca6915b75e66e643c12c04e81"
+  },
+  {
+   "id": "1W3lr2ND7D0Ub92UkxUIGXkUIANanxdl9",
+   "name": "업무 참고 사례 모은 자료/임금 지급 관련/결근 등 근로 미제공에 대한 임금 반환 관련.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1W3lr2ND7D0Ub92UkxUIGXkUIANanxdl9.json.gz",
+   "units": 5,
+   "hash": "e1cf2c685ada1bf444401bc06d4c87bbfd071744"
+  },
+  {
+   "id": "1OGiX37wTQpeIW_jFyTht2L5o6AJGDD74",
+   "name": "업무 참고 사례 모은 자료/임금 지급 관련/만근수당 최저임금 포함 관련 판결_대법원 2022다291153 , 20250814.hwp",
+   "modified": "9/15/25",
+   "v": 2,
+   "file": "1OGiX37wTQpeIW_jFyTht2L5o6AJGDD74.json.gz",
+   "units": 2,
+   "hash": "218fe9e1f3d7391968cb5690aff0d19d979c0c0d"
+  },
+  {
+   "id": "1V8mhM2AoeTzipsHB929ufg_pd0m1uwDR",
+   "name": "업무 참고 사례 모은 자료/임금 지급 관련/성과급 재직자 요건 유효여부 관련 판례_유효 판단_대법 2025.10.16. 선고 2023다263865 판결.hwp",
+   "modified": "10/27/25",
+   "v": 2,
+   "file": "1V8mhM2AoeTzipsHB929ufg_pd0m1uwDR.json.gz",
+   "units": 2,
+   "hash": "98573dd9bdbeffb5c4a71a96177ad26611d43206"
+  },
+  {
+   "id": "1W-W45qaF2flyedh-NbglpAvZrg9aEbb0",
+   "name": "업무 참고 사례 모은 자료/임금 지급 관련/임금 지급 시 외화 지급이 가능한지 여부.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1W-W45qaF2flyedh-NbglpAvZrg9aEbb0.json.gz",
+   "units": 1,
+   "hash": "50040142de1322bcb9154f781cbe5ead5c63dd8a"
+  },
+  {
+   "id": "1D12dhvXIq-baG8L2Aj3TZpFjONRN5cmX",
+   "name": "업무 참고 사례 모은 자료/임금 지급 관련/임금 직접 지급 원칙의 예외 인정 여부가 문제된 사건.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1D12dhvXIq-baG8L2Aj3TZpFjONRN5cmX.json.gz",
+   "units": 2,
+   "hash": "13e57f67953b8d9df9ea54150dd7f9b745cd3541"
+  },
+  {
+   "id": "1PZBQ8t1zFRiasoq1Yxj-5gK4wqHTCxuF",
+   "name": "업무 참고 사례 모은 자료/임금피크제도/법원, ‘감액률 60%’ 우리은행 임피제 ‘적법’ 판결…“대상 조치 적절”.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1PZBQ8t1zFRiasoq1Yxj-5gK4wqHTCxuF.json.gz",
+   "units": 2,
+   "hash": "28de7feb71896fa37fbd51eba0fd4828f28706a9"
+  },
+  {
+   "id": "1jTApZ8wimMr_smC6vs2nfxtRAyvbKVpl",
+   "name": "업무 참고 사례 모은 자료/임금피크제도/혼합형 임금피크제도 관련 판결_20250618 서울고법 2024나2043882.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1jTApZ8wimMr_smC6vs2nfxtRAyvbKVpl.json.gz",
+   "units": 1,
+   "hash": "0bd50179c24de4fa780e164b63f488d62ebf8217"
+  },
+  {
+   "id": "16-JPdxBfwJQafDDFlUBmdPNkrUsmyhq8",
+   "name": "업무 참고 사례 모은 자료/저성과자 관련/저성과자에 대한 평가기간 단축, 재계약기간 단축 취업규칙 불이익변경 사례.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "16-JPdxBfwJQafDDFlUBmdPNkrUsmyhq8.json.gz",
+   "units": 1,
+   "hash": "7bb16af3917478332cb4bed48e3d8606b4c1d667"
+  },
+  {
+   "id": "1B7bSOCetVFF_iydfLSIxWnb_MVRABW14",
+   "name": "업무 참고 사례 모은 자료/징계양정/근로시간 51번 조작해 해고”…법원은 ‘부당해고’ 판결.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1B7bSOCetVFF_iydfLSIxWnb_MVRABW14.json.gz",
+   "units": 1,
+   "hash": "4e209fb50c27b512cbe8a2a1afa245ac7d0a3688"
+  },
+  {
+   "id": "1Pm35GKRTJlB6Rtz9KBr9cNcAOOK69cu1",
+   "name": "업무 참고 사례 모은 자료/징계양정/내부시스템 문제이쓴 경우 1억 배임 해고 징계양정 과다_서울고법 2024누34568.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1Pm35GKRTJlB6Rtz9KBr9cNcAOOK69cu1.json.gz",
+   "units": 2,
+   "hash": "5e0640b24d1d41fd24622f32cf5ea92c6a3450ae"
+  },
+  {
+   "id": "15umYERM74YB2Q3TIdGbiCn6HulUx8VAp",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련/징계절차에서의 변호사 조력 관련_변호사 징계위원회 참석 관련.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "15umYERM74YB2Q3TIdGbiCn6HulUx8VAp.json.gz",
+   "units": 4,
+   "hash": "05d3182f1237672c72f2a5c601a4183628047be1"
+  },
+  {
+   "id": "1Z7n5nqpMkmAS1xZymfs7hCIVPzokPJ_Q",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련/행위시법주의_비위행위 이후, 규정개정 이후, 형사처벌 발생한 경우 면직 정당성 관련.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1Z7n5nqpMkmAS1xZymfs7hCIVPzokPJ_Q.json.gz",
+   "units": 1,
+   "hash": "c0f11ff5aadd47a7bf1da04bf3fa6e293aed2065"
+  },
+  {
+   "id": "1q2TLYPAvBvavmviYzqen7Wug6vkDn1SG",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/인사위원회 징계 의결서.hwp",
+   "modified": "Jun 25",
+   "v": 2,
+   "file": "1q2TLYPAvBvavmviYzqen7Wug6vkDn1SG.json.gz",
+   "units": 1,
+   "hash": "8e965574fc04ee13806c6a53be78d4e4fcb657a4"
+  },
+  {
+   "id": "1EV4zOZbsQSa7iYCiZ88JYEBkL-igOhEx",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/인사위원회 출석통지 공문_위원용.hwp",
+   "modified": "Jun 25",
+   "v": 2,
+   "file": "1EV4zOZbsQSa7iYCiZ88JYEBkL-igOhEx.json.gz",
+   "units": 1,
+   "hash": "69f5e9c9457adda25faddb1a7eeeb1e8823c911a"
+  },
+  {
+   "id": "1K32XeJllVURVgxTAyUYDhDNYHYPjYf4-",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/인사위원회 출석통지서 (양식).hwp",
+   "modified": "Jun 25",
+   "v": 2,
+   "file": "1K32XeJllVURVgxTAyUYDhDNYHYPjYf4-.json.gz",
+   "units": 1,
+   "hash": "9213a8d92651204c0b164b4d88801ee047a65232"
+  },
+  {
+   "id": "1TxYtbry2bovv6q5UPiGYHshTfpnq7fO0",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/인사위원회 출석통지안내 수령확인 (양식).hwp",
+   "modified": "Jun 25",
+   "v": 2,
+   "file": "1TxYtbry2bovv6q5UPiGYHshTfpnq7fO0.json.gz",
+   "units": 1,
+   "hash": "4aae00d438b9a99e53e6664be4d5771c5c9208a3"
+  },
+  {
+   "id": "1CQqscLwSKPmW7Rt5ga3aLacro6MNUcb5",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/진술서 및 진술권포기서 양식.hwp",
+   "modified": "Jun 25",
+   "v": 2,
+   "file": "1CQqscLwSKPmW7Rt5ga3aLacro6MNUcb5.json.gz",
+   "units": 1,
+   "hash": "1029cf9a9dcc23c3780173076a21bf65ca6abe14"
+  },
+  {
+   "id": "1tyYWY5KzRu-itVRqcisGgdt4LS41Jo_L",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/징계 통지서(징계처분사유설명서).hwp",
+   "modified": "Jun 25",
+   "v": 2,
+   "file": "1tyYWY5KzRu-itVRqcisGgdt4LS41Jo_L.json.gz",
+   "units": 1,
+   "hash": "299a54d9c2830665d067fb5759e463e05e86ed17"
+  },
+  {
+   "id": "1OIEP1YlDyYMqUzNh5uXpOybAc79u4Ref",
+   "name": "업무 참고 사례 모은 자료/징계절차 관련 서류/징계절차 관련 서류 샘플.Zip",
+   "modified": "Jun 25",
+   "v": 2,
+   "error": "읽기 실패 (KeyError)",
+   "tried": "2026-12-27"
+  },
+  {
+   "id": "1qKhTrU9pzceibbZ3DwIutI_T1IUgpYUv",
+   "name": "업무 참고 사례 모은 자료/채용취소(허위경력, 청탁 등)/부정 채용자 근로계약 취소 사례_대법원 2025.7.3. 2025다210741 판결.hwp",
+   "modified": "9/23/25",
+   "v": 2,
+   "file": "1qKhTrU9pzceibbZ3DwIutI_T1IUgpYUv.json.gz",
+   "units": 3,
+   "hash": "ce501cdc69c5f731881d2f339208a754e622d4ff"
+  },
+  {
+   "id": "14nE976SAQ2eJek6Repe-EoB_iS_HuV9o",
+   "name": "업무 참고 사례 모은 자료/채용취소(허위경력, 청탁 등)/허위경력 채용취소 사례 모음.hwp",
+   "modified": "9/23/25",
+   "v": 2,
+   "file": "14nE976SAQ2eJek6Repe-EoB_iS_HuV9o.json.gz",
+   "units": 6,
+   "hash": "d52a148d83d265304b4014ac551a34b65edb6f3a"
+  },
+  {
+   "id": "13hXtDhF-RA0U4m3UJFnyHJ6c8dAIVm7b",
+   "name": "업무 참고 사례 모은 자료/취업규칙 개정/근로자 집단 중 일부 낮은 직급 직원에 대한 근로조건(정년)만 변경된 경우 취업규칙 불이익변경 동의 주체_서울중앙지법 2013.4.4. 선고 2011가합 41036 판결.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "13hXtDhF-RA0U4m3UJFnyHJ6c8dAIVm7b.json.gz",
+   "units": 1,
+   "hash": "a29b5d3a3f69e88a57acb5eed225ffc14056d20e"
+  },
+  {
+   "id": "1YXNfIstjSa-UxeNrP_4ZzR4N8lVai5EQ",
+   "name": "업무 참고 사례 모은 자료/취업규칙 개정/위탁사업 예산 지침을 근거로 취업규칙과 다르게 근로조건을 설정할 수 있는지.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1YXNfIstjSa-UxeNrP_4ZzR4N8lVai5EQ.json.gz",
+   "units": 1,
+   "hash": "559527285fe746d8612be6705ab3e667f80926d2"
+  },
+  {
+   "id": "1PSm7E_p_xFyJEcWsMyX2egWO3OD1iWbQ",
+   "name": "업무 참고 사례 모은 자료/취업규칙 개정/직장 단체보험의 보장 내용이 변경되는 경우 취업규칙 변경 절차를 거쳐야 하는지.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1PSm7E_p_xFyJEcWsMyX2egWO3OD1iWbQ.json.gz",
+   "units": 1,
+   "hash": "6a6513eec54f95349d6529cb2ed2f1d86c284941"
+  },
+  {
+   "id": "1hwVJ46yn6OJys0z4SzaCpRvQ8jltHiQn",
+   "name": "업무 참고 사례 모은 자료/취업규칙 개정/취업규칙 개정 동의권 남용 사례.hwp",
+   "modified": "7/2/25",
+   "v": 2,
+   "file": "1hwVJ46yn6OJys0z4SzaCpRvQ8jltHiQn.json.gz",
+   "units": 2,
+   "hash": "e3c76e354f0e09fca076d2eb737fb254e1cc59b4"
+  },
+  {
+   "id": "1l3bsRy-5MYrPq1d_baIzhn-armSjeJk_",
+   "name": "업무 참고 사례 모은 자료/편노무사님이 공유해주신 자료/[인터넷질의회신] 임신기 근로시간 단축자의 시간단위 연차휴가 사용_20251121.docx",
+   "modified": "12/4/25",
+   "v": 2,
+   "file": "1l3bsRy-5MYrPq1d_baIzhn-armSjeJk_.json.gz",
+   "units": 3,
+   "hash": "b42e0c22623071279373937c4ff46c50767a6a11"
+  },
+  {
+   "id": "11nZOmFypt4ntEva1KiTrSr6sK95wRaWA",
+   "name": "업무 참고 사례 모은 자료/편노무사님이 공유해주신 자료/법률 검토 의견서_우체국금융개발원_20251204_수정.hwpx",
+   "modified": "Jan 1",
+   "v": 2,
+   "file": "11nZOmFypt4ntEva1KiTrSr6sK95wRaWA.json.gz",
+   "units": 26,
+   "hash": "4079c8a3107a07a44801f649fa8195640155a9b3"
+  },
+  {
+   "id": "11uIjMKTG-x99fNvr4dzOQy_1jrh3EKL_",
+   "name": "업무 참고 사례 모은 자료/편노무사님이 공유해주신 자료/연차휴가 등 사용 시 유급 처리 방식_고용노동부 답변.pdf",
+   "modified": "12/4/25",
+   "v": 2,
+   "file": "11uIjMKTG-x99fNvr4dzOQy_1jrh3EKL_.json.gz",
+   "units": 6,
+   "hash": "6e5e4957a01376c9e8a7542defc33d1d79862646"
+  },
+  {
+   "id": "1ryopXz7RL_HDJT1S5I2X-u8Z53QXQrnf",
+   "name": "업무 참고 사례 모은 자료/편노무사님이 공유해주신 자료/임신기 근로시간 단축 관련 노동부 회신.pdf",
+   "modified": "12/4/25",
+   "v": 2,
+   "file": "1ryopXz7RL_HDJT1S5I2X-u8Z53QXQrnf.json.gz",
+   "units": 3,
+   "hash": "3183a6e032fc627104d45d96804b55658434ce0a",
+   "ocr": true
+  },
+  {
+   "id": "1aj6jeJNm4VLPnYBnu1UbZKIQ12UV0mNJ",
+   "name": "업무 참고 사례 모은 자료/평균임금 및 통상임금 관련/법원 “삼성화재 ‘재직자 조건’ 개인연금 회사지원금 등 통상임금 인정”.hwp",
+   "modified": "7/23/25",
+   "v": 2,
+   "file": "1aj6jeJNm4VLPnYBnu1UbZKIQ12UV0mNJ.json.gz",
+   "units": 3,
+   "hash": "bd3217748316681286ee854f42ca818bc50d1be5"
+  },
+  {
+   "id": "1rXOMGVtXS66bsZXL0KNLVgyUYEOgv8wi",
+   "name": "업무 참고 사례 모은 자료/평균임금 및 통상임금 관련/약정수당이 법정 통상임금에 미달되는 경우 산정 관련_대법원 2012.7.25. 선고 2011다6106 판결.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1rXOMGVtXS66bsZXL0KNLVgyUYEOgv8wi.json.gz",
+   "units": 1,
+   "hash": "05bbc0ac877246deb325b1dd6b388e95bb88504b"
+  },
+  {
+   "id": "1jeECKl_MJ6XpycTBLetjKtE3Vxoe33dJ",
+   "name": "업무 참고 사례 모은 자료/평균임금 및 통상임금 관련/연차유급휴가를 이월한 경우 평균임금 산정.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1jeECKl_MJ6XpycTBLetjKtE3Vxoe33dJ.json.gz",
+   "units": 1,
+   "hash": "837725da7dea3bacd4bdd034b4a032161d6c886b"
+  },
+  {
+   "id": "1uxzMYd9l3tTPYQJWHT7_EDmLXMZ57Ho8",
+   "name": "업무 참고 사례 모은 자료/평균임금 및 통상임금 관련/인센티브도 통상임금”…법원 16년간 지급한 ‘노동 관행’ 인정.hwp",
+   "modified": "7/23/25",
+   "v": 2,
+   "file": "1uxzMYd9l3tTPYQJWHT7_EDmLXMZ57Ho8.json.gz",
+   "units": 2,
+   "hash": "79f0d00a5df8df700e3b24a65b052177e5b967c9"
+  },
+  {
+   "id": "1ygX1-DhD1ruy1dH0qKVvfevbF11wrikX",
+   "name": "업무 참고 사례 모은 자료/평균임금 및 통상임금 관련/전년도 근로 대가로 지급되는 평가급은 통상임금 아니라는 판결_대한적십자사 사례.hwp",
+   "modified": "9/15/25",
+   "v": 2,
+   "file": "1ygX1-DhD1ruy1dH0qKVvfevbF11wrikX.json.gz",
+   "units": 2,
+   "hash": "dca00b99d46d6b00400e420728867d8cc3c9d087"
+  },
+  {
+   "id": "1MHoKogdPvT-izAR-6Ma1X5qtsiRFrwCX",
+   "name": "업무 참고 사례 모은 자료/해고 및 퇴직 관련/계약 자동해지 조항에 따라 퇴직처리할 때에도 해고예고가 필요한지.hwp",
+   "modified": "12/29/25",
+   "v": 2,
+   "file": "1MHoKogdPvT-izAR-6Ma1X5qtsiRFrwCX.json.gz",
+   "units": 1,
+   "hash": "51029444c3e0d5abad039f7fe1f88973cc5b75c3"
+  },
+  {
+   "id": "1XH5vftQtJYZGMdVoGkuX936VQ246f0ye",
+   "name": "업무 참고 사례 모은 자료/해고 및 퇴직 관련/생일이 윤년인 직원의 정년퇴직 시기.hwp",
+   "modified": "7/3/25",
+   "v": 2,
+   "file": "1XH5vftQtJYZGMdVoGkuX936VQ246f0ye.json.gz",
+   "units": 2,
+   "hash": "80c78296a6118621870f798b7641181c6e69636d"
+  },
+  {
+   "id": "1SpnusnQX1g4ip1jnleMrp1nQXCEK3WeY",
+   "name": "업무 참고 사례 모은 자료/해고 및 퇴직 관련/해고예고수당 금품청산 기한 적용 여부 관련.hwp",
+   "modified": "10/28/25",
+   "v": 2,
+   "file": "1SpnusnQX1g4ip1jnleMrp1nQXCEK3WeY.json.gz",
+   "units": 4,
+   "hash": "77f1d8610a1137f435e3b8bcb7205d25f21f7e1f"
+  },
   {
    "id": "1OoI4dsrqlKDxfHdZ3UHE276Oz0vjriJm",
    "name": "'25 사내 및 공동근로복지기금 질의회시집(최종).pdf",
