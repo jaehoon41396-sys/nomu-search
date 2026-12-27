@@ -1,6 +1,134 @@
 {
- "updated": "2026-12-27 08:39",
+ "updated": "2026-12-27 10:16",
  "files": [
+  {
+   "id": "1yaVIB1YD4B-h1RhJvzbh87b4w_m-6E3e",
+   "name": "(법령안) 산업안전보건법 시행령 일부개정령(안).pdf",
+   "modified": "Dec 21",
+   "v": 2,
+   "file": "1yaVIB1YD4B-h1RhJvzbh87b4w_m-6E3e.json.gz",
+   "units": 11,
+   "hash": "9c0df40ecef78acd1af4447351ce2bdf9c9a9d7b"
+  },
+  {
+   "id": "18_p-mywrYKJbf2i6ikg-BQYMn1dOrLEL",
+   "name": "(붙임) 산업안전보건법 질의회시집(고용노동부).pdf",
+   "modified": "6/12/23",
+   "v": 2,
+   "file": "18_p-mywrYKJbf2i6ikg-BQYMn1dOrLEL.json.gz",
+   "units": 726,
+   "hash": "43ac125c3d49701a1db3c08f6fba6b1ac6c74736"
+  },
+  {
+   "id": "1D9oZ3R-HUHcxmTUw-dHISrZ8VyzBPJIV",
+   "name": "0730 개정 「산업안전보건법령」 주요내용-수정.jpg",
+   "modified": "Jul 30",
+   "v": 2,
+   "error": "지원하지 않는 형식입니다 (PDF, HWP, HWPX, DOCX, PPTX, XLSX, TXT)",
+   "tried": "2026-12-27"
+  },
+  {
+   "id": "1UMpxjL8zzoxd2LA9-O3Q7cemK3hmaAzN",
+   "name": "1. 대상_상생협력활동 우수사례 발표자료_HD현대일렉트릭.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1UMpxjL8zzoxd2LA9-O3Q7cemK3hmaAzN.json.gz",
+   "units": 33,
+   "hash": "2af57095c801ef09ccef55f9349a4123b419afb1",
+   "ocr": true
+  },
+  {
+   "id": "11Rx6F022dU2ka83GWA1Ci54h-zmq-jWa",
+   "name": "11.안전보건가이드_육상 화물 취급업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "11Rx6F022dU2ka83GWA1Ci54h-zmq-jWa.json.gz",
+   "units": 3,
+   "hash": "c2d683cc745401398cf046ebd7fbe68dde41646b",
+   "ocr": true
+  },
+  {
+   "id": "1eQX6takQpo_egW-sr1jcDnJ4w24TRtz7",
+   "name": "14-7. 중대재해처벌법_질의회시집_ 고용노동부_202305.pdf",
+   "modified": "4/2/24",
+   "v": 2,
+   "file": "1eQX6takQpo_egW-sr1jcDnJ4w24TRtz7.json.gz",
+   "units": 221,
+   "hash": "42c793ac4cb51edd4b5019988bd1e6904021c740",
+   "ocr": true
+  },
+  {
+   "id": "15IJGQy4EL-a3pNDhGCkOz7Tt8zu6u7CR",
+   "name": "2. 최우수상_상생협력활동 우수사례 발표자료_(주)성우하이텍 소주공장.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "15IJGQy4EL-a3pNDhGCkOz7Tt8zu6u7CR.json.gz",
+   "units": 44,
+   "hash": "0d49d03266ebb9a2151f4036863ef4a187d69eb9"
+  },
+  {
+   "id": "10KOlgZyWFYx8zDrIVNHXFHA43IKqgeZ0",
+   "name": "2. 최우수상_상생협력활동 우수사례 발표자료_삼성바이오로직스(주).pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "10KOlgZyWFYx8zDrIVNHXFHA43IKqgeZ0.json.gz",
+   "units": 33,
+   "hash": "e9f2c3c9af7e28047949351465ef1596049fea43"
+  },
+  {
+   "id": "1maK0FyA1SeqzGmHkxwfDzGKb9buNa0vf",
+   "name": "2. 최우수상_상생협력활동 우수사례 발표자료_현대글로비스 주식회사.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1maK0FyA1SeqzGmHkxwfDzGKb9buNa0vf.json.gz",
+   "units": 41,
+   "hash": "9becbdab3bbc6f9d119fe747ae96dd2d816a8922"
+  },
+  {
+   "id": "1FRZDjRbW52KKAJV6lZ73oezYJ7kwGyxQ",
+   "name": "20240628 [2024-교육혁신실-239]_2024년 소규모 사업장 안전보건교육 가이드-웹용.pdf",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "1FRZDjRbW52KKAJV6lZ73oezYJ7kwGyxQ.json.gz",
+   "units": 76,
+   "hash": "f569f9e993b50f662f2b7e594c2fc1fd9950b125"
+  },
+  {
+   "id": "1Ib92eecWKPZy15MayzyRKxiFmmg5QwA5",
+   "name": "2024_중대재해_저해상(낱장) (1).pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1Ib92eecWKPZy15MayzyRKxiFmmg5QwA5.json.gz",
+   "units": 414,
+   "hash": "db04a6f8279ff94ba599c8e2321ff8bfeec68101"
+  },
+  {
+   "id": "1EFukTPhcuRIlBaPzlhJAGWulfWO2rTg6",
+   "name": "2024년 대중소기업 안전보건 상생협력활동 우수사례집(국내 39건+해외 10건)_웹게시용_20250411.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1EFukTPhcuRIlBaPzlhJAGWulfWO2rTg6.json.gz",
+   "units": 144,
+   "hash": "b4aaa7cedf6daae8ae55d7077d8cc38b49a91a55"
+  },
+  {
+   "id": "1yVOGpAJxC5XudDZ_61WSbVHIygHh4EQc",
+   "name": "2024년 안전문화 우수사례집.pdf",
+   "modified": "Apr 6",
+   "v": 2,
+   "file": "1yVOGpAJxC5XudDZ_61WSbVHIygHh4EQc.json.gz",
+   "units": 60,
+   "hash": "a2d2afd33992b0795774a0fb4b2376ee341db918"
+  },
+  {
+   "id": "14vLRYwOiJXpbiRptsG0aJE_DpMs38PzH",
+   "name": "2025 중대재해 사고백서(실천만이 위험을 막는다).pdf",
+   "modified": "12/15/25",
+   "v": 2,
+   "file": "14vLRYwOiJXpbiRptsG0aJE_DpMs38PzH.json.gz",
+   "units": 253,
+   "hash": "472c31f595ea58612cb11b261e387b2e877f07a6"
+  },
   {
    "id": "1ugMTe8HNrtdA52IMWuYBwwXKcca2mQyJ",
    "name": "2026 안전보건교육 안내서(최종).pdf",
@@ -9,6 +137,24 @@
    "file": "1ugMTe8HNrtdA52IMWuYBwwXKcca2mQyJ.json.gz",
    "units": 258,
    "hash": "136c133bc84888236f0bfa3a9b67a7615d9c2670"
+  },
+  {
+   "id": "1aKsFuPxWzilpJe4byzCgKhIE9sodT6XV",
+   "name": "24년 위험성평가 및 안전보건관리체계 구축 우수사례집.pdf",
+   "modified": "Apr 6",
+   "v": 2,
+   "file": "1aKsFuPxWzilpJe4byzCgKhIE9sodT6XV.json.gz",
+   "units": 78,
+   "hash": "d1c79fea05929df2c8425ed1a4bf0e947f6fd4d3"
+  },
+  {
+   "id": "1ipJEuzMFzV2vwFtg8IHU8uoBh7-NFz36",
+   "name": "26. 중·소규모사업장의 위험성평가 중심 안전보건관리체계 구축 방안 자료합본_압축.pdf",
+   "modified": "3:48 pm",
+   "v": 2,
+   "file": "1ipJEuzMFzV2vwFtg8IHU8uoBh7-NFz36.json.gz",
+   "units": 66,
+   "hash": "b24a259ce6972e6dcad0628a92adffc7d7c0beb7"
   },
   {
    "id": "1K3c5Ip481AJX3C8Ib1MIVNDC0FS89ZV_",
@@ -27,6 +173,99 @@
    "file": "1BrcIgVhta2Rq5lM-qejEnnzX8nfFGXx_.json.gz",
    "units": 73,
    "hash": "d1e76d93e34a453810d73b0301305e606c74a955"
+  },
+  {
+   "id": "1yUnPXNWr8kO12eu3GUTKpvtC0Mdel6wH",
+   "name": "3. 우수상_상생협력활동 우수사례 발표자료_SK하이스텍.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1yUnPXNWr8kO12eu3GUTKpvtC0Mdel6wH.json.gz",
+   "units": 57,
+   "hash": "6df566af4dd7c7ae855ee3653d732319543519a8",
+   "ocr": true
+  },
+  {
+   "id": "1tDswdWTBkceCwVOiqV60E4Cf7dZjqD7F",
+   "name": "3. 우수상_상생협력활동 우수사례 발표자료_삼성전기(주) 부산사업장.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1tDswdWTBkceCwVOiqV60E4Cf7dZjqD7F.json.gz",
+   "units": 26,
+   "hash": "6a63b38822f48f0779f8801ffc3ab93c6cb45a4d"
+  },
+  {
+   "id": "1hfZyVdtPyRcJN6LFrumZh7ajEgVOCiJh",
+   "name": "3. 우수상_상생협력활동 우수사례 발표자료_한국수력원자력 한빛원자력본부.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1hfZyVdtPyRcJN6LFrumZh7ajEgVOCiJh.json.gz",
+   "units": 43,
+   "hash": "ece65dcc003fd11f08c04c2e653fcba0300edaa3"
+  },
+  {
+   "id": "1JyjVdg0mXsQMFlsnJ2G-kpB4DL8hfAWR",
+   "name": "5. 안전보건관리체계 자율점검표(중소기업).pdf",
+   "modified": "Jul 29",
+   "v": 2,
+   "file": "1JyjVdg0mXsQMFlsnJ2G-kpB4DL8hfAWR.json.gz",
+   "units": 63,
+   "hash": "dd071c1247e4225985fb95911b729276dc79b021"
+  },
+  {
+   "id": "1eBXYWD8utb0oHsnh6yajvdKhuLFqPbIH",
+   "name": "8.11 (별첨) 50인 미만 중소기업을 위한 안전보건관리체계 구축 가이드(금속주조업).pdf",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "1eBXYWD8utb0oHsnh6yajvdKhuLFqPbIH.json.gz",
+   "units": 75,
+   "hash": "f9d8ba1c46768446d66d51383b57f236f9008bbf"
+  },
+  {
+   "id": "1oPVUOe7gscn5v85J4cXgcWB25XZc3rdW",
+   "name": "[2023-산업안전실-230]_소규모 사업장 안전보건관리체계 구축지원 가이드_내지.pdf",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "1oPVUOe7gscn5v85J4cXgcWB25XZc3rdW.json.gz",
+   "units": 85,
+   "hash": "2ed339178a54309ecc9a0f9686b29c7ce2457f19"
+  },
+  {
+   "id": "1Zg5J4-aR3svoA7KNl-0iSWEG-RW4P3dG",
+   "name": "[2024-교육혁신실-633]_삼성중-22_[삼성중공업]7+위험성평가+가이드.pdf",
+   "modified": "Sep 1",
+   "v": 2,
+   "file": "1Zg5J4-aR3svoA7KNl-0iSWEG-RW4P3dG.json.gz",
+   "units": 30,
+   "hash": "336548d0adacdc2022de32aa7f036403e54944c7"
+  },
+  {
+   "id": "15MQ_U51HE2x4WxMtlh1zRr4q6sbXMEnv",
+   "name": "[2025-안전문화홍보실-135]_붙임1. 2024 안전문화실천추진단 활동 사례집.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "15MQ_U51HE2x4WxMtlh1zRr4q6sbXMEnv.json.gz",
+   "units": 140,
+   "hash": "f68954f8902a45690503a7e9b82cca8276d9650e"
+  },
+  {
+   "id": "1qfNR8c17RHzajiSg8gxwdUnd63U7L6A8",
+   "name": "[2026-산업안전실-205]35. 혼재작업(작업자-작업차량).pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1qfNR8c17RHzajiSg8gxwdUnd63U7L6A8.json.gz",
+   "units": 2,
+   "hash": "68fff3625bbd3dbe489f7b14f6b063645855deb3",
+   "ocr": true
+  },
+  {
+   "id": "1DC9CbYLcE4pyNKG8GGEfyiTuhYF9iSOL",
+   "name": "[2026-산업안전실-206]34. 피트, 맨홀, 오폐수 처리시설 등 밀폐된  장소에서 작업.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1DC9CbYLcE4pyNKG8GGEfyiTuhYF9iSOL.json.gz",
+   "units": 2,
+   "hash": "af11faf7352f0dcda9c79898f7e94556d5171eb0",
+   "ocr": true
   },
   {
    "id": "1m04waeZREO4S4n_kFkC7a8u32joyuoyq",
