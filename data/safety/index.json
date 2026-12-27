@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 10:16",
+ "updated": "2026-12-27 10:20",
  "files": [
   {
    "id": "1yaVIB1YD4B-h1RhJvzbh87b4w_m-6E3e",
@@ -45,7 +45,8 @@
    "file": "11Rx6F022dU2ka83GWA1Ci54h-zmq-jWa.json.gz",
    "units": 3,
    "hash": "c2d683cc745401398cf046ebd7fbe68dde41646b",
-   "ocr": true
+   "ocr": true,
+   "same": "안전보건가이드_육상 화물 취급업_최종(A4).pdf"
   },
   {
    "id": "1eQX6takQpo_egW-sr1jcDnJ4w24TRtz7",
@@ -268,6 +269,70 @@
    "ocr": true
   },
   {
+   "id": "16UyYoRDNnKuPQfm0-GTzvKypfQYez7x1",
+   "name": "[2026-산업안전실-217]29. 지붕, 천장 등 위에서 작업.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "16UyYoRDNnKuPQfm0-GTzvKypfQYez7x1.json.gz",
+   "units": 2,
+   "hash": "5e40f4dd7b49189a0dc5ca62320694f92cb35f9e",
+   "ocr": true
+  },
+  {
+   "id": "1y5btF3MVSfsdiwbJ631Tv_LsO-kgotdM",
+   "name": "[2026-안전문화홍보실-1]붙임1. 안전문화 실천추진단 활동 사례집(양면).pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1y5btF3MVSfsdiwbJ631Tv_LsO-kgotdM.json.gz",
+   "units": 108,
+   "hash": "73b6ade4f924e8a540628bf6bf44fe0be595b1a9"
+  },
+  {
+   "id": "1htJlKypgKxfvIKlP8cRnvVwyIzvWx2WL",
+   "name": "[2026-안전문화홍보실-1]붙임2. 안전문화 실천추진단 활동 사례집(단면).pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1htJlKypgKxfvIKlP8cRnvVwyIzvWx2WL.json.gz",
+   "units": 148,
+   "hash": "452d620db78141281d1fb82ac0df4151cbee77ef"
+  },
+  {
+   "id": "1byU6Fb60UblgfCKhjxuMXKs7k98UTRc1",
+   "name": "riskcheck_guide_빈도강도법.pdf",
+   "modified": "Jul 28",
+   "v": 2,
+   "file": "1byU6Fb60UblgfCKhjxuMXKs7k98UTRc1.json.gz",
+   "units": 8,
+   "hash": "1f70b4ee70416187392ba8d5ba7271dd6fb3771f"
+  },
+  {
+   "id": "1GcOmtIz0UjCQmjgXAuUJ2xBM4wyzgvwE",
+   "name": "riskchecklist3step_guide_위험성 수준 3단계 판단법.pdf",
+   "modified": "Jul 28",
+   "v": 2,
+   "file": "1GcOmtIz0UjCQmjgXAuUJ2xBM4wyzgvwE.json.gz",
+   "units": 7,
+   "hash": "e60b157a1dbbc7ff267328f50f460a3862fac61e"
+  },
+  {
+   "id": "1MfrGSpT_Gb0xtkppv851cNiZm7dqnS2B",
+   "name": "riskchecklist_guide_체크리스트법.pdf",
+   "modified": "Jul 28",
+   "v": 2,
+   "file": "1MfrGSpT_Gb0xtkppv851cNiZm7dqnS2B.json.gz",
+   "units": 6,
+   "hash": "9fb0fed115ee0ff397278e5abbd9660218323873"
+  },
+  {
+   "id": "1Nojbd7DPE69H462moCj3RV5WMKEU4H7g",
+   "name": "riskops_guide_핵심 요인 기술법.pdf",
+   "modified": "Jul 28",
+   "v": 2,
+   "file": "1Nojbd7DPE69H462moCj3RV5WMKEU4H7g.json.gz",
+   "units": 8,
+   "hash": "471f14fb7dd46fd91ecdae5326c8516a6a80fa63"
+  },
+  {
    "id": "1m04waeZREO4S4n_kFkC7a8u32joyuoyq",
    "name": "Z-4-2023_적격 수급업체 선정 및 도급사업 안전보건관리에 관한 지침 (3).pdf",
    "modified": "4/26/25",
@@ -275,6 +340,25 @@
    "file": "1m04waeZREO4S4n_kFkC7a8u32joyuoyq.json.gz",
    "units": 33,
    "hash": "97178f2ae6d404ac6d610a706f3be291b9badf23"
+  },
+  {
+   "id": "1N2GOhcv2Genh_k7RID8imC6z0pYivGC8",
+   "name": "경영책임자와 관리자가 알아야 할 '중대재해처벌법 따라하기' 안내서(최종).pdf",
+   "modified": "Jul 29",
+   "v": 2,
+   "file": "1N2GOhcv2Genh_k7RID8imC6z0pYivGC8.json.gz",
+   "units": 132,
+   "hash": "7fb69992260d38247313a7d0fe2e4ff2b3b28532"
+  },
+  {
+   "id": "1gzERbeOsZvQiBPQDz6dYn57f8fDt20Ku",
+   "name": "도급사업 안전보건관리 운영 매뉴얼(적격 수급업체 선정 가이드라인 포함) (3).pdf",
+   "modified": "5/11/23",
+   "v": 2,
+   "file": "1gzERbeOsZvQiBPQDz6dYn57f8fDt20Ku.json.gz",
+   "units": 160,
+   "hash": "a650dcd822a7b9d81ef549271bd47442ddb8357a",
+   "same": "도급사업 안전보건관리 운영 매뉴얼(최종) (2).pdf"
   },
   {
    "id": "19UGHKyci0DEipk_gOqvmFyq3yfaV2JIh",
@@ -295,6 +379,163 @@
    "hash": "53b699dce299054291290c0df00e72d4e0619be2"
   },
   {
+   "id": "1A_FrcdVMUVG2HcvFevn8zYqvuyMBg8OW",
+   "name": "산업안전보건법_100문_100답.pdf",
+   "modified": "Sep 30",
+   "v": 2,
+   "file": "1A_FrcdVMUVG2HcvFevn8zYqvuyMBg8OW.json.gz",
+   "units": 221,
+   "hash": "5124226d430e876d0398d2dc2d5c49ee29779d52"
+  },
+  {
+   "id": "1IvXiuPSvERJUKOwHOGvy86sl07f7d6Cv",
+   "name": "산업안전보건법_개정으로_강화된_도급인_책임의_산업현장_정착방안_연구.pdf",
+   "modified": "2/25/24",
+   "v": 2,
+   "file": "1IvXiuPSvERJUKOwHOGvy86sl07f7d6Cv.json.gz",
+   "units": 263,
+   "hash": "517a7d363b3b186bbbc4f20096b948494a623635"
+  },
+  {
+   "id": "1umFZoCxvDjd9K_pk06HSQVQwFQKYaJww",
+   "name": "안전문화 길라잡이3 최종(저 단면) 0224.pdf",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "1umFZoCxvDjd9K_pk06HSQVQwFQKYaJww.json.gz",
+   "units": 110,
+   "hash": "0f2ed13bd03bba19a2074e4966cec4d7185eda89"
+  },
+  {
+   "id": "1OhYuTjVVLXJVkYCJ3p3MxwtZ4kUIMyCg",
+   "name": "안전보건가이드 경비·청소_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1OhYuTjVVLXJVkYCJ3p3MxwtZ4kUIMyCg.json.gz",
+   "units": 2,
+   "hash": "0524a432d960f6e4bfe0ef812e8709e32811f7c0",
+   "ocr": true
+  },
+  {
+   "id": "1uIwnk8SwtnpsdJ1QsC9SrCJF1qU6EqHD",
+   "name": "안전보건가이드 벌목업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1uIwnk8SwtnpsdJ1QsC9SrCJF1qU6EqHD.json.gz",
+   "units": 3,
+   "hash": "cf7365d419f1bad51e3ad144fd92049b34bbbd31",
+   "ocr": true
+  },
+  {
+   "id": "1DCcF-WISlzuMYZkKq6jj-QGdPWcJ7kOj",
+   "name": "안전보건가이드 숙박업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1DCcF-WISlzuMYZkKq6jj-QGdPWcJ7kOj.json.gz",
+   "units": 3,
+   "hash": "a8cf8a049d20e6d02b359746a9c5cdef34fa88af",
+   "ocr": true
+  },
+  {
+   "id": "1k39wNKNx02SgUnw2v_iCHMh-KHlfHC-W",
+   "name": "안전보건가이드 음식점업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1k39wNKNx02SgUnw2v_iCHMh-KHlfHC-W.json.gz",
+   "units": 2,
+   "hash": "213f3906b990cde04685624ec057d7634964674a",
+   "ocr": true
+  },
+  {
+   "id": "1XkYpr_GwLJGHAeU-ldDvjAvnoEEfwspK",
+   "name": "안전보건가이드_구조용 금속제품 제조업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1XkYpr_GwLJGHAeU-ldDvjAvnoEEfwspK.json.gz",
+   "units": 3,
+   "hash": "beaa39650c9a0d62dbb2b10191dc7f10d6f9fb8e",
+   "ocr": true
+  },
+  {
+   "id": "1gB-jzqxYFCaCiogBqXvh9cgpszUbOlhT",
+   "name": "안전보건가이드_금속주조업 주물업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1gB-jzqxYFCaCiogBqXvh9cgpszUbOlhT.json.gz",
+   "units": 3,
+   "hash": "8f88594e589cfc000a525b1d9794685f1dc070c2",
+   "ocr": true
+  },
+  {
+   "id": "1FZnMXehJLgWIdovQ7G1zgGruPIBXJoKA",
+   "name": "안전보건가이드_도금업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1FZnMXehJLgWIdovQ7G1zgGruPIBXJoKA.json.gz",
+   "units": 3,
+   "hash": "97f416ff7b19abb14f64478a274929d81d5b088a",
+   "ocr": true
+  },
+  {
+   "id": "1VOPY9DoxP5hkej0LgC2G3M0yZSP3KAid",
+   "name": "안전보건가이드_사업시설유지관리업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1VOPY9DoxP5hkej0LgC2G3M0yZSP3KAid.json.gz",
+   "units": 3,
+   "hash": "d6841026d3a86d0472ebc45963daf05a670d74ca",
+   "ocr": true
+  },
+  {
+   "id": "1RqOJwXrKHPli-AjfxIvTWBs5OHbS1KYZ",
+   "name": "안전보건가이드_식료품 제조업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1RqOJwXrKHPli-AjfxIvTWBs5OHbS1KYZ.json.gz",
+   "units": 3,
+   "hash": "ba31d9c580242b2ced5fbf3700569482c57d9d52",
+   "ocr": true
+  },
+  {
+   "id": "1zlDFKADzD1EoTK3XGGjYAVYLW5Ou74ju",
+   "name": "안전보건가이드_육상 화물 취급업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1zlDFKADzD1EoTK3XGGjYAVYLW5Ou74ju.json.gz",
+   "units": 3,
+   "hash": "c2d683cc745401398cf046ebd7fbe68dde41646b",
+   "ocr": true
+  },
+  {
+   "id": "1zZkOJ5oDbr6MfJ5X8YIJixV9E0Fy5GZP",
+   "name": "안전보건가이드_자동차 및 모터사이클 수리업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1zZkOJ5oDbr6MfJ5X8YIJixV9E0Fy5GZP.json.gz",
+   "units": 3,
+   "hash": "dc20338f37780ea59d7bcb00a82fb6c0ade0a497",
+   "ocr": true
+  },
+  {
+   "id": "1Bxw-x4u5Y6L_Ej6HJVynAMgsdpnqVISW",
+   "name": "안전보건가이드_폐기물 수집·운반·처리 및 원료재생업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1Bxw-x4u5Y6L_Ej6HJVynAMgsdpnqVISW.json.gz",
+   "units": 3,
+   "hash": "20c71dddeb07ae1f2841efc8d83fefb29a7629d7",
+   "ocr": true
+  },
+  {
+   "id": "1lGdXDLhIaDkjE1bgztvmpq64oxYtkdDI",
+   "name": "안전보건가이드_플라스틱 제품 제조업_최종(A4).pdf",
+   "modified": "5/7/24",
+   "v": 2,
+   "file": "1lGdXDLhIaDkjE1bgztvmpq64oxYtkdDI.json.gz",
+   "units": 3,
+   "hash": "98ea8a2758508d167d917071a30f721c8ca87c80",
+   "ocr": true
+  },
+  {
    "id": "1DKuIMgzV_wfF6ZtDdLokpO0feY7_AORG",
    "name": "안전보건공단-2026-만화로보는-산업안전보건기준에-관한-규칙.pdf",
    "modified": "12/22/25",
@@ -302,6 +543,148 @@
    "file": "1DKuIMgzV_wfF6ZtDdLokpO0feY7_AORG.json.gz",
    "units": 361,
    "hash": "403d51dd5072e9aa1dbde9a222dc969bacca5c52"
+  },
+  {
+   "id": "17oDwKLljOzFxx_j93IBFb4VEUjm21C88",
+   "name": "안전보건관리체계 구축 가이드북.pdf",
+   "modified": "Feb 14",
+   "v": 2,
+   "file": "17oDwKLljOzFxx_j93IBFb4VEUjm21C88.json.gz",
+   "units": 154,
+   "hash": "bd7c184439948ee8aa6fc3a949ee1b7031e1bbd6"
+  },
+  {
+   "id": "1MxeCz3RUMO52PiWnbR-YnU3ABF-QwuDi",
+   "name": "작업환경개선보고서_안전의자리_현장에서찾은10개이야기.pdf",
+   "modified": "Feb 9",
+   "v": 2,
+   "file": "1MxeCz3RUMO52PiWnbR-YnU3ABF-QwuDi.json.gz",
+   "units": 69,
+   "hash": "5d15ac203b73aea6b9f98fd48cda30b7564d57b5"
+  },
+  {
+   "id": "1A1YsbXehQk-cyY4uImpDWLtqr25wXkvZ",
+   "name": "전체_산업재해_현황_및_분석규모별_20260710091116.xlsx",
+   "modified": "Jul 9",
+   "v": 2,
+   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요",
+   "tried": "2026-12-27"
+  },
+  {
+   "id": "1PstUqEOdImZK5QGYGsJn66aloc8Od1Ie",
+   "name": "전체_산업재해_현황_및_분석발생형태별_20260710092808.xlsx",
+   "modified": "Jul 9",
+   "v": 2,
+   "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요",
+   "tried": "2026-12-27"
+  },
+  {
+   "id": "1G1wvFW-WhsEsE5mUFJmsWiyaK3Y5zbd6",
+   "name": "전체_산업재해_현황_및_분석업종별_20260710091016.xlsx",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "1G1wvFW-WhsEsE5mUFJmsWiyaK3Y5zbd6.json.gz",
+   "units": 9,
+   "hash": "73e3cc0fff01cf5a1f05147530c22a24e1880e05"
+  },
+  {
+   "id": "1NZ74NEr5UkvMcX7VhrYzRz-bKrCSnIzP",
+   "name": "제조업 중대재해 사례 통계 (2022년~2025년).xlsx",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "1NZ74NEr5UkvMcX7VhrYzRz-bKrCSnIzP.json.gz",
+   "units": 13,
+   "hash": "4ee57913500c148c49728bb38f4be60a6318a349"
+  },
+  {
+   "id": "1NuG305VBeh9Rk_aClifqAFrD-aXU4Gbq",
+   "name": "중대재해 사고백서(2023 아직 위험은 끝나지 않았다)_홈페이지 게시 (1).pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1NuG305VBeh9Rk_aClifqAFrD-aXU4Gbq.json.gz",
+   "units": 431,
+   "hash": "087df417695dda93c90775cd5d2c3b70157aaa98"
+  },
+  {
+   "id": "1nn5I971481Uw-HOLVkI1fhrZ_jakazSU",
+   "name": "중대재해처벌법 중대산업재해 질의회시집(26년6월)_배포.pdf",
+   "modified": "Jul 8",
+   "v": 2,
+   "file": "1nn5I971481Uw-HOLVkI1fhrZ_jakazSU.json.gz",
+   "units": 245,
+   "hash": "d7c1d117c377b379df63bbc326211c51f354e648"
+  },
+  {
+   "id": "1mIXa8qvcuza8KIpXh0z98l2n_PnREtdH",
+   "name": "중대재해처벌법 중대산업재해 질의회시집(홈페이지 게시용).pdf",
+   "modified": "5/8/25",
+   "v": 2,
+   "file": "1mIXa8qvcuza8KIpXh0z98l2n_PnREtdH.json.gz",
+   "units": 226,
+   "hash": "6cf3a7d51439283073afd3882fb8bb774a466ede"
+  },
+  {
+   "id": "1PU3VmPeMz_eGiHMoVL3m2EQZjVkaPnXK",
+   "name": "중대재해처벌법대응진단매뉴얼(중소기업중앙회_경총).PDF",
+   "modified": "Jul 29",
+   "v": 2,
+   "file": "1PU3VmPeMz_eGiHMoVL3m2EQZjVkaPnXK.json.gz",
+   "units": 99,
+   "hash": "400e0b7b94103a9d07b4a37e26dd640b03e24a25"
+  },
+  {
+   "id": "11qp5fNBfaFmR8Vg0Bm70LnY5y5bXLn24",
+   "name": "중소규모사업장 안전문화 향상을 위한 가이드북(KSCI 활용)_배포용.pdf",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "11qp5fNBfaFmR8Vg0Bm70LnY5y5bXLn24.json.gz",
+   "units": 45,
+   "hash": "3633240b4d9a3647804075539a203900819f1442"
+  },
+  {
+   "id": "15Eo1Cx-sIV3aGglnSE8v9mtxz-eB7khY",
+   "name": "중소사업장 산업안전보건 수준 향상을 위한 다층적 접근_web.pdf",
+   "modified": "Jul 9",
+   "v": 2,
+   "file": "15Eo1Cx-sIV3aGglnSE8v9mtxz-eB7khY.json.gz",
+   "units": 247,
+   "hash": "2770b1188a6f33365a2fe143b0c393c9c23a3b6c"
+  },
+  {
+   "id": "1fLuy7bC__CB97uAxbe7mHNS-EYn-FN82",
+   "name": "한국산업안전보건공단_규모별 재해율_2004~2024년.xlsx",
+   "modified": "Apr 6",
+   "v": 2,
+   "file": "1fLuy7bC__CB97uAxbe7mHNS-EYn-FN82.json.gz",
+   "units": 2,
+   "hash": "1b94240da0736f42c517a8cf9774d47f89d754cb"
+  },
+  {
+   "id": "174D61wEOSVcK9tKpAzAdy6UHWKqynalM",
+   "name": "한국산업안전보건공단_산업중분류별 발생형태별 사고재해자수_2024년.xlsx",
+   "modified": "Apr 6",
+   "v": 2,
+   "file": "174D61wEOSVcK9tKpAzAdy6UHWKqynalM.json.gz",
+   "units": 28,
+   "hash": "e3d11bd77455bb0ff623e9725b00934a4c8a4300"
+  },
+  {
+   "id": "1CzdbBqx-9asZE4kb6KYTi6C5Acn_tU2L",
+   "name": "한국산업안전보건공단_산업중분류별 사고재해자수_2004~2024년.xlsx",
+   "modified": "Apr 6",
+   "v": 2,
+   "file": "1CzdbBqx-9asZE4kb6KYTi6C5Acn_tU2L.json.gz",
+   "units": 4,
+   "hash": "73747544ca09fb453ef66c59d834940ebacd2e93"
+  },
+  {
+   "id": "1cRXCTYHL9C66DxjYVVReOCHv2Y1MI6iV",
+   "name": "활용 서식 모음_'중대재해처벌법 따라하기' 안내서.hwp",
+   "modified": "Jul 29",
+   "v": 2,
+   "file": "1cRXCTYHL9C66DxjYVVReOCHv2Y1MI6iV.json.gz",
+   "units": 7,
+   "hash": "38bf8a53ce54cc8fb462a93b23c91437932d4aa8"
   }
  ]
 }
