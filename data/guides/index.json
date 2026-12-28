@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 00:25",
+ "updated": "2026-12-29 08:22",
  "files": [
   {
    "id": "1ww20Bo8gcdntDW_7IWoSh7mGS9KAtI-7",
@@ -1057,6 +1057,15 @@
    "hash": "1f062a806ab51dc1e418a634c8a9b4d8195ef19a"
   },
   {
+   "id": "1QhlgfAkoImqnJGKlL5fbCz10i0i_YgY4",
+   "name": "12. [홍익] 휴게시설 설치 및 마련 의무 관련 산업안전보건법령 개정 내용 정리.pdf",
+   "modified": "7/5/24",
+   "v": 2,
+   "file": "1QhlgfAkoImqnJGKlL5fbCz10i0i_YgY4.json.gz",
+   "units": 5,
+   "hash": "c76285f6a687be23df62f8041ffedd3efc4efbbf"
+  },
+  {
    "id": "1VW64ARPd2apTNOjl-an-tTXmGID8-ffa",
    "name": "14-2. 산업안전보건법 질의회시집_고용노동부_202205.pdf",
    "modified": "4/2/24",
@@ -1313,6 +1322,15 @@
    "units": 243,
    "hash": "49747c913e225f4cdc4b3f514dc2422e9bace1bd",
    "ocr": true
+  },
+  {
+   "id": "1192Fgk_CnWITSrV4GePd_qJpok0ZNWkL",
+   "name": "H-178-2022_근로자 휴게시설 설치에 관한 기술지침.pdf",
+   "modified": "Aug 13",
+   "v": 2,
+   "file": "1192Fgk_CnWITSrV4GePd_qJpok0ZNWkL.json.gz",
+   "units": 14,
+   "hash": "6ded4c01317e0c11cba631f7813e8f2f6b8fa01e"
   },
   {
    "id": "1E5eJaPiCvnPE_Jd-1m10VXsxGTtuW9Y2",
@@ -1642,6 +1660,15 @@
    "file": "1do-9zC3qxXAmFhWlUQkj_UXiQFYCxNmO.json.gz",
    "units": 129,
    "hash": "3dd212a931e310336145c4f774308a758d92c0b4"
+  },
+  {
+   "id": "16G5jEbF6TlSvMRM8d0VUxToc79KvE3mx",
+   "name": "휴게시설 A to Z 해설 가이드.pdf",
+   "modified": "Aug 13",
+   "v": 2,
+   "file": "16G5jEbF6TlSvMRM8d0VUxToc79KvE3mx.json.gz",
+   "units": 50,
+   "hash": "7e8c5e4d2de5f54274822ed13cc4ffab84e18e35"
   }
  ]
 }
