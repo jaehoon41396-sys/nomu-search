@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 18:06",
+ "updated": "2027-01-02 00:52",
  "files": [
   {
    "id": "1ww20Bo8gcdntDW_7IWoSh7mGS9KAtI-7",
@@ -331,7 +331,7 @@
    "modified": "10/22/25",
    "v": 2,
    "error": "지원하지 않는 형식입니다 (PDF, HWP, HWPX, DOCX, PPTX, XLSX, TXT)",
-   "tried": "2027-01-01"
+   "tried": "2027-01-02"
   },
   {
    "id": "15KU_IFr4xrFtWpIch-yrWdqOv-q61MaM",
@@ -348,7 +348,7 @@
    "modified": "10/22/25",
    "v": 2,
    "error": "읽기 실패 (KeyError)",
-   "tried": "2027-01-01"
+   "tried": "2027-01-02"
   },
   {
    "id": "1zAZ1r76m97N2-z7xl84AlCkKExZwGeL1",
@@ -809,7 +809,7 @@
    "modified": "6/25/26",
    "v": 2,
    "error": "읽기 실패 (KeyError)",
-   "tried": "2027-01-01"
+   "tried": "2027-01-02"
   },
   {
    "id": "1qKhTrU9pzceibbZ3DwIutI_T1IUgpYUv",
