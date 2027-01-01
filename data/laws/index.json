@@ -8,13 +8,13 @@
    "family": "근로기준법",
    "kind": "법",
    "file": "001872.json.gz",
-   "lsiSeq": "286771",
-   "efYd": "20261210",
-   "enforced": "2026-12-10",
-   "promulgated": "2026-06-09",
-   "ancNo": "21784",
-   "count": 132,
-   "fetched": "2026-12-23"
+   "lsiSeq": "285279",
+   "efYd": "20270101",
+   "enforced": "2027-01-01",
+   "promulgated": "2026-04-07",
+   "ancNo": "21533",
+   "count": 133,
+   "fetched": "2027-01-02"
   },
   {
    "key": "근로기준법 시행령",
@@ -22,13 +22,13 @@
    "family": "근로기준법",
    "kind": "시행령",
    "file": "003058.json.gz",
-   "lsiSeq": "292561",
-   "efYd": "20261208",
-   "enforced": "2026-12-08",
-   "promulgated": "2026-12-07",
-   "ancNo": "36906",
-   "count": 80,
-   "fetched": "2026-12-23"
+   "lsiSeq": "293997",
+   "efYd": "20270101",
+   "enforced": "2027-01-01",
+   "promulgated": "2026-12-31",
+   "ancNo": "37054",
+   "count": 81,
+   "fetched": "2027-01-02"
   },
   {
    "key": "근로기준법 시행규칙",
@@ -36,13 +36,13 @@
    "family": "근로기준법",
    "kind": "규칙",
    "file": "006859.json.gz",
-   "lsiSeq": "292661",
-   "efYd": "20261208",
-   "enforced": "2026-12-08",
-   "promulgated": "2026-12-08",
-   "ancNo": "00491",
-   "count": 23,
-   "fetched": "2026-12-23"
+   "lsiSeq": "294195",
+   "efYd": "20270101",
+   "enforced": "2027-01-01",
+   "promulgated": "2026-12-31",
+   "ancNo": "00499",
+   "count": 24,
+   "fetched": "2027-01-02"
   },
   {
    "key": "최저임금법",
