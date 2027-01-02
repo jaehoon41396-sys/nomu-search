@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 00:52",
+ "updated": "2027-01-03 00:12",
  "files": [
   {
    "id": "1CM0QCkgmLYG0jNEdlfaTrxaEbiQvKCnC",
@@ -34,7 +34,7 @@
    "modified": "7/30/26",
    "v": 2,
    "error": "지원하지 않는 형식입니다 (PDF, HWP, HWPX, DOCX, PPTX, XLSX, TXT)",
-   "tried": "2027-01-02"
+   "tried": "2027-01-03"
   },
   {
    "id": "1UMpxjL8zzoxd2LA9-O3Q7cemK3hmaAzN",
@@ -586,7 +586,7 @@
    "modified": "7/9/26",
    "v": 2,
    "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요",
-   "tried": "2027-01-02"
+   "tried": "2027-01-03"
   },
   {
    "id": "1PstUqEOdImZK5QGYGsJn66aloc8Od1Ie",
@@ -594,7 +594,7 @@
    "modified": "7/9/26",
    "v": 2,
    "error": "글자가 없습니다. 스캔한 이미지 파일이면 문자 인식(OCR)을 거쳐 올려 주세요",
-   "tried": "2027-01-02"
+   "tried": "2027-01-03"
   },
   {
    "id": "1G1wvFW-WhsEsE5mUFJmsWiyaK3Y5zbd6",
